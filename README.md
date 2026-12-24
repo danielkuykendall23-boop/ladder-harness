@@ -131,3 +131,5 @@ tried on. `python3 -m ladder --help` lists the settings, such as another server 
 - [CREDITS.md](CREDITS.md): whose work it stands on
 
 Made by Daniel Kuykendall in December 2026. AI agents wrote the code under his direction.
+
+The code is free to use under the [MIT license](LICENSE).
