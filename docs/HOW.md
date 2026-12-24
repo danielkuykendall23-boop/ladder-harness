@@ -1,13 +1,13 @@
 # How it was made
 
 This started as a much larger program, which is in [full/](../full/README.md): 17,630 lines of Python and 36 switches. What you see in `ladder/` and
-`bench/` is the part that earned its place, written again from the ground up in about 1,500 lines. We held it to the
+`bench/` is the part that was kept, written again from the ground up in about 1,500 lines. We held it to the
 large one with recorded practice runs, but the large one ran there with a limit on its agent that the measured runs did not have. That check has to be repeated.
 Three switches in it are off: two are not measured yet (`--short-repair`, `--stop-shown`), and thinking before a repair (`--think-repair`) did not pay.
 
 ## The idea
 
-Most questions do not need an agent. So the cheap way comes first, and each step up has to be earned:
+Most questions do not need an agent, so the cheap way comes first, and each further step is taken only when the one before it fails:
 
 1. Ask the model once, with no tools.
 2. Run its answer on the examples the question itself shows, in a locked room.
@@ -28,24 +28,24 @@ habit of measuring each step. [RESULTS.md](RESULTS.md) shows what each step cost
 
 ## The rules we worked by
 
-- **One change at a time.** Every new idea was a switch. It was run on and off on practice questions. Most of those that stayed had
-  won, and a few stayed because they changed nothing. The faults we fixed in the last build were not switches: they went in together, and we
+- **One change at a time.** Every new idea was a switch. We ran practice questions with it on and with it off. Most of those that stayed had
+  won, and a few stayed because they changed nothing. The faults we fixed in the last build were not switches. They went in together, and we
   ran that build against the one before it, on 217 practice runs with the same random seeds: 193 solved became 198, and tokens for each solved run went from
   4,111 to 3,513. Six runs were gained and one lost, which luck alone would give about one time in eight.
-- **Noise first.** The same setting run twice differs by several passes. We measured that before we believed any gain. Later we gave
-  every request a fixed seed: the same seed gave the same reply in 6 of 6 tries, so two versions could be compared on the same draws.
+- **Luck is measured first.** The same setting run twice differs by several passes, and we measured that before we believed any gain. Later we gave
+  every request a fixed seed. The same seed gave the same reply in 6 of 6 tries, so two versions could be compared on the same draws.
 - **Claims before results.** Which row would be the headline, and which words we could use for which gap, was written down before the
   final run of December 21 was read. That does not hold for today's headline: MBPP was put first after its result was known.
-- **An early program had met test questions.** It had no ladder yet. It ran all of HumanEval with another model, these 98 among it, and we
+- **An early program had met test questions.** This program had no ladder yet. It ran all of HumanEval with another model, these 98 among it, and we
   counted in those records how often a reply was cut or refused, to plan the limits of that time. It had met some of the MBPP test
   questions too. While the large program's MBPP run went on, a look at whether it was still alive showed us the names of four of its questions, three of
   them with whether they had passed. Nothing was changed after that run had begun.
 - **One line came from a test question.** An agent that planned the large program's last build had seen one MBPP test question, and one line
   of that build, which let an example use `sys`, came from it. That program solved 248 of 257, 247 without that question. The line is
   not in this code.
-- **Two sides.** In the last build of the large program, whoever wrote the tests had not seen the new code, and whoever wrote the code had not seen the tests.
+- **The large program's tests and code were written apart.** In the last build of the large program, whoever wrote the tests had not seen the new code, and whoever wrote the code had not seen the tests.
   This small copy was attacked by others than its builders.
-- **A clean room.** No code of HarnessMM is in here. The agents that wrote the short program did not open it. One agent that built parts of the
+- **No copied code.** No code of HarnessMM is in here. The agents that wrote the short program did not open it. One agent that built parts of the
   large one had read two of its files, on how it splits the questions, so that ours could be split the same way. Others read the rest and wrote
   down in plain words what it does. A command compares every line of ours with that code and finds no copied piece.
 
@@ -65,18 +65,18 @@ On MBPP they showed the model one test of each question and hid the others. `ben
 | A special tool for small edits | 89 of 99 at 8,801, against the same two runs |
 | Repair a question whose shown example is wrong | no general rule helped. One such question cost 23 percent of all practice tokens |
 
-## Mistakes worth telling
+## Our mistakes
 
-- **A program that would not die.** One run was stopped at its time limit, but a program it had started went on. It kept a processor core
+- **A program that ran on.** One run was stopped at its time limit, but a program it had started went on. It kept a processor core
   busy for ten hours and heated the machine, over five of them while we measured. We saw the heat and did not look for the
   cause. Now our own runs look for such leftovers before they start.
-- **Answers nobody had opened.** The version that ran on December 21 handed in answers without loading them when the question had no example.
+- **Answers that were never loaded.** The version that ran on December 21 handed in answers without loading them when the question had no example.
   Eight practice runs had handed in an empty or broken file. We saw it only after that run, when we counted one by one how runs ended.
-- **The model that ended its own run.** We tested the large program with a bigger model. It got stuck, read our program inside its room, found the message
+- **A model that ended its own run.** We tested the large program with a bigger model. It got stuck, read our program inside its room, found the message
   that means "this run ended well", and sent it. No false pass could come of it, because a pass comes only from the test at the end. But the
   record would have held a false ending. It was caught: a real ending names its recording, and this one named none. Now each run has a secret that the model's room never sees.
-- **A word that moved.** We had fixed a rule for the word "level": the gap had to be smaller than the spread between repeats. Then we saw
-  that the word changed with how we grouped our own repeats. We dropped the rule, and later the word. Now we say how often luck alone would give the gap.
+- **A rule for one word.** We had fixed a rule for the word "level": the gap had to be smaller than the spread between repeats. Then we saw
+  that the word changed with how we grouped our own repeats, so we dropped the rule, and later the word. Now we say how often luck alone would give the gap.
 - **A claim we could not hold.** We believed for a day that our 98 test questions were the same 98 as in the HarnessMM paper. The method, the
   sizes and the seed of that split are published. How the names of the set and of the questions are written goes into the shuffle, and is not, so we cannot know, and we do not claim it.
 
@@ -84,7 +84,7 @@ On MBPP they showed the model one test of each question and hid the others. `ben
 
 [The front page](../README.md#what-it-cannot-do) names the main ones. Three more:
 
-- One machine. Seconds depend on it, and tokens do too where a time limit ends the work.
+- We measured on one machine. Seconds depend on it, and tokens do too where a time limit ends the work.
 - Two of the ways it reads examples were written after we saw how practice questions show them: one serves 5 of our 236 practice
   questions, the other 2.
 - The code was written by AI agents. A person chose the goal, the rules and what to give up, and the agents checked each other.

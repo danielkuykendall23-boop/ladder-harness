@@ -1,12 +1,12 @@
 # The ladder
 
 A light program that lets an AI model on your own computer write short Python functions, fast and for few tokens. Where the task shows
-examples, it tries the first answer and each repair on them. The agent's answer is handed in untried.
+examples, it tries the first answer and each repair on them, but the agent's answer is handed in untried.
 
 <!-- lead -->
 **With Qwen3.5-4B, a small model, in its best run of three it solves 96.1 percent of 257 MBPP test questions. The average of the three is 95.8 percent at 3,734 tokens a question. The paper of
 [HarnessMM](https://github.com/microsoft/HarnessMinusMinus), by researchers at Microsoft and Tsinghua University, reports 91.8 percent at 10,610 with
-the same small model. In a second study it reports 93.8 at 13,170, and 95.3 at 16,190 with its decision graphs off. On these questions both programs see the tests that decide. Our runs had
+the same small model. In a second study it reports 93.8 at 13,170, and 95.3 at 16,190 with its decision graphs off. On these questions both programs see the tests that decide, but our runs had
 more time: at HarnessMM's limit of 300 seconds ours stands at 94.0 percent.** So we claim a lower cost, not a higher share solved. Half of the MBPP runs ended within 7 seconds, pauses to cool the
 machine included, on one NVIDIA DGX Spark, a computer that stands on a desk. On the 224 questions that MBPP+ also covers, 77.8 percent of our runs pass its harder tests too, with no limit of 300 seconds.
 <!-- end -->
@@ -18,8 +18,8 @@ machine included, on one NVIDIA DGX Spark, a computer that stands on a desk. On 
 <!-- model -->
 **The model does much of the work.** Without any harness, but thinking first, others report 89.6 and 91.5 percent of HumanEval for it
 ([Florenzano](https://ericflo.github.io/small-model-experimentation/experiments/qwen35_4b_coding_fitness_harness),
-[Rose](https://andrewroseit.com/posts/e23g-humaneval-thinking-budgets-4b/), whose copy of it is cut to 4 bits). The ladder stands at 82.3 percent. We tried a first answer that
-thinks on practice questions: on HumanEval it solved as many at more than twice the tokens, on MBPP one more of 85 for one and a half times the tokens. We will test it again with other sampling.
+[Rose](https://andrewroseit.com/posts/e23g-humaneval-thinking-budgets-4b/), whose copy of it is cut to 4 bits). The ladder stands at 82.3 percent. On practice questions we tried a first
+answer that thinks. On HumanEval it solved as many at more than twice the tokens, and on MBPP one more of 85 for one and a half times the tokens. We will test it again with other sampling.
 <!-- end -->
 
 ## How it works
@@ -57,22 +57,22 @@ Qwen3.5 4B, and in a second study HarnessMM with its decision graphs off. Of the
 | | HarnessMM on Codex | 47,020 | 5.1 | 90.8% | the same | its authors |
 
 On MBPP the ladder spends about a third of the main version's tokens in the first study, and about a quarter of what its second study reports. Cut at 300 seconds on our
-machine: if two programs were equally good, a gap as large as the one to 91.8 percent would still turn up about 39 times in 100, and one as large as that to 95.3 percent about 69 times in 100. So we cannot tell our share from theirs, and we do not claim a higher one.
+machine, a gap as large as the one to 91.8 percent would still turn up about 39 times in 100 if two programs were equally good, and one as large as that to 95.3 percent about 69 times in 100. So we cannot tell our share from theirs, and we do not claim a higher one.
 
-Harder tests: on HumanEval+ 76.6 percent of our runs hold, on 97 questions. Qwen3 4B, with no harness but
+On the harder tests of HumanEval+, 76.6 percent of our runs hold, on 97 questions. Qwen3 4B, with no harness but
 thinking first, is reported at 87.8 and 89.0 on all 164.
 <!-- end -->
 
 Before you quote it:
 
-- **The numbers of HarnessMM are from its paper, ours we measured.** The model, the public sets, the number of questions, the published
+- **The numbers of HarnessMM are from its paper, and we measured ours.** The model, the public sets, the number of questions, the published
   seed and the way tokens are counted are the same. How the names of the set and of the questions are written enters HarnessMM's shuffle, and that is
-  not published. So about 100 of the 257 may differ. On HumanEval its model thinks, and ours mostly does not.
+  not published, so about 100 of the 257 may differ. On HumanEval its model thinks, and ours mostly does not.
 - **On MBPP the task shows the tests that decide**, to both programs. A pass there means that the shown tests hold. On HumanEval they are hidden.
 - **We gave our runs more time.** HarnessMM stops a question after 300 seconds. The column "within 300 seconds" shows ours at that limit, on our machine.
 - **We have not shown that repair beats asking again.** Two studies disagree: [one](https://arxiv.org/abs/2607.26117) finds that small models do at least as well
   when simply asked again, [the other](https://arxiv.org/abs/2604.10508) that repair does as well or better for three larger models and worse for one of 8 billion. On 118 practice
-  questions, one run each, we asked again with new seeds until the shown tests passed. That solved 109 and the ladder 114 within 300 seconds, pauses left out, too close to call, for at least
+  questions, one run each, we asked again with new seeds until the shown tests passed. That solved 109 and the ladder 114 within 300 seconds, pauses left out, which is too close to call. Asking again took at least
   1,575 tokens a question against 2,909. Two of its nine misses were first answers that ran past 300 seconds, although the ladder got the same request answered in seconds. The sampling
   had been picked with the ladder on these same questions, which may favor it. [records/practice/](records/practice/) has both. The small script that asked again is not in this repository, and the test questions have not been
   asked this way yet.
@@ -81,7 +81,7 @@ Before you quote it:
   On HumanEval the larger one solved more, 86.4 percent at 2,026 tokens a question. The build before that one averaged 86.0 percent at 2,374 over four runs, with 89.8 in the best, and is
   not here.
 - **This code drew its replies** at temperature 0 for the first answer, and at temperature 0.7, top-p 0.8, top-k 20 for every later request.
-- **Three runs, one set of questions.** The first answer is drawn without luck. On 203 of the 257 questions all three runs ended at the first answer with the same token counts. Read the three as little more than one run. We count chance over 257 questions.
+- **Three runs, one set of questions.** The first answer is drawn without luck. On 203 of the 257 questions all three runs ended at the first answer with the same token counts, so read the three as little more than one run. We count chance over 257 questions.
 - **We asked HumanEval more than once**, and knew the earlier totals each time. [docs/RESULTS.md](docs/RESULTS.md) names every time.
 <!-- end -->
 
@@ -115,9 +115,9 @@ tried on. `python3 -m ladder --help` lists the settings, such as another server 
 ## What it cannot do
 
 - It was built for short functions with examples in the task. We do not know how it does on large projects.
-- One small model and old benchmarks. The model may have seen their questions in its training, and that holds for every row.
+- Our numbers are from one small model on old benchmarks. The model may have seen their questions in its training, and that holds for every row.
 <!-- blind -->
-- What no example shows, it does not see. Of the 52 HumanEval runs it did not solve, 31 had held every example and 15 showed none that the
+- It does not see a fault that no example shows. Of the 52 HumanEval runs it did not solve, 31 had held every example and 15 showed none that the
   program can read.
 <!-- end -->
 - An answer written to cheat a benchmark's own test would count as solved. [docs/ROOM.md](docs/ROOM.md) says how.
