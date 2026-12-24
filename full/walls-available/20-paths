@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+# page: no act may name a folder in walls/paths.deny
+"""Wall 20-paths: folders nothing may reach into.
+
+<home>/walls/paths.deny holds one absolute folder per line. With no such file the wall has no objection.
+Every word of the act is read as a path, without touching the disk, and an act that reaches into a closed
+folder is refused. Run as: 20-paths mate WORD... or 20-paths shell LINE. Exit 0 lets the act pass, 3 refuses it."""
+import os
+import posixpath
+import pwd
+import re
+import sys
+
+WHITE = re.compile("[\t\n\x0b\x0c\r \x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+")
+ROAD = "work on a copy outside it, or put it to the owner as a question"
+NOT_UTF8 = re.compile("[\udc80-\udcff]")  # how Python keeps a byte of a word that is not UTF-8
+
+
+def refuse(why):
+    """Print the refusal line, U+FFFD for each byte of a word that is not UTF-8 (P4)."""
+    sys.stdout.buffer.write(NOT_UTF8.sub("\ufffd", "%s. Do: %s\n" % (why, ROAD)).encode("utf-8"))
+    sys.exit(3)
+
+
+def normal(word):
+    """The word as an absolute path made normal: ~ is the home folder of this account, by the account list."""
+    if word.startswith("~"):
+        name, slash, rest = word[1:].partition("/")
+        try:
+            word = (pwd.getpwuid(os.getuid()) if not name else pwd.getpwnam(name)).pw_dir + slash + rest
+        except KeyError:  # no such account: the word is a plain name
+            pass
+    if not word.startswith("/"):
+        word = os.environ["MATE_CWD"] + "/" + word
+    return "/" + posixpath.normpath(word).lstrip("/")  # POSIX keeps a leading //, here it is one /
+
+
+def closed(path):
+    """The closed folder that path is or lies under, as written in paths.deny, or None."""
+    for folder in folders:
+        top = normal(folder)
+        if path == top or path.startswith(top.rstrip("/") + "/"):
+            return folder
+    return None
+
+
+def unquote(word):
+    return word[1:-1] if len(word) >= 2 and word[0] == word[-1] and word[0] in "'\"" else word
+
+
+try:
+    with open(os.path.join(os.environ["MATE_HOME"], "walls", "paths.deny"), "rb") as f:
+        folders = [line for line in os.fsdecode(f.read()).split("\n") if line]
+except FileNotFoundError:
+    sys.exit(0)
+for folder in folders:
+    if not folder.startswith("/"):
+        sys.exit("paths.deny holds %r, which is not an absolute folder" % folder)  # exit 1: the wall is broken
+
+kind, act = sys.argv[1], sys.argv[2:]
+top = closed(normal(os.environ["MATE_CWD"]))
+if top:
+    refuse("the current folder is under %s, which is closed" % top)
+for word in [w for w in WHITE.split(act[0]) if w] if kind == "shell" else act:
+    word = unquote(word)
+    for part in [word] + ([unquote(word.rsplit("=", 1)[1])] if "=" in word else []):
+        top = closed(normal(part))
+        if top:
+            refuse("%s is under %s, which is closed" % (part, top))

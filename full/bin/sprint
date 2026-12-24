@@ -1,0 +1,116 @@
+#!/bin/sh
+# sprint: start N one-try jobs at once and take the first check pass.
+set -u
+refuse() { printf 'refused: %s. Do: %s\n' "$1" "$2" >&2; exit 2; }
+BASE=; STARTS=
+while [ "$#" -gt 0 ]; do
+    case "$1" in
+        --id) [ "$#" -ge 2 ] || refuse "--id needs a value" "give --id BASE"; BASE=$2; shift 2 ;;
+        --starts) [ "$#" -ge 2 ] || refuse "--starts needs a value" "give --starts N"; STARTS=$2; shift 2 ;;
+        *) break ;;
+    esac
+done
+[ -n "$BASE" ] || refuse "no --id given" "give --id BASE and --starts N"
+[ -n "$STARTS" ] || refuse "no --starts given" "give --id BASE and --starts N"
+case "$STARTS" in 2|3|4) ;; *) refuse "--starts $STARTS is not from 2 to 4" "give --starts 2, 3 or 4" ;; esac
+[ -n "${MATE_HOME:-}" ] || refuse "MATE_HOME is unset" "set MATE_HOME"
+[ -d "$MATE_HOME" ] || refuse "home $MATE_HOME does not exist" "set MATE_HOME to an existing home"
+MODEL_URL=; ROOM=; WORKERS=; expect=
+for arg in "$@"; do
+    if [ -n "$expect" ]; then
+        case "$expect" in url) MODEL_URL=$arg ;; room) ROOM=$arg ;; worker) WORKERS="$WORKERS$arg
+" ;; esac
+        expect=; continue
+    fi
+    case "$arg" in
+        --tries|--tries=*) refuse "--tries is given" "a sprint is one try a job; give the tries to the sequential job" ;;
+        --home|--home=*) refuse "--home is not a sprint option" "set MATE_HOME" ;;
+        --model-url) expect=url ;; --model-url=*) MODEL_URL=${arg#*=} ;;
+        --room) expect=room ;; --room=*) ROOM=${arg#*=} ;;
+        --worker) expect=worker ;; --worker=*) WORKERS="$WORKERS${arg#*=}
+" ;;
+    esac
+done
+[ -n "$MODEL_URL" ] || refuse "a sprint needs --model-url" "give --model-url URL"
+host=${MODEL_URL#*://}; host=${host%%/*}
+case "$host" in "["*"]"*) host=${host#\[}; host=${host%%\]*} ;; *) host=${host%%:*} ;; esac
+local=0
+case "$host" in 127.0.0.1|localhost|::1) local=1 ;; esac
+if [ "$local" -eq 0 ]; then for ip in $(hostname -I 2>/dev/null); do [ "$ip" = "$host" ] && local=1; done; fi
+[ "$local" -eq 1 ] || refuse "a sprint spends seconds; use a local model, or run one job" "use --model-url with a local host"
+case "${MATE_SERVER_ANSWERS:-}" in ''|*[!0-9]*) refuse "MATE_SERVER_ANSWERS is unset or not an integer" "set MATE_SERVER_ANSWERS" ;; esac
+SERVER=$MATE_SERVER_ANSWERS
+[ "$SERVER" -ge 2 ] || refuse "the wall or the server allows one at a time; run one job" "run one job"
+if [ -n "$ROOM" ]; then
+    case "$ROOM" in /*) ;; *) refuse "engine $ROOM is not absolute" "give the absolute path of the engine" ;; esac
+    [ -f "$ROOM" ] && [ -x "$ROOM" ] || refuse "no engine at $ROOM" "give an executable engine path"
+    docker version >/dev/null 2>&1 || refuse "docker version does not answer" "mend the engine or run one job"
+else refuse "a sprint needs --room ENGINE" "give the absolute path of the engine"; fi
+while IFS= read -r worker; do
+    [ -n "$worker" ] || continue
+    case "$worker" in *arm.py*) ;; *) refuse "worker does not name arm.py" "give a worker that runs the core arm.py" ;; esac
+done <<EOF
+$WORKERS
+EOF
+wallfile="$MATE_HOME/walls/runners.max"; WALL=4
+if [ -f "$wallfile" ]; then WALL=$(tr -d ' \n' < "$wallfile"); case "$WALL" in ''|*[!0-9]*) refuse "walls/runners.max holds no number" "write a number in walls/runners.max" ;; esac; fi
+[ "$WALL" -ge 2 ] || refuse "the wall or the server allows one at a time; run one job" "run one job"
+N=$STARTS; [ "$WALL" -lt "$N" ] && N=$WALL; [ "$SERVER" -lt "$N" ] && N=$SERVER
+[ "$N" -ge 2 ] || refuse "the wall or the server allows one at a time; run one job" "run one job"
+i=1; while [ "$i" -le "$N" ]; do jid="$BASE-s$i"; [ "${#jid}" -le 26 ] || refuse "job id $jid is over 26 characters" "give a shorter base id"; i=$((i + 1)); done
+python3 - "$MATE_HOME" <<'PY' || refuse "a runner holds a run lock in the home" "wait for that runner to end, or run one job"
+import fcntl, os, sys
+jobs = os.path.join(sys.argv[1], "jobs")
+for name in (os.listdir(jobs) if os.path.isdir(jobs) else []):
+    path = os.path.join(jobs, name)
+    if name == "mate" or not os.path.isdir(path): continue
+    try: fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY)
+    except OSError: continue
+    try: fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError: os.close(fd); sys.exit(1)
+    os.close(fd)
+PY
+i=1; while [ "$i" -le "$N" ]; do jid="$BASE-s$i"; mate job new "$jid" "$@" --tries 1 >/dev/null || exit $?; i=$((i + 1)); done
+START_TS=$(date +%s); STARTED=0; i=1
+while [ "$i" -le "$N" ]; do
+    jid="$BASE-s$i"
+    if refusal=$(mate spawn "$jid" 2>&1); then STARTED=$((STARTED + 1)); else
+        c=$(printf '%s\n' "$refusal" | sed -n 's/.*[^0-9]\([0-9][0-9]*\) runners.*/\1/p' | head -n 1); [ -n "$c" ] || c=$STARTED
+        printf "sprint: %s runners, the owner's number is %d; %d started\n" "$c" "$WALL" "$STARTED"; break
+    fi
+    i=$((i + 1))
+done
+if [ "$STARTED" -eq 0 ]; then
+    printf 'sprint: no pass after 0 starts; 0 tried\n'; printf 'sprint: no pass after 0 starts; 0 tried\n' >> "$MATE_HOME/sprints.md"; exit 1
+fi
+WINNER=$(python3 - "$MATE_HOME/record.jsonl" "$BASE" "$STARTED" <<'PY'
+import json, sys, time
+path, base, started = sys.argv[1], sys.argv[2], int(sys.argv[3])
+ids = ["%s-s%d" % (base, i) for i in range(1, started + 1)]
+end, pass_at, done = time.time() + 300, {}, set()
+while True:
+    try:
+        with open(path, encoding="utf-8", errors="replace") as handle:
+            for line in handle:
+                try: ev = json.loads(line)
+                except ValueError: continue
+                if not isinstance(ev, dict) or ev.get("job") not in ids: continue
+                jid, data = ev.get("job"), ev.get("data") if isinstance(ev.get("data"), dict) else {}
+                if ev.get("kind") == "job.verdict":
+                    done.add(jid)
+                    if data.get("verdict") == "pass" and jid not in pass_at: pass_at[jid] = (str(ev.get("t") or ""),
+                        int(jid.rsplit("-s", 1)[1]))
+                elif ev.get("kind") in ("job.park", "job.spent", "job.stop"): done.add(jid)
+    except OSError: pass
+    if pass_at: print(min(pass_at, key=lambda jid: pass_at[jid])); sys.exit(0)
+    if len(done) >= len(ids) or time.time() > end: sys.exit(1)
+    time.sleep(0.05)
+PY
+)
+if [ -n "$WINNER" ]; then
+    STOPPED=0; i=1
+    while [ "$i" -le "$STARTED" ]; do jid="$BASE-s$i"; if [ "$jid" != "$WINNER" ]; then mate job stop "$jid" >/dev/null 2>&1; STOPPED=$((STOPPED + 1)); fi; i=$((i + 1)); done
+    SECS=$(( $(date +%s) - START_TS )); LINE="sprint: $WINNER passed in ${SECS}s after $STARTED starts; $STOPPED stopped (rooms ended)"
+    printf '%s\n' "$LINE"; printf '%s\n' "$LINE" >> "$MATE_HOME/sprints.md"; exit 0
+fi
+LINE="sprint: no pass after $STARTED starts; $STARTED tried"; printf '%s\n' "$LINE"; printf '%s\n' "$LINE" >> "$MATE_HOME/sprints.md"; exit 1

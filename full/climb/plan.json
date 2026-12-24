@@ -1,0 +1,8 @@
+{
+ "cap_usd": 2,
+ "max_climbs": 16,
+ "trial_model": "qwen3.5-4b",
+ "baseline_days": 7,
+ "estimate_run_usd": 0,
+ "workers": 4
+}

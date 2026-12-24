@@ -1,0 +1,5 @@
+{
+ "read": ["ls", "cat", "head", "tail", "wc", "grep", "file", "stat", "find", "du", "pwd", "printf", "echo", "test", "cmp"],
+ "write": ["cp", "mv", "mkdir", "touch", "rm", "rmdir"],
+ "min_save": 1024
+}

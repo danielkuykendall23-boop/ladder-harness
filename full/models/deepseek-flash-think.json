@@ -1,0 +1,1 @@
+{"switches": {}, "settings": {"thinking": "on", "served": "deepseek-flash", "extra": {"thinking": {"type": "enabled"}}, "answer_tokens": 8000, "calls": 40, "seconds": 600, "tries": 3, "check_seconds": 180, "room_read": []}}

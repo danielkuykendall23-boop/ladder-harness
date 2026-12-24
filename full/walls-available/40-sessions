@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+# page: no session of the first mate past the owner's number a day in walls/sessions.max
+"""Wall 40-sessions: the owner's bound on sessions of the first mate a day.
+
+Looks only at the mate act whose words are exactly spawn mate, and lets every other act pass. Reads
+<home>/walls/sessions.max, one line of digits only, and counts every loop.start of the record whose t lies less than
+86,400 seconds before now, whoever wrote it. Run as: 40-sessions mate WORD... or 40-sessions shell LINE.
+Exit 0 lets the act pass, 3 refuses it."""
+import datetime
+import json
+import os
+import re
+import subprocess
+import sys
+
+NUMBER = re.compile(rb"[0-9]+\n?")
+DAY = 86400
+
+
+def refuse(why, road):
+    print("%s. Do: %s" % (why, road))
+    sys.exit(3)
+
+
+if sys.argv[1:] != ["mate", "spawn", "mate"]:
+    sys.exit(0)
+try:
+    with open(os.path.join(os.environ["MATE_HOME"], "walls", "sessions.max"), "rb") as f:
+        raw = f.read()
+except OSError:
+    raw = None
+if raw is None or not NUMBER.fullmatch(raw):
+    refuse("walls/sessions.max holds no number",
+           "the number of sessions a day is the owner's: he writes it into walls/sessions.max")
+most = int(raw)
+out = subprocess.run([sys.executable, os.environ["MATE_PY"], "show", "--kind", "loop.start", "--json"],
+                     stdout=subprocess.PIPE, check=True).stdout
+now = datetime.datetime.now(datetime.timezone.utc)
+count = 0
+for line in out.splitlines():
+    if not line:
+        continue
+    try:
+        t = datetime.datetime.strptime(json.loads(line)["t"], "%Y-%m-%dT%H:%M:%S.%fZ").replace(
+            tzinfo=datetime.timezone.utc)
+    except (ValueError, KeyError, TypeError):
+        continue
+    if (now - t).total_seconds() < DAY:  # a t after now lies less than a day before it too: counted
+        count += 1
+if count >= most:
+    refuse("%d sessions in the last 24 hours, the owner's number is %d" % (count, most),
+           "wait, or the owner raises his number in walls/sessions.max")

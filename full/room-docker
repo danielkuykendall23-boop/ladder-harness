@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""P11's engine over `docker`, for the Spark only (P12 1.3, 10.4). Python 3.8 or newer, standard library only.
+
+  start NAME --procs N --mem MB --door D [--rw HOST ROOM]... [--ro HOST ROOM]...
+  run NAME --cwd DIR [--env NAME=VALUE]... -- COMMAND [ARG]...
+  end NAME
+  alive NAME    (exit 0 it runs, 1 there is none, 3 it exists and does not run, 2 cannot tell)
+
+The image is the one IMAGE line below, so the engine's checksum covers it; `yard plan` refuses a plan whose
+`image` differs (7.5). A room runs `sleep infinity` as its entrypoint, so the image's own ENTRYPOINT never
+runs, and `--pull never` makes a missing image a failed start. When ROOM_LOG names a file, each call
+appends one JSON line of its times, words and exit, and a `start` that exited 0 also appends what
+`docker inspect` says it made (10.4).
+"""
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+
+IMAGE = "vllm/vllm-openai:qwen4"
+CPUS = os.environ.get('ROOM_CPUS') or '4'  # P17 A.32: the CPU limit of every room, a setting
+PYTHON = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'room-python')  # P17 A.36: `python` in every room
+NAME = re.compile(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,127}\Z')
+
+class Usage(Exception):
+    pass
+
+def log(obj):
+    if os.environ.get('ROOM_LOG', ''):
+        with os.fdopen(os.open(os.environ['ROOM_LOG'], os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o600), 'ab', 0) as f:
+            f.write(obj.encode('utf-8') + b'\n')
+
+def docker(args, capture=False):
+    """Docker's exit code (128 plus the signal's number for a signal), and its output when captured."""
+    p = subprocess.run(['docker'] + args, stdin=None if args[:1] == ['exec'] else subprocess.DEVNULL,
+                       universal_newlines=True,
+                       stdout=subprocess.PIPE if capture else None, stderr=subprocess.PIPE if capture else None)
+    code = p.returncode if p.returncode >= 0 else 128 - p.returncode
+    return (code, p.stdout or '', p.stderr or '') if capture else code
+
+def missing(code, out, err):
+    """`docker inspect` found no such container: a non-zero exit that says so. Anything else cannot tell."""
+    return code != 0 and (out.strip() == '[]' or re.search(r'no such (object|container)', out + err, re.I))
+
+def name(w):
+    if not NAME.match(w):
+        raise Usage('bad room name %r' % w)
+    return w
+
+def path(w):
+    if not w.startswith('/') or ':' in w or ',' in w or '\n' in w:
+        raise Usage('a path must be absolute with no ":", "," or newline; got %r' % w)
+    return w
+
+def start(w):
+    if len(w) < 7 or w[1::2][:3] != ['--procs', '--mem', '--door'] or not w[2].isdigit() or not w[4].isdigit():
+        raise Usage('start NAME --procs N --mem MB --door D [--rw HOST ROOM]... [--ro HOST ROOM]...')
+    n, door, rest, vols = name(w[0]), w[6], w[7:], []
+    if door != 'none' and not re.match(r'[a-z0-9.-]{1,253}:[0-9]{1,5}\Z', door):
+        raise Usage('a door is none or HOST:PORT; got %r' % door)
+    seen_ro = False
+    while rest:
+        if len(rest) < 3 or rest[0] not in ('--rw', '--ro') or (rest[0] == '--rw' and seen_ro):
+            raise Usage('after --door come --rw HOST ROOM words, then --ro HOST ROOM words')
+        seen_ro = rest[0] == '--ro'
+        host, room = path(rest[1]), path(rest[2])
+        vols += ['-v', host + ':' + room + (':ro' if seen_ro else '')]
+        if os.path.isdir(os.path.join(host, '.git')):
+            vols += ['-v', path(os.path.join(host, '.git')) + ':' + path(os.path.join(room, '.git')) + ':ro']
+        rest = rest[3:]
+    net = ['--network', 'none'] if door == 'none' else []
+    if not re.match(r'[0-9]+(\.[0-9]+)?\Z', CPUS) or float(CPUS) <= 0:
+        raise Usage('ROOM_CPUS is a number above 0; got %r' % CPUS)
+    if os.path.isfile(PYTHON):
+        py = staged()
+        vols += ['-v', py + ':/usr/local/bin/python:ro', '-v', py + ':/usr/local/bin/python3:ro']
+    return n, ['run', '-d', '--name', n, '--pids-limit', w[2], '--memory', w[4] + 'm', '--memory-swap', w[4] + 'm',
+               '--cpus', CPUS, '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
+               '--user', '%d:%d' % (os.getuid(), os.getgid())] + net + vols + [
+                   '--pull', 'never', '--entrypoint', 'sleep', IMAGE, 'infinity']
+
+def staged():
+    """P17 rulings r3: the room mounts a copy of room-python (as the door stages arm.py), never the build's file."""
+    raw, d = open(PYTHON, 'rb').read(), '/tmp/room-python-%d' % os.getuid()
+    os.makedirs(d, 0o700, exist_ok=True)
+    if os.lstat(d).st_uid != os.getuid() or not os.path.isdir(d) or os.path.islink(d):
+        raise Usage('%s is not this user\'s own folder' % d)
+    dest, new = os.path.join(d, hashlib.sha256(raw).hexdigest()), os.path.join(d, 'new-%d' % os.getpid())
+    if not os.path.isfile(dest):
+        with open(new, 'wb') as f:
+            f.write(raw)
+        os.chmod(new, 0o555)
+        os.replace(new, dest)
+    return dest
+
+def inspect_line(n):
+    """What Docker says it made: each mount's Source, Destination and RW, and the network; None when unread."""
+    code, out, _ = docker(['inspect', n], capture=True)
+    try:
+        c = json.loads(out)[0]
+        mounts = [[m['Source'], m['Destination'], bool(m['RW'])] for m in c.get('Mounts') or []]
+        net = c['HostConfig']['NetworkMode']
+    except (ValueError, LookupError, TypeError):
+        return None
+    return json.dumps({'inspect': n, 'mounts': mounts, 'network': net}, ensure_ascii=False, separators=(',', ':')) if (
+        code == 0 and isinstance(net, str)) else None
+
+def run(w):
+    if len(w) < 5 or w[1] != '--cwd' or '--' not in w[3:]:
+        raise Usage('run NAME --cwd DIR [--env NAME=VALUE]... -- COMMAND [ARG]...')
+    n, cwd, k = name(w[0]), path(w[2]), w.index('--', 3)
+    env, pairs = w[3:k], []
+    if len(env) % 2 or any(e != '--env' for e in env[0::2]) or k == len(w) - 1:
+        raise Usage('run NAME --cwd DIR [--env NAME=VALUE]... -- COMMAND [ARG]...')
+    for v in env[1::2]:
+        if not re.match(r'[A-Za-z_][A-Za-z0-9_]*=', v):
+            raise Usage('an --env word is NAME=VALUE; got %r' % v)
+        pairs += ['-e', v]
+    return docker(['exec', '-i', '-w', cwd] + pairs + [n] + w[k + 1:])
+
+def main(argv):
+    t0, words, code, after = time.time(), argv[1:], 2, None
+    try:
+        word, w = (words[0], words[1:]) if words else ('', [])
+        if word == 'start':
+            n, args = start(w)
+            code = docker(args)
+            after = n if code == 0 else None
+        elif word == 'run':
+            code = run(w)
+        elif word == 'limits' and len(w) == 1:  # p17-2, D.6: the room's own pid and memory use, from its cgroup
+            out = docker(['inspect', '-f', '{{.Id}}', name(w[0])], capture=True)[1].strip()
+            g = '/sys/fs/cgroup/system.slice/docker-%s.scope/' % out
+            vals = [open(g + f).read().strip() for f in ('pids.current', 'pids.max', 'memory.current', 'memory.max')]
+            oom = re.search(r'oom_kill (\d+)', open(g + 'memory.events').read())
+            print('pids %s %s memory %s %s oom_kill %s' % (vals[0], vals[1], vals[2], vals[3], oom.group(1)))
+            code = 0
+        elif word in ('end', 'alive') and len(w) == 1:
+            n = name(w[0])
+            if word == 'end':
+                docker(['rm', '-f', n])
+                code = 0 if missing(*docker(['inspect', n], capture=True)) else 1
+            else:
+                c, out, err = docker(['inspect', '-f', '{{.State.Running}}', n], capture=True)
+                code = 1 if missing(c, out, err) else {'true': 0, 'false': 3}.get(out.strip(), 2) if c == 0 else 2
+        else:
+            raise Usage('the words are start, run, end NAME and alive NAME')
+    except Usage as e:
+        print('room-docker: refused: %s' % e, file=sys.stderr)
+    except OSError as e:
+        print('room-docker: failed: %s' % e, file=sys.stderr)
+        code = 2
+    log('{"t0":%.3f,"t1":%.3f,"words":%s,"exit":%d}'
+        % (t0, time.time(), json.dumps(words, ensure_ascii=False, separators=(',', ':')), code))
+    if after is not None and os.environ.get('ROOM_LOG', ''):
+        line = inspect_line(after)
+        if line is not None:
+            log(line)
+    return code
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv))

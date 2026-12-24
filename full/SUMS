@@ -1,0 +1,83 @@
+# sha256 of each file of build p17-18s in this folder. Check with: sha256sum -c SUMS    (README.md and this file are not of the build.)
+# Four files are edited, in 11 lines. What was edited:
+# edited ./arm.py line 197: a folder in the owner's home, as the default place of a log, has another name
+# edited ./climb.py line 1239: a folder name
+# edited ./yard.py lines 45, 238, 793: the same two folder names
+# edited ./proof/preflight.sh lines 610, 618, 639, 647, 698, 1138: a made up test in place of two test lines of an MBPP question, and the same folder name
+# left out ./proof/ms-mbpp-split.txt 8ad10fd782d9532c30b5c0d70b269b5478af25d2030684dbd7ddbc64d4392fdd: the texts of 342 MBPP questions, read by no file here
+# left out ./lightness.py 16b26334093733560e037519d7457db6fc4b726e96b31db0255019c626f16f04: counts lines against older builds that are not here
+# left out ./lightness14.py 06078fa6dc80c0746a0f5883ff275f86f00b58e61fdc5f995e49c7eeaaf8bfcc: the same
+# left out ./ledger13.py a2744b5b1a996b9bec0e56b7e7f3d798587e87dd44a18456ff9efa175a174fc3: the same
+# left out ./compare/gpu_price.json de637feb9471e0f2624c18183cbde1b324f2f7ecf6a7142bccbdd9dc45e630c4: a guessed price, read by no file here
+cfdd751088bf794e2f9fbe845546a308284c10e847379610c438517a4bdb5a3d  ./arm.py
+e018dcbb305fda0bb16a7acf91ab1122bc846d66d0170e912e9af5ec8fe81e98  ./audit.py
+0e123cd1286711e4632fee9aca9782f06a977e46984038499297d74f2c140b04  ./bin/sprint
+1a79416a222d6e2545edb1ed0c631c0d3b64346e789ed2506ccf758ddd26465d  ./climb.py
+c51a5a5fef88ece217c1fd47e551b843f91074397ba29a96c8aca4f2cc9a310d  ./climb/frozen.json
+bec4df75947d591e0c5d491d2b28c30f253cdaa4ba2d9c16c1ca4585c1e3da9a  ./climb/plan.json
+102214885eac14e3f9fba519301b9388134352084e1bddc93c49651b6996e8ca  ./climb/propose.md
+297a33397b0475081cfb04f2af7ccdcc1737f01764ea1c70cf1ad6b4123f49e0  ./climb/split.json
+7394fe7eda5da5946968f6013243c3838a74b64b093916d80124a20d05f2cf8c  ./climb/surface.json
+3cc717561cc27a447c1c2d410687c543e73b2b001e679b6b5126cd16e90c6f7b  ./compare/card.py
+69b4bb46dba64b0732faf10db94977a2630cf719bef58f8be1232f363fbeb2c7  ./compare/endrun.py
+56c4dc93f0dfba47f45b4ccc743486e31e18f154836b1dcf7ffdcb4ee73994d2  ./compare/failure_digest.py
+9a5d830551c4f6aaecb9ad803e8bf12e194c817acc6721da9b98fe96ecdcbecb  ./compare/infra_policy.py
+2dbc4447130b3b8afe78657f2673b173bfbf557f144ca181fb3bbacc7e3f803a  ./compare/meter_proxy.py
+35bdb8fab4207b6bdf1614a3639e058de2d4169f02cc56e7f1273595bbd9d8e0  ./compare/plan_check.py
+0241833fa21bb611e6725feb21f971812d3d765bcb71f5b17547e2f0ce6b6dc7  ./compare/quick.py
+6d93b1d0e1a567fb102104c48722745aed7eab2eda16b6c978d2d70ac5f47b7c  ./compare/recovery_check.py
+a491f351870b5f3360638c13fc19780455cfe85473ece7267d5d2f92e04eaa58  ./edit-block
+b7e9d775dd098097a8348e5fea08491c1215bdb895a0d8b4e1f1ea2273517542  ./examples.py
+53d1ed0df9631f86a709684b011f509e9145b22a752982bbec2bf9c16564bb8f  ./hint.py
+4ca291e0e3e72ffb2ee650e434916db818c02b8a79ff04187840db8dd51ca8dd  ./install.sh
+7e4996e1bbd395485b88e0442739bc6ae18f4ec4eb7f59e4017133e5d133320b  ./jobcheck/__init__.py
+b2a4f254011a8454bb5563acedf605f80a6840aa1ab876e77700c94b0712501a  ./ladder.py
+0296bcf958df6d57df6f59d23cb20d669e78ef114ff2c146d5570a1739055e7e  ./loop.py
+33ccbd95f4bce6040000b49bcc42f10e2ba62c5a83d87486a61fa571a5a0448e  ./mate.py
+1eb4593c1197d1a8bb13c9012f400100a42db45407291bf11a8c48f2f16402e1  ./models/deepseek-flash-think.json
+e37f3c2dd3d81afceb37a5d673b9459654176ca17850832199b8f17db56cd254  ./models/deepseek-flash.json
+c3c7de281f9fa868e665d92248a1ed5e442b773eda00e148432b62be4a0ff2d7  ./models/qwen3.5-4b-t1-cap150k.json
+52f888eca1e99df119abae9b44864e70444abb5c4aeac26e5c2f6bbef3113eba  ./models/qwen3.5-4b-t1-cap20k.json
+6a9d9e3f606419cce2d83c622242e317d5c2fb91390ff90f89a1c77c3c2568a5  ./models/qwen3.5-4b-t1-cap40k-s101.json
+060ddda61e3fb7f45a52d1fc1a1a309839aa8ab2c28fdcf6a9c0dfc899034ab7  ./models/qwen3.5-4b-t1-cap40k-s102.json
+4d54c739e09b8f8d8870e2297d658a93420252a2a663f35e72f24c375dc5489e  ./models/qwen3.5-4b-t1-cap40k-s103.json
+bdd173f2c2e636d698c53084b36f35e77c85c5469dbc32e2a01e8ccd0240a9d6  ./models/qwen3.5-4b-t1-cap40k-t6k-s101.json
+6b266d8f164aef6e8de1d4752f4981d1d795a9c1a8650606a316118c4240abe1  ./models/qwen3.5-4b-t1-cap40k-t6k-s102.json
+7b53dd601b40b474739f4e6ac2e9298a582e1d39839d894f248592afce05efd5  ./models/qwen3.5-4b-t1-cap40k-t6k-s103.json
+beea956c207542681bef3fa6441437b1a5b780d5757541244144adbf885cff73  ./models/qwen3.5-4b-t1-cap40k.json
+42a0434cd341507a79d6370fea548a7e4aa1e933c1078c0eee3c1de0b5f5a98a  ./models/qwen3.5-4b-t1-cap80k.json
+709e27c6e166d155a0d4924d83cae5266abd35fb195f8ec30c6f55f10c846392  ./models/qwen3.5-4b-t1.json
+12f7350fd984fa796ed501faa1138d597540d7058477e9a1e72ab2e4cf8aefdf  ./models/qwen3.5-4b.json
+ba4e1949bce28d75ccfcd1225dd4bd36ecd2723e15147f4e85d271940c31241b  ./models/qwen4-base.json
+7da24d58a845847a579489928693e2262066a3bfdb3c58427a8af7705cd99554  ./pages/small.md
+9770c9d5e107cc00b25b73e902c96099c9d9276deac307c9aa289e814b46c189  ./proof/preflight.sh
+2ce5b289e3ab529193672a6752e778ee580f78cac80433828742335cb1a38ee4  ./proof/reach.json
+64b3cfe43a06a662da1694f0fb034d692c4569a5e66ebf8c089592e3882833f7  ./redact.py
+52b547c26297c9262079162f984197a7d40f61a7239fe672e0eb64afa67532df  ./room-docker
+0de379e6365b7288adf31df7df2d5f8452f587d69503edc88c4f38084782f5cf  ./room-python
+cbf8a61b8fa3b13f7bfff535ceb4433707c382d7068ba63fd9232a25f9be43a3  ./steps.json
+c9b7fbb566deca80c170d51b703ee396019925f942c97b4f2e1d700701ff08c1  ./steps.py
+65a53358dadb479465a03e033dc13ec147a93887a4465977e5e6ece77aa1faa1  ./switches.json
+f2aed8f00af5325b3b5da80f368fbfc2c8ce0197d5c27455e80d4b1fa4b94d9d  ./tools.py
+8faa0ec9bac78231333f664a106740fd6c357ed00ef512f449f2745c3428aec8  ./walls-available/10-stretch
+85075213252e51a6532a6961770e28507c63ea23c0836e675af514bf701bf7a3  ./walls-available/10-stretch.plant
+6bbe45c5a25539128acdf2ca6027a9c23b5b7b174826fd1e992d3e48217154c2  ./walls-available/10-stretch.plant.d/record.jsonl
+adb6696570015dfa1ba7714ce51e985d088939c7531401a9eaf4d5b896fcd354  ./walls-available/20-paths
+3783f377a94bb7c51d1048efc04079e4e23d75264f76e6fe78661488af51b83b  ./walls-available/20-paths.plant
+6b970baaa8eda726d2eb8f5314dd0e6b5457ba6ac8f055a81f86b40fcaf0d75a  ./walls-available/20-paths.plant.d/walls/paths.deny
+7bdf8c94a5db9a101d7b0bc7da63bd607d5d9b38a1b795a9abd3b048be25ca16  ./walls-available/30-his
+2d4098a06c82ea4a3d7d104aa5bc650f2407e994024161c94278283793a8f16f  ./walls-available/30-his.plant
+e68c75af46f32cfd1b16115e230b86321015975f4fd89853c015d45b05b3fa2e  ./walls-available/40-sessions
+e7903bd133df7feb0499a63fec4842f63585b0431cc3932a42a9da5ae1bfdb27  ./walls-available/40-sessions.plant
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./walls-available/40-sessions.plant.d/record.jsonl
+9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ./walls-available/40-sessions.plant.d/walls/sessions.max
+6f8e1973e6e29a201414e7650a14a20fbabfc0a12fa57a2a9a3f03ab465852db  ./walls-available/50-runners
+f3cfb161f8d14d1a5900fc36312b5215feec7b6e576768568fd389fdbed9d65e  ./walls-available/50-runners.plant
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./walls-available/50-runners.plant.d/record.jsonl
+9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ./walls-available/50-runners.plant.d/walls/runners.max
+09805bb59730feec72b70b425d71667e2cd9b4daf689b3fc86a4eade0cb75fef  ./walls-available/shell-quote
+acf17c280ab4727a27e55d4a666089ac2878200e816e372ba36cdacdedef7157  ./watch.py
+f2587ff42f8b8b3771d39550747b201ee3ae871ba9290403c4498129505899d8  ./workers/codex.sh
+0f1ebb868966e9fc8b5ecc9cdcac31ab1d5858606152a55a9337814ebe124657  ./workers/omp.sh
+30909e001cbf8c858c4f2a1498cbdc8de5cbf4b66af91bf8a3d4090047946e55  ./workers/pi.sh
+a0e096376b9315550fe543af9fb7308f96ae189d75f87580e9a4fa35b2b9d69d  ./yard.py

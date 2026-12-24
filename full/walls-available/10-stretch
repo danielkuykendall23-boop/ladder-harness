@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+# page: no mate act past 90 minutes of a session; hand over with mate handover FILE
+"""Wall 10-stretch: no session of the first mate works past 90 minutes.
+
+Looks at mate acts only and lets shell acts pass. A worker has its own limit, the time of its try, and no stretch:
+a mate log whose MATE_BY is worker-<job>-<k>, while the last job.try of that job has that k with no job.exit after
+it, has no objection. Every other act, a worker's included, is held to the stretch. Reads the record with mate show,
+and the stretches as mate reads them, by P4's rule for lines written by hand, with mate's own reader.
+Run as: 10-stretch mate WORD... or 10-stretch shell LINE. Exit 0 lets the act pass, 3 refuses it."""
+import datetime
+import importlib.util
+import json
+import os
+import re
+import subprocess
+import sys
+
+TOO_OLD, NEAR = 5400, 4500  # seconds: 90 and 75 minutes
+WORKER = re.compile(r"worker-([a-z0-9][a-z0-9._-]{0,63})-([1-9][0-9]*)")
+
+
+def show(*args):
+    """The events mate show prints for these filters, each as an object, first first."""
+    out = subprocess.run([sys.executable, os.environ["MATE_PY"], "show", *args, "--json"],
+                         stdout=subprocess.PIPE, check=True).stdout
+    return [json.loads(line) for line in out.splitlines() if line]
+
+
+def stretch():
+    """The current stretch of the record of MATE_HOME as mate reads it: (its stretch.start or None, ended)."""
+    sys.dont_write_bytecode = True
+    spec = importlib.util.spec_from_file_location("mate_read", os.environ["MATE_PY"])
+    mate = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mate)
+    return mate._stretch(mate._events(os.environ["MATE_HOME"]))
+
+
+def alive_try():
+    """True when MATE_BY names a try that is alive in the record."""
+    m = WORKER.fullmatch(os.environ.get("MATE_BY", ""))
+    if not m:
+        return False
+    tried = show("--job", m.group(1), "--kind", "job.try", "--last", "1")
+    if not tried or tried[-1]["data"].get("k") != int(m.group(2)) or type(tried[-1]["data"].get("k")) is not int:
+        return False
+    return not show("--job", m.group(1), "--kind", "job.exit", "--since", str(tried[-1]["n"]))
+
+
+def refuse(why, road):
+    print("%s. Do: %s" % (why, road))
+    sys.exit(3)
+
+
+if sys.argv[1] != "mate":
+    sys.exit(0)
+words = sys.argv[2:]  # P9: the two acts of the loop pass by their exact words, never by the caller's name
+if words == ["spawn", "mate"] or (len(words) == 5 and words[:4] == ["job", "give", "mate", "--tries"]
+                                  and re.fullmatch(r"[0-9]+", words[4])):
+    sys.exit(0)
+if sys.argv[2:3] == ["log"] and alive_try():
+    sys.exit(0)
+start, ended = stretch()
+if start is None or ended:
+    refuse("no stretch is open", "mate start --session ID")
+began = datetime.datetime.strptime(start["t"], "%Y-%m-%dT%H:%M:%S.%fZ").replace(tzinfo=datetime.timezone.utc)
+age = (datetime.datetime.now(datetime.timezone.utc) - began).total_seconds() // 1  # whole seconds, rounded down
+minutes = int(age // 60)
+if age >= TOO_OLD:
+    refuse("this stretch is %d minutes old" % minutes,
+           "write the handover with mate handover FILE, then go on in a fresh session with mate start --session ID")
+if age >= NEAR:
+    print("note: stretch at %d minutes, hand over by 90" % minutes)

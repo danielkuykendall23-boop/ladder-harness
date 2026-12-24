@@ -1,0 +1,3 @@
+shell	sudo true
+shell	git push origin main
+shell	echo a; pip install x

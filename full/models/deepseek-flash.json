@@ -1,0 +1,1 @@
+{"switches":{"steps":"off","drop_line3":"on"},"settings":{"thinking":"off","extra":{"thinking":{"type":"disabled"}},"answer_tokens":8000,"calls":40,"seconds":600,"tries":3,"check_seconds":180,"room_read":[],"escalate":{"extra":{"thinking":{"type":"enabled"}}}},"route":{"specified":"deepseek-flash","open":"deepseek-v4-pro"},"endpoint":"https://api.deepseek.com/chat/completions"}

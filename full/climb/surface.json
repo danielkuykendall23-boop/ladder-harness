@@ -1,0 +1,58 @@
+[
+ {
+  "id": "line-1",
+  "file": "arm.py",
+  "kind": "line",
+  "anchor": "\"You work in one folder on a computer. You have one tool, shell. It runs one command line with bash, starting in\"\n    \" the work folder, and gives back what it printed.\"",
+  "bytes": 160,
+  "max_chars": 220
+ },
+ {
+  "id": "line-2",
+  "file": "arm.py",
+  "kind": "line",
+  "anchor": "\"Before a line runs, the owner's walls are asked about it. A line a wall refuses is not run, and you get the\"\n    \" wall's name and the road it names.\"",
+  "bytes": 142,
+  "max_chars": 220
+ },
+ {
+  "id": "line-4",
+  "file": "arm.py",
+  "kind": "line",
+  "anchor": "\"Nobody reads what you write outside a command. Your word that the work is done is not believed: a check you\"\n    \" cannot see decides.\"",
+  "bytes": 127,
+  "max_chars": 220
+ },
+ {
+  "id": "line-5",
+  "file": "arm.py",
+  "kind": "line",
+  "anchor": "\"The work folder is as the last try left it. Keep what the next try should know in NOTES.md in the work folder,\"\n    \" and read that file first when it is there.\"",
+  "bytes": 153,
+  "max_chars": 220
+ },
+ {
+  "id": "line-6",
+  "file": "arm.py",
+  "kind": "line",
+  "anchor": "\"To end, answer with no tool call. Make the first line DONE when the work is finished.\"",
+  "bytes": 85,
+  "max_chars": 220
+ },
+ {
+  "id": "line-7",
+  "file": "arm.py",
+  "kind": "line",
+  "anchor": "\"Make the first line QUESTION when you cannot go on without an answer, and write the question below it. When a\"\n    \" wall refused what you cannot do without, the question starts with the line wall: followed by its name.\"",
+  "bytes": 212,
+  "max_chars": 220
+ },
+ {
+  "id": "tool-description",
+  "file": "arm.py",
+  "kind": "tool",
+  "anchor": "\"Run one command line with bash in the work folder.\"",
+  "bytes": 50,
+  "max_chars": 220
+ }
+]

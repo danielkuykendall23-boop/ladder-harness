@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+# page: merging, publishing, installing, signing in and root are the owner's: put them to him
+"""Wall 30-his: what the owner kept for himself.
+
+Refuses a shell line that merges, publishes, installs, signs in or becomes root, and lets mate acts pass.
+This is a list, and a list can be written around: it stops the plain cases and the honest mistake.
+Run as: 30-his mate WORD... or 30-his shell LINE. Exit 0 lets the act pass, 3 refuses it."""
+import re
+import sys
+
+HIS = ["sudo", "su", "git merge", "git push", "gh pr merge", "gh release create", "gh auth login", "npm publish",
+       "npm install", "pip install", "pip3 install", "brew install", "apt install", "apt-get install",
+       "docker login", "ssh-copy-id", "ssh-keygen"]
+PASSED_OVER = {"env", "nohup", "time", "command", "exec"}
+CUT = re.compile(r"\$\(|[;&|\n()`]")  # where one command ends and the next begins
+WHITE = re.compile("[\t\n\x0b\x0c\r \x85\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000]+")
+SETTING = re.compile(r"[A-Za-z_][A-Za-z0-9_]*=")
+
+
+def refuse(words):
+    print("%s is the owner's to do. Do: put it to the owner as a question" % words)
+    sys.exit(3)
+
+
+if sys.argv[1] != "shell":
+    sys.exit(0)
+line = sys.argv[2]
+for command in CUT.split(line):
+    words = [w for w in WHITE.split(command) if w]
+    i = 0  # pass over VAR=value, the five wrappers, and words with - after any of them
+    while i < len(words) and (SETTING.match(words[i]) or words[i] in PASSED_OVER or (i and words[i].startswith("-"))):
+        i += 1
+    for his in HIS:
+        if words[i:i + len(his.split())] == his.split():
+            refuse(his)
+if re.search(r"\bsudo\b", line):
+    refuse("sudo")

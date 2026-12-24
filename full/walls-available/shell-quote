@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Wall shell-quote: refuse a shell line whose unquoted part runs a hidden read (a command or process substitution)
+or a network fetch. Pipes, lists, redirections and here-documents pass (P17 A.26). Exit 0 passes, 3 refuses."""
+import re
+import sys
+
+FETCH = {"curl", "wget", "nc", "ncat", "netcat", "telnet", "ssh", "scp", "sftp", "ftp", "rsync", "socat"}
+HERE = re.compile(r"<<-?\s*(['\"]?)([A-Za-z_][A-Za-z0-9_]*)\1")
+
+
+def _subst(s, i):
+    """A substitution starts at s[i]: $( or a backquote, or <( and >( of a process substitution."""
+    return s[i] == "`" or s[i] in "$<>" and s[i + 1:i + 2] == "("
+
+
+def _line(s):
+    """(refused, here-documents opened on this line as (delimiter, quoted)) for one line of the command."""
+    quote, i, word, words, docs = None, 0, "", [], []
+    while i < len(s):
+        c = s[i]
+        if quote == "'":
+            quote = None if c == "'" else quote
+        elif quote == '"':
+            if c == "\\":
+                i += 1
+            elif c == '"':
+                quote = None
+            elif _subst(s, i):
+                return True, docs
+        elif c == "\\":
+            i, word = i + 1, word + s[i + 1:i + 2]
+        elif c in "'\"":
+            quote = c
+        elif _subst(s, i):
+            return True, docs
+        elif c == "<" and s[i + 1:i + 2] == "<" and HERE.match(s, i):
+            m = HERE.match(s, i)
+            docs.append((m.group(2), bool(m.group(1))))
+            i = m.end() - 1
+        elif c.isspace() or c in ";|&()<>":
+            words, word = words + [word] if word else words, ""
+        else:
+            word += c
+        i += 1
+    words += [word] if word else []
+    return any(w.rsplit("/", 1)[-1] in FETCH or "/dev/tcp/" in w or "/dev/udp/" in w for w in words), docs
+
+
+def bad(text):
+    lines, docs = text.split("\n"), []
+    for line in lines:
+        if docs:  # a line of a here-document: only an unquoted one expands substitutions
+            name, quoted = docs[0]
+            if line.strip() == name:
+                docs.pop(0)
+            elif not quoted and any(_subst(line, i) for i in range(len(line))):
+                return True
+            continue
+        refused, opened = _line(line)
+        if refused:
+            return True
+        docs += opened
+    return False
+
+
+line = " ".join(sys.argv[2:]) if len(sys.argv) > 2 else ""
+if sys.argv[1:2] == ["shell"] and bad(line):
+    sys.stdout.write("the line runs a hidden read or a network fetch. Do: run it without $( ), backquotes, <( ) "
+                     "and network tools\n")
+    sys.exit(3)
+sys.exit(0)

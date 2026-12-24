@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""edit-block FILE NAME: replace the lines between # >>> NAME and # <<< NAME with standard input."""
+import sys
+
+
+def refuse(why, road):
+    sys.stderr.write("refused: %s. Do: %s\n" % (why, road))
+    return 2
+
+
+def main(argv):
+    if len(argv) != 3:
+        return refuse("edit-block takes FILE NAME", "run edit-block FILE NAME")
+    path, name = argv[1], argv[2]
+    try:
+        raw = open(path, "rb").read()
+    except OSError as error:
+        return refuse("cannot read %s: %s" % (path, error), "give a file that is there")
+    lines = raw.splitlines(keepends=True)
+    start, end, starts, ends = b"# >>> " + name.encode(), b"# <<< " + name.encode(), [], []
+    for i, line in enumerate(lines):
+        bare = line.rstrip(b"\r\n")
+        if bare == start:
+            starts.append(i)
+        elif bare == end:
+            ends.append(i)
+    if len(starts) != 1 or len(ends) != 1 or starts[0] >= ends[0]:
+        return refuse("block %s is missing or repeated in %s" % (name, path), "give one block with both markers")
+    body = sys.stdin.buffer.read()
+    if body and not body.endswith(b"\n"):
+        body += b"\n"
+    out = b"".join(lines[:starts[0] + 1]) + body + b"".join(lines[ends[0]:])
+    try:
+        with open(path, "wb") as handle:
+            handle.write(out)
+    except OSError as error:
+        return refuse("cannot write %s: %s" % (path, error), "make the file writable")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
