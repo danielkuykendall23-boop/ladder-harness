@@ -30,7 +30,7 @@ answer that thinks. On HumanEval it solved as many at more than twice the tokens
 4. Only then does it start an agent, a slow helper that works on a command line. The agent's last answer is handed in on its word.
 
 <!-- steps -->
-On MBPP the first answer solves 79.0 percent. With the repairs it is 88.8 percent, or 87.9 within 300 seconds, for 1,148 tokens a question. The agent brings it to 95.8,
+On MBPP, averaged over the three runs, the first answer solves 79.0 percent. With the repairs it is 88.8 percent, or 87.9 within 300 seconds, for 1,148 tokens a question. The agent brings it to 95.8,
 and takes 69 percent of all tokens. DeepSeek Harness, an agent with the same model, is reported at 90.3 percent for 53,980.
 <!-- end -->
 
