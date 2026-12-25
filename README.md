@@ -59,8 +59,7 @@ Qwen3.5 4B, and in a second study HarnessMM with its decision graphs off. Of the
 On MBPP the ladder spends about a third of the main version's tokens in the first study, and about a quarter of what its second study reports. Cut at 300 seconds on our
 machine, a gap as large as the one to 91.8 percent would still turn up about 39 times in 100 if two programs were equally good, and one as large as that to 95.3 percent about 69 times in 100. So we cannot tell our share from theirs, and we do not claim a higher one.
 
-On the harder tests of HumanEval+, 76.6 percent of our runs hold, on 97 questions. Qwen3 4B, with no harness but
-thinking first, is reported at 87.8 and 89.0 on all 164.
+On the harder tests of HumanEval+, 76.6 percent of our runs hold, on 97 questions.
 <!-- end -->
 
 Before you quote it:
