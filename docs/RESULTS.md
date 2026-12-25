@@ -57,7 +57,7 @@ print that share: the script that makes our paper counts it, and a test of the f
 If two programs were equally good, a gap as large as the one to 91.8 percent would then still turn up about 39 times in 100, and one as large as that to 95.3 about 69 times in 100. In full time it is about 10 times in 100 and
 almost always (Fisher's exact test, two sided, one pair at a time, counted over 257 questions). So we cannot tell our share from theirs, and we do not claim a higher one.
 
-A few runs cost most of the tokens: 30 of 771 hold 57 percent of them. The 95 percent interval of the mean, from redrawing the questions, is 2,400 to
+A few runs cost most of the tokens: 30 of 771 hold 57 percent of them. The 95 percent interval of the mean, from redrawing the questions, is 2,500 to
 5,200. The ladder reads 2,768 tokens a question and writes 965, HarnessMM on DeepSeek Harness reads 6,840 and writes 3,770.
 
 With one test shown and the rest hidden, the large program solved 74 of 85 practice questions.

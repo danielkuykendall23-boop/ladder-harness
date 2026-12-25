@@ -56,7 +56,7 @@ Qwen3.5 4B, and in a second study HarnessMM with its decision graphs off. Of the
 | | HarnessMM on DeepSeek Harness | 11,620 | 4.2 | 85.7% | the same | its authors |
 | | HarnessMM on Codex | 47,020 | 5.1 | 90.8% | the same | its authors |
 
-On MBPP the ladder spends about a third of the main version's tokens in the first study, and about a quarter of what its second study reports. Cut at 300 seconds on our
+On MBPP the ladder spends about a third of the main version's tokens in the main study, and about a quarter of what its second study reports. Cut at 300 seconds on our
 machine, a gap as large as the one to 91.8 percent would still turn up about 39 times in 100 if two programs were equally good, and one as large as that to 95.3 percent about 69 times in 100. So we cannot tell our share from theirs, and we do not claim a higher one.
 
 On the harder tests of HumanEval+, 76.6 percent of our runs hold, on 97 questions.
@@ -72,7 +72,7 @@ Before you quote it:
 - **We have not shown that repair beats asking again.** Two studies disagree: [one](https://arxiv.org/abs/2607.26117) finds that small models do at least as well
   when simply asked again, [the other](https://arxiv.org/abs/2604.10508) that repair does as well or better for three larger models and worse for one of 8 billion. On 118 practice
   questions, one run each, we asked again with new seeds until the shown tests passed. That solved 109 and the ladder 114 within 300 seconds, pauses left out, which is too close to call. Asking again took at least
-  1,575 tokens a question against 2,909. Two of its nine misses were first answers that ran past 300 seconds, although the ladder got the same request answered in seconds. The sampling
+  1,575 tokens a question against 2,909. Two of its nine misses were first answers that ran past 300 seconds, although the ladder got the same request answered within a minute. The sampling
   had been picked with the ladder on these same questions, which may favor it. [records/practice/](records/practice/) has both. The small script that asked again is not in this repository, and the test questions have not been
   asked this way yet.
 <!-- made -->
@@ -123,7 +123,7 @@ tried on. `python3 -m ladder --help` lists the settings, such as another server 
 
 ## Read more
 
-- [The paper](docs/paper.pdf), *Check First, Pay Later*: what each step earns, what did not work, how the work was done
+- [The paper](docs/paper.pdf), *Tests Before Agents*: what each step earns, why it needs so few tokens, what did not work, how the work was done
 - [docs/RESULTS.md](docs/RESULTS.md): every table, how to read it, and how to measure your own model
 - [docs/HOW.md](docs/HOW.md): how it was made, and our mistakes
 - [docs/ROOM.md](docs/ROOM.md): the locked container, and what it does not stop
