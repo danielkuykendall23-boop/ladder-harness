@@ -1,0 +1,80 @@
+# The plan of the main test, written before its runs
+
+The test asks when an agent is worth its tokens (Section 4.3 of the paper). This page holds what was written down before each run and what was
+changed later, with the time in UTC. It came to GitHub on 26 December 2026, after the first run had been read and before the second run started. So the
+date on GitHub vouches for the plan of the second run. For the plan of the first run there is only our word.
+
+The program is [bench/worth/worth.py](../bench/worth/worth.py). The runs are in `records/practice/`, one line for each question.
+
+## The first run, planned on 26 December before 06:15, when it started
+
+**Why.** The paper showed what the agent costs and what it adds, and not what the same tokens would have added as fresh answers.
+
+**Questions.** The 547 questions of the full MBPP that are not in the sanitized 427. None of our programs had met them. Two that need code the task does
+not show are out, and so is every question whose own reference answer fails its own tests. 545 are left.
+
+**Program.** The code of this repository as it made the paper's numbers, with the same model and settings, seed 101, up to three questions at a time, one run each.
+
+**What runs.** The first answer as in the paper. If a shown test fails, two ways go on, and neither sees the other. *Climb* is up to two repairs and then
+the agent. *Fresh* is the first request again, with new seeds and the sampling of the later requests, until the tests hold. The agent and the fresh
+answers have the same limits of 40 calls, 600 seconds and about 40,000 tokens.
+
+**What is asked, in this order.** Two repairs against two fresh answers, on every question whose first answer failed. The agent against fresh answers, on
+every question where both repairs failed. What the agent uses where the first answer was right, on every eighth of those. Each pair by McNemar's exact test, two sided.
+
+**What the paper then says.** If one way is ahead with p under 0.05, that. If not, that the two cannot be told apart, with both prices.
+
+**Prediction.** The first answer is right on 60 to 65 percent. Repairs and two fresh answers are level. The agent solves about 45 percent of what is left,
+fresh answers about 38, and the two cannot be told apart.
+
+**Added at 06:23, with 4 questions done and none of them at the agent.** A third count: of the questions that fresh answers did not solve, how many the
+agent solved, and for how many tokens each. The two programs as a whole. The interval of the gap beside every p. A p between 0.025 and 0.05 is called weak.
+
+**Added at 13:40, with 340 questions done and no result read.** The run was to stop at 15:00 and goes on until every question is done.
+
+## What the first run showed, read at 16:55
+
+The agent solved 71 of 124 and fresh answers 56 (p = 0.014). Two repairs solved 69 of 193 and two fresh answers 50 (p = 0.025). The first prediction was
+wrong in part: there was a gap where none was expected.
+
+The limits were the same and did not bind the same. The 600 seconds ended fresh answers on 40 of the 124 questions and the agent on 11.
+
+**Decided after seeing this, at 17:15:** every way that the 600 seconds had ended goes on with 3,600 seconds. Fresh answers go on where they had stopped,
+the agent starts over. The paper says that the agent solves more only if that holds with the longer time too.
+
+**Found after seeing it, at 20:10, by a reader who was asked to attack the paper.** The 24,000 tokens at which the agent passes fresh answers come from the
+limits of time and calls: 66 of the 68 fresh ways that failed had been stopped by then, none by its tokens. And three fresh answers solve about as many
+as two repairs, for less than half the tokens. Both were found in one run, after it was read, so the second run tests them.
+
+## The second run, planned at 20:11 on 26 December, before its first question
+
+**What runs.** All 193 questions whose first answer failed in the first run, with seed 102, the 124 that two repairs did not solve first. On each, three
+ways that do not see each other: fresh answers until they pass or about 40,000 tokens are spent, with no limit on calls; two repairs of a first answer; the
+agent with its limits of 40 calls and about 40,000 tokens. Each has 7,200 seconds, so that tokens decide. Three questions run at a time.
+
+**What is counted.**
+
+1. *The agent against fresh answers at the same tokens*, on the 124 and on all 193: solved, McNemar's exact test, tokens and seconds for each solved question.
+2. *The price of the next solved question* on the 124, for the fresh answers 1 to 4, 5 to 10, 11 to 40 and from 41 on: the tokens used in the group, divided by
+   the questions solved in it. Beside it the agent on what is left after 4, 10 and 40 fresh answers.
+3. *Repairs against fresh answers* on the 193: two repairs against two, three and eight fresh answers: solved, tokens a question, McNemar's exact test.
+4. *Two orders of a ladder* on the 193, put together from ways that all start anew: two repairs and then the agent, as the program does now, against four fresh
+   answers and then the agent.
+5. *Time*: seconds for each solved question by each way. Three questions share the machine, so seconds are compared only with each other.
+
+**Predictions.**
+
+1. Close: the agent about 70 and fresh answers about 68 of the 124, not to be told apart, with fresh answers ahead over most of the range.
+2. The price goes up from group to group. The first is far below the agent's price and the third near it.
+3. Three fresh answers solve as many as two repairs, within 8 questions, for at most 60 percent of the tokens.
+4. Four fresh answers and the agent solve at least as many as two repairs and the agent, for fewer tokens.
+5. The agent needs fewer seconds for each solved question.
+
+**What the paper may say.** A statement found in the first run is told as confirmed only if its prediction holds in this run by itself. If not, the paper
+gives both runs and drops the statement. "The agent solves more", or "fresh answers solve more", only if both runs with the longer time point the same way
+and an exact test over the questions, each question counted once, gives p under 0.05 for both together.
+
+**If a first answer passes this time**, the question counts as solved by the repairs with no repair tokens, and the number of such questions is told.
+
+**Said beforehand.** All these questions were picked by a failed first answer, for all ways alike. There are no harder tests for them, so solved means
+that the shown tests pass. The second run has to have the 124 whole by 17:00 on 27 December, or it is told as unfinished.
