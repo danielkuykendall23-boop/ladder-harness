@@ -4,7 +4,7 @@ The test asks when an agent is worth its tokens (Section 4.3 of the paper). This
 changed later, with the time in UTC. It came to GitHub on 26 December 2026, after the first run had been read and before the second run started. So the
 date on GitHub vouches for the plan of the second run. For the plan of the first run there is only our word.
 
-The program is [bench/worth/worth.py](../bench/worth/worth.py). The runs are in `records/practice/`, one line for each question.
+The program is [study/worth.py](../study/worth.py). The runs are in `records/practice/`, one line for each question.
 
 ## The first run, planned on 26 December before 06:15, when it started
 

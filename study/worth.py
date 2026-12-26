@@ -13,7 +13,7 @@ explains. The first run had {"seconds": 600}, `on` had 3600 and `again` 7200. It
 import argparse, collections, concurrent.futures, dataclasses, hashlib, json, math, os, pathlib, random, sys, threading  # noqa: E401
 
 HERE = pathlib.Path(__file__).resolve().parent
-RELEASE = pathlib.Path(os.environ.get("LADDER") or HERE.parents[1])
+RELEASE = pathlib.Path(os.environ.get("LADDER") or HERE.parent)
 sys.dont_write_bytecode = True
 sys.path[:0] = [str(RELEASE), str(RELEASE / "bench")]
 import bench  # noqa: E402
