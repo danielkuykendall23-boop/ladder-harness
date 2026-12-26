@@ -70,8 +70,16 @@ agent with its limits of 40 calls and about 40,000 tokens. Each has 7,200 second
 4. Four fresh answers and the agent solve at least as many as two repairs and the agent, for fewer tokens.
 5. The agent needs fewer seconds for each solved question.
 
-**Two words made exact, at 20:24, still before its first question.** Far below, in prediction 2, means less than half of the agent's price on what four fresh
-answers left. Near means within a factor of two of its price on what ten left.
+**Made exact at 20:24, still before its first question.** Far below, in prediction 2, means less than half of the agent's price on what four fresh answers
+left. Near means within a factor of two of its price on what ten left.
+
+**A sixth count, added at 20:33, still before its first question.** A second reader found in the first run that "what ten fresh answers have left" also counted
+questions on which the clock had stopped the fresh answers sooner. Left now means that so many answers were really given and all failed. On the questions
+where four, and where ten, had really failed, the agent is set against the fresh answers that came after them: solved, McNemar's exact test, tokens for each
+solved question. In the first run the agent solved 34 of the 72 questions where four had failed, for 56,335 tokens each, and further fresh answers 17, for
+41,043 each. Where ten had failed it was 26 against 10 of 57, for 57,746 and 50,838 each. There the clock and the 40 calls still held the fresh answers back.
+*Prediction 6:* the agent solves more of these questions than further fresh answers in the second run too, after four and after ten, at a price for each
+within a factor of two. This becomes the paper's answer only if p is under 0.05 in the second run by itself.
 
 **What the paper may say.** A statement found in the first run is told as confirmed only if its prediction holds in this run by itself. If not, the paper
 gives both runs and drops the statement. "The agent solves more", or "fresh answers solve more", only if both runs with the longer time point the same way
