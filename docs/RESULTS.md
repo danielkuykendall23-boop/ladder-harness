@@ -168,6 +168,14 @@ the seed of the split are the same as ours. How the names of the set and of the 
 about 100 of the 257 of MBPP. On HumanEval its model thinks and may write 32,768 tokens a reply, ours mostly does not think and may write 8,000. Hold them beside the column
 `tokens per run`.
 
+<!-- theirs -->
+We also ran HarnessMM ourselves, with the setup that its authors publish for HumanEval (commit e6d4f52, with thinking), three times on the same 98 questions, machine and model server.
+It solved 89, 89 and 85 of them within its limit of 300 seconds, 89.5 percent of 294 runs, for at least 6,231 tokens a question. This code solved 80, 81 and 81. That gap is hardly luck (p = 0.018, an exact test
+in which each question counts once). So with the tests hidden HarnessMM solves more, and the ladder costs about a quarter as much. The tokens are "at least" because the limit cut off 28 runs, and what those were still writing is not counted.
+They are about half of what its paper reports, and we do not know the whole reason. Pauses to cool the machine did not count toward its limit. In its third run a leftover process slowed the machine, which may have cost it a few questions.
+For MBPP its authors publish only the sums, so there is no run of ours. [records/theirs/humaneval-harnessmm.jsonl](../records/theirs/humaneval-harnessmm.jsonl) has a line for each run.
+<!-- end -->
+
 The examples in a task are often cases of the hidden test too: in 51 of the 62 practice questions whose examples the program can read. So the
 second step tries a small part of the exam. HarnessMM sees the same examples.
 

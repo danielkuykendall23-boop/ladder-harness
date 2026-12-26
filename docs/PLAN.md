@@ -70,6 +70,9 @@ agent with its limits of 40 calls and about 40,000 tokens. Each has 7,200 second
 4. Four fresh answers and the agent solve at least as many as two repairs and the agent, for fewer tokens.
 5. The agent needs fewer seconds for each solved question.
 
+**Two words made exact, at 20:24, still before its first question.** Far below, in prediction 2, means less than half of the agent's price on what four fresh
+answers left. Near means within a factor of two of its price on what ten left.
+
 **What the paper may say.** A statement found in the first run is told as confirmed only if its prediction holds in this run by itself. If not, the paper
 gives both runs and drops the statement. "The agent solves more", or "fresh answers solve more", only if both runs with the longer time point the same way
 and an exact test over the questions, each question counted once, gives p under 0.05 for both together.

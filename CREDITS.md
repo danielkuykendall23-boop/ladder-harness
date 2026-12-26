@@ -8,4 +8,6 @@
 - **Qwen3.5 4B**, by the Qwen team, the model used for every number here.
 - **vLLM**, which served it.
 - **pstack**, by Lauren Tan. In the last days we worked the way her skills do: a check on every step, and proof on the real thing.
-- **The steps themselves** are other people's ideas. [The paper](docs/paper.pdf) names whose, under "Related Work".
+- **The steps** are each an old idea by itself. [The paper](docs/paper.pdf) names whose, under "Related Work". The order of ours is closest to
+  [AdaCoder](https://arxiv.org/abs/2504.04220), by Yueheng Zhu and others, of April 2025. We found it after the Ladder was built, and no code
+  of it is in here.

@@ -1,4 +1,4 @@
-# The ladder
+# Ladder Harness
 
 A light program that lets an AI model on your own computer write short Python functions, fast and for few tokens. Where the task shows
 examples, it tries the first answer and each repair on them, but the agent's answer is handed in untried.
@@ -7,8 +7,8 @@ examples, it tries the first answer and each repair on them, but the agent's ans
 **With Qwen3.5-4B, a small model, in its best run of three it solves 96.1 percent of 257 MBPP test questions. The average of the three is 95.8 percent at 3,734 tokens a question. The paper of
 [HarnessMM](https://github.com/microsoft/HarnessMinusMinus), by researchers at Microsoft and Tsinghua University, reports 91.8 percent at 10,610 with
 the same small model. In a second study it reports 93.8 at 13,170, and 95.3 at 16,190 with its decision graphs off. On these questions both programs see the tests that decide, but our runs had
-more time: at HarnessMM's limit of 300 seconds ours stands at 94.0 percent.** So we claim a lower cost, not a higher share solved. Half of the MBPP runs ended within 7 seconds, pauses to cool the
-machine included, on one NVIDIA DGX Spark, a computer that stands on a desk. On the 224 questions that MBPP+ also covers, 77.8 percent of our runs pass its harder tests too, with no limit of 300 seconds.
+more time: at HarnessMM's limit of 300 seconds ours stands at 94.0 percent.** So we claim a lower cost, not a higher share solved. Half of the MBPP runs ended within 7 seconds
+on one NVIDIA DGX Spark, a computer that stands on a desk. On the 224 questions that MBPP+ also covers, 77.8 percent of our runs pass its harder tests too, with no limit of 300 seconds.
 <!-- end -->
 
 <img src="docs/price.svg" width="560" alt="Tokens for a question and share solved, on MBPP and on HumanEval: the ladder, HarnessMM and the two programs HarnessMM is built on.">
@@ -54,6 +54,7 @@ Qwen3.5 4B, and in a second study HarnessMM with its decision graphs off. Of the
 | | HarnessMM, slow steps only | 15,040 | not given | 93.4% | the same | its authors |
 | HumanEval, 98 questions, tests hidden | the ladder, average of three runs | 1,553 | 1.5 | 82.3% | 82.3% | us |
 | | HarnessMM on DeepSeek Harness | 11,620 | 4.2 | 85.7% | the same | its authors |
+| | the same, average of three runs | at least 6,231 | 4.9 | 89.5% | the same | us |
 | | HarnessMM on Codex | 47,020 | 5.1 | 90.8% | the same | its authors |
 
 On MBPP the ladder spends about a third of the main version's tokens in the main study, and about a quarter of what its second study reports. Cut at 300 seconds on our
@@ -64,17 +65,18 @@ On the harder tests of HumanEval+, 76.6 percent of our runs hold, on 97 question
 
 Before you quote it:
 
-- **The numbers of HarnessMM are from its paper, and we measured ours.** The model, the public sets, the number of questions, the published
+- **The numbers of HarnessMM are from its paper, except one row, and we measured ours.** For HumanEval its authors publish the setup, so we ran that too, and it
+  solved more than the ladder ([docs/RESULTS.md](docs/RESULTS.md)). In the other rows the model, the public sets, the number of questions, the published
   seed and the way tokens are counted are the same. How the names of the set and of the questions are written enters HarnessMM's shuffle, and that is
   not published, so about 100 of the 257 may differ. On HumanEval its model thinks, and ours mostly does not.
 - **On MBPP the task shows the tests that decide**, to both programs. A pass there means that the shown tests hold. On HumanEval they are hidden.
 - **We gave our runs more time.** HarnessMM stops a question after 300 seconds. The column "within 300 seconds" shows ours at that limit, on our machine.
-- **We have not shown that repair beats asking again.** Two studies disagree: [one](https://arxiv.org/abs/2607.26117) finds that small models do at least as well
-  when simply asked again, [the other](https://arxiv.org/abs/2604.10508) that repair does as well or better for three larger models and worse for one of 8 billion. On 118 practice
-  questions, one run each, we asked again with new seeds until the shown tests passed. That solved 109 and the ladder 114 within 300 seconds, pauses left out, which is too close to call. Asking again took at least
-  1,575 tokens a question against 2,909. Two of its nine misses were first answers that ran past 300 seconds, although the ladder got the same request answered within a minute. The sampling
-  had been picked with the ladder on these same questions, which may favor it. [records/practice/](records/practice/) has both. The small script that asked again is not in this repository, and the test questions have not been
-  asked this way yet.
+- **Asking again did as well as our repairs, for less.** On 545 other questions of MBPP, one run each, the first answer failed 193 times. Two repairs then
+  solved 69 for 6,190 tokens a question, and three fresh answers 67 for 2,877. Of the 124 questions that two repairs left, the agent solved 71 and fresh
+  answers 56, but the limit on time stopped the fresh ones more often. A second run gives both the time they need: its plan, written before it started, is in
+  [docs/PLAN.md](docs/PLAN.md), the program in [study/](study/worth.py) and the rows in [records/practice/](records/practice/). Two studies of others disagree on repair:
+  [one](https://arxiv.org/abs/2607.26117) finds that models with weak first answers do better when simply asked again, [the other](https://arxiv.org/abs/2604.10508) that repair does as
+  well or better for three larger models and worse for one of 8 billion.
 <!-- made -->
 - **This code made our rows.** It was rewritten from a larger program, in [full/](full/README.md), whose own rows are in [docs/RESULTS.md](docs/RESULTS.md).
   On HumanEval the larger one solved more, 86.4 percent at 2,026 tokens a question. The build before that one averaged 86.0 percent at 2,374 over four runs, with 89.8 in the best, and is
@@ -123,7 +125,7 @@ tried on. `python3 -m ladder --help` lists the settings, such as another server 
 
 ## Read more
 
-- [The paper](docs/paper.pdf), *Tests Before Agents*: what each step earns, why it needs so few tokens, what did not work, how the work was done
+- [The paper](docs/paper.pdf), *The Ladder: When Is an Agent Worth Its Tokens?*: what each step earns, why it needs so few tokens, what did not work, how the work was done
 - [docs/RESULTS.md](docs/RESULTS.md): every table, how to read it, and how to measure your own model
 - [docs/HOW.md](docs/HOW.md): how it was made, and our mistakes
 - [docs/ROOM.md](docs/ROOM.md): the locked container, and what it does not stop
