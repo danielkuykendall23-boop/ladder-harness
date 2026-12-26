@@ -81,6 +81,12 @@ solved question. In the first run the agent solved 34 of the 72 questions where 
 *Prediction 6:* the agent solves more of these questions than further fresh answers in the second run too, after four and after ten, at a price for each
 within a factor of two. This becomes the paper's answer only if p is under 0.05 in the second run by itself.
 
+**A seventh count, added at 21:21, still before its first question.** There are no harder tests for these questions, so the program now keeps every file a way
+ends with, and nothing else about the run changes. After the run new inputs are made from those of the shown tests by small fixed changes, the way EvalPlus does it.
+The question's own reference answer says what should come out, and an input on which it fails or does not give the same result twice is left out. Told is the share of
+solved files of each way that agree with the reference on every input. The references of these questions were never checked by hand, so the shares are compared
+with each other and are no scores. *Prediction 7:* repaired files agree least often, as on the harder tests of the 257.
+
 **What the paper may say.** A statement found in the first run is told as confirmed only if its prediction holds in this run by itself. If not, the paper
 gives both runs and drops the statement. "The agent solves more", or "fresh answers solve more", only if both runs with the longer time point the same way
 and an exact test over the questions, each question counted once, gives p under 0.05 for both together.

@@ -44,6 +44,11 @@ def said(model, clock, passed, **more):
             "seconds": round(clock.now(), 2), "held": round(clock.held, 2), **more}
 
 
+def text(answer):
+    """The file a way ended with, kept in its row, so that other tests can be laid on it later."""
+    return answer.decode(errors="replace") if isinstance(answer, bytes) else answer
+
+
 def asked(entry):
     """An entry of the set as the question that every way gets."""
     return bench.mbpp_question({**entry, "prompt": entry["text"], "test_imports": []})
@@ -61,7 +66,7 @@ def by_agent(question, settings, log):
     clock = Clock(settings.pause_file); model = Model(settings, clock, log)
     made, why = agent.work_on(question.task, settings, model, clock, question.start, Room, log)
     clock.over.set()
-    return said(model, clock, right(question, made, settings), why=why)
+    return said(model, clock, right(question, made, settings), why=why, file=text(made))
 
 
 def by_fresh(question, settings, log, old=None):
@@ -80,7 +85,7 @@ def by_fresh(question, settings, log, old=None):
     except OutOfTime:
         why = "seconds"
     clock.over.set()
-    return said(model, clock, why == "pass" and right(question, answer, settings), why=why, tries=tries)
+    return said(model, clock, why == "pass" and right(question, answer, settings), why=why, tries=tries, file=text(answer))
 
 
 def one(number, entry, settings, folder):
@@ -94,7 +99,7 @@ def one(number, entry, settings, folder):
         answer, ended, checks = ladder.climb(question.task, settings, model, Room, log)
         clock.over.set()
         line.update(ended=ended, checks=checks, first_tokens=model.counts["first_tokens"], repair_tokens=model.counts["repair_tokens"],
-                    climb=said(model, clock, right(question, answer, settings)))
+                    climb=said(model, clock, right(question, answer, settings), file=text(answer)))
         if ended != "first":
             log(arm="fresh"); line["fresh"] = by_fresh(question, settings, log)
         if ended == "agent":
@@ -126,7 +131,7 @@ def anew(old, entry, settings, folder):
         log(arm="fresh"); line["fresh"] = by_fresh(question, dataclasses.replace(settings, agent_calls=10 ** 6), log)
         log(arm="climb"); clock = Clock(settings.pause_file); model = Model(settings, clock, log)
         answer, ended, checks = ladder.climb(question.task, settings, model, Room, log); clock.over.set()
-        line.update(ended=ended, checks=checks, first_tokens=model.counts["first_tokens"], repair_tokens=model.counts["repair_tokens"], climb=said(model, clock, right(question, answer, settings)))
+        line.update(ended=ended, checks=checks, first_tokens=model.counts["first_tokens"], repair_tokens=model.counts["repair_tokens"], climb=said(model, clock, right(question, answer, settings), file=text(answer)))
         log(arm="agent"); line["agent"] = by_agent(question, settings, log)
     return line
 

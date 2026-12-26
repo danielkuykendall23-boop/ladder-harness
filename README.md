@@ -72,11 +72,12 @@ Before you quote it:
 - **On MBPP the task shows the tests that decide**, to both programs. A pass there means that the shown tests hold. On HumanEval they are hidden.
 - **We gave our runs more time.** HarnessMM stops a question after 300 seconds. The column "within 300 seconds" shows ours at that limit, on our machine.
 - **Asking again did as well as our repairs, for less.** On 545 other questions of MBPP, one run each, the first answer failed 193 times. Two repairs then
-  solved 69 for 6,190 tokens a question, and three fresh answers 67 for 2,877. Of the 124 questions that two repairs left, the agent solved 71 and fresh
-  answers 56, but the limit on time stopped the fresh ones more often. A second run gives both the time they need: its plan, written before it started, is in
-  [docs/PLAN.md](docs/PLAN.md), the program in [study/](study/worth.py) and the rows in [records/practice/](records/practice/). Two studies of others disagree on repair:
+  solved 69 for 6,190 tokens a question, and three fresh answers 67 for 2,877. Two studies of others disagree on repair:
   [one](https://arxiv.org/abs/2607.26117) finds that models with weak first answers do better when simply asked again, [the other](https://arxiv.org/abs/2604.10508) that repair does as
   well or better for three larger models and worse for one of 8 billion.
+- **The agent earned its tokens only after several failures.** Where four fresh answers had failed in that run, the agent solved 34 of 72 questions and further fresh
+  answers 17, for about 56,000 and 41,000 tokens each. Limits on time and calls had stopped many of the fresh ones. A second run lets tokens decide: its plan, public before it
+  started, is in [docs/PLAN.md](docs/PLAN.md), the program in [study/](study/worth.py), the rows in [records/practice/](records/practice/).
 <!-- made -->
 - **This code made our rows.** It was rewritten from a larger program, in [full/](full/README.md), whose own rows are in [docs/RESULTS.md](docs/RESULTS.md).
   On HumanEval the larger one solved more, 86.4 percent at 2,026 tokens a question. The build before that one averaged 86.0 percent at 2,374 over four runs, with 89.8 in the best, and is
