@@ -196,7 +196,7 @@ With only as many tokens as the first four fresh answers used, the agent solves 
 *Read and written tokens.* All counts above take every token alike. `study/split.py` reads from the saved talks how many the model read and how many it wrote (`records/practice/worth-split.jsonl`). Of the agent's tokens 80 and 81 percent were read, of the first four fresh
 answers' 15 and 17. With a written token at five times the price of a read one, the first four fresh answers cost 85 percent of the agent for each solved question in the first run and 106 in the second. They are cheaper up to a ratio of about 8 in the first run and 4 in the second.
 
-## Added at 20:50 on 27 December, after both runs: how the agent had been counted, and how long it had been let run
+## Added at 20:40 on 27 December, after both runs: how the agent had been counted, and how long it had been let run
 
 Reviews of the paper found two things that all counts above carry where they lay the agent beside fresh answers at the same tokens.
 
@@ -223,7 +223,7 @@ In the runs that it solved, 43 and 39 percent of the agent's tokens came after i
 
 **What this does to the answer.** The paper had said that an agent is worth its tokens only after resampling. That does not stand. From about 5,000 tokens a question on, no limit that we tried separates the agent from fresh answers at the same tokens, and at the same price the agent is ahead.
 
-## The third run, planned at 20:50 on 27 December and committed before it starts
+## The third run, planned at 20:40 on 27 December and committed at 20:41, before it started
 
 The rule above was found afterwards. This run tries it. Program: `study/third.py`. The 124 questions again, seed 103, the settings of the released code, two questions at a time, each way from the start and without seeing the other.
 
