@@ -238,3 +238,8 @@ Counted as in the table above by `study/count.py`: one limit for every question,
 4. With prompt tokens that are sent again at a tenth as well, it solves more beyond chance.
 
 All four are told in the paper, whatever they are. If 1 or 2 fails, the answer to the title says so. Nothing is read before the run is whole. If it is not whole at 09:00 on 28 December, the questions done by then are told as that, in the order fixed before the start.
+
+**Added to this plan at 20:48, while the run was going and before any of its rows had been read.** The counts above give the agent a softer limit than the fresh answers: the agent may finish the request that crosses the limit, while a fresh answer that crosses it is lost.
+So the main count now holds both to one rule: no new request after the limit, and the last one is counted whole and graded. The limit of fresh answers is the highest at which their mean cost is not above the agent's. In the first two runs that gives fresh answers 55 and 49
+questions for the same tokens (agent 57 and 56), 49 and 40 for the price with completion tokens five times as dear, and 43 and 38 with repeated prompt tokens at a tenth. The four predictions are read both ways, and where the two ways differ, that is told.
+As one test over all three runs, each question counts once: the exact sign flip test on its three differences, for each of the three prices.
