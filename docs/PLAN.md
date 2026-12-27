@@ -156,7 +156,11 @@ Count eight also asked for the solved questions within each limit of tokens:
 **How firm the 20 is.** With the questions redrawn 10,000 times the change comes after 20 in 54 percent of the draws in the first run and 68 in the second, after 40 in 31 and 25, after 4 in 12 and 2 and after 10 in 3 and 5.
 
 **What the paper says from this.** Count ten failed, so both runs are told and the paper does not say which way is ahead at the same tokens. An earlier draft had said so from the first run alone. The answer to
-the title now rests on count nine, which came out the same in both runs: the agent is the cheaper way to one more solved question after about 20 failed fresh answers.
+the title stays that an agent is worth its tokens only after resampling. It rests on count two, planned before the first question of this run: the first four fresh answers cost less than half of what the agent costs
+for each solved question, 15,290 against 44,515 tokens in the first run and 19,356 against 44,617 in the second, and redrawing the questions 10,000 times keeps them cheaper in 100 and 99.9 percent of the draws.
 
-**Counted afterwards and not planned.** On the 51 questions that 20 fresh answers had left, the agent solved 25 and further fresh answers 12, for 0.96 times the tokens (p = 0.007). Put together from
-both ways, 20 fresh answers and then the agent solve 86 of the 124 at 27,927 tokens a question, and 84 at 28,205 in the first run. The agent alone solved 72 in both, at 25,907 and 25,847.
+**Changed at 15:40 on 27 December.** For a few minutes this page had said that the answer rests on count nine, the change after 20. That place stands on 5 and 7 solved questions only, so it is told as uncertain and nothing leans on it.
+
+**Counted afterwards and not planned.** Both runs together at the mean of 10,000 tokens, each question counted once: p = 0.005 for fresh answers. The first run is the one in which this was found. On the 51 questions that 20 fresh
+answers had left, the agent solved 25 and further fresh answers 12, for 0.96 times the tokens (p = 0.007). Put together from both ways, four fresh answers and then the agent solve 80 of the 124 at 25,191 tokens a question in the first run
+and 77 at 26,514 in the second. Fresh answers alone solve 67 at 15,929 and 70 at 23,367, so each further question costs about 88,000 and 56,000 tokens.
