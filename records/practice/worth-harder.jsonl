@@ -1,126 +1,126 @@
-{"question": "MBPP/503", "was": "agent", "inputs": 50, "agrees": {"fresh": 50, "agent": 50}}
+{"question": "MBPP/503", "was": "agent", "inputs": 50, "agrees": {"fresh": 50, "agent": 50, "ended": 50}}
 {"question": "MBPP/843", "was": "agent", "inputs": 50, "agrees": {"fresh": 44}}
-{"question": "MBPP/538", "was": "agent", "inputs": 50, "agrees": {"fresh": 50, "climb": 50, "agent": 50}}
-{"question": "MBPP/642", "was": "agent", "inputs": 50, "agrees": {"fresh": 41, "agent": 41}}
-{"question": "MBPP/944", "was": "agent", "inputs": 50, "agrees": {"fresh": 50, "agent": 50}}
+{"question": "MBPP/538", "was": "agent", "inputs": 50, "agrees": {"fresh": 50, "climb": 50, "agent": 50, "ended": 50}}
+{"question": "MBPP/642", "was": "agent", "inputs": 50, "agrees": {"fresh": 41, "agent": 41, "ended": 41}}
+{"question": "MBPP/944", "was": "agent", "inputs": 50, "agrees": {"fresh": 50, "agent": 50, "ended": 50}}
 {"question": "MBPP/677", "was": "agent", "inputs": 0, "agrees": {}}
 {"question": "MBPP/761", "was": "agent", "inputs": 0, "agrees": {}}
-{"question": "MBPP/510", "was": "agent", "inputs": 50, "agrees": {"fresh": 48, "agent": 48}}
+{"question": "MBPP/510", "was": "agent", "inputs": 50, "agrees": {"fresh": 48, "agent": 48, "ended": 48}}
 {"question": "MBPP/335", "was": "agent", "inputs": 0, "agrees": {}}
-{"question": "MBPP/844", "was": "agent", "inputs": 34, "agrees": {"fresh": 30, "agent": 23}}
+{"question": "MBPP/844", "was": "agent", "inputs": 34, "agrees": {"fresh": 30, "agent": 23, "ended": 23}}
 {"question": "MBPP/481", "was": "agent", "inputs": 33, "agrees": {"fresh": 28}}
-{"question": "MBPP/150", "was": "agent", "inputs": 50, "agrees": {"fresh": 46, "agent": 50}}
+{"question": "MBPP/150", "was": "agent", "inputs": 50, "agrees": {"fresh": 46, "agent": 50, "ended": 50}}
 {"question": "MBPP/374", "was": "agent", "inputs": 0, "agrees": {}}
-{"question": "MBPP/920", "was": "agent", "inputs": 50, "agrees": {"fresh": 50, "agent": 50}}
-{"question": "MBPP/939", "was": "agent", "inputs": 50, "agrees": {"agent": 46}}
+{"question": "MBPP/920", "was": "agent", "inputs": 50, "agrees": {"fresh": 50, "agent": 50, "ended": 50}}
+{"question": "MBPP/939", "was": "agent", "inputs": 50, "agrees": {"agent": 46, "ended": 46}}
 {"question": "MBPP/31", "was": "agent", "inputs": 0, "agrees": {}}
-{"question": "MBPP/155", "was": "agent", "inputs": 29, "agrees": {"fresh": 29, "climb": 29, "agent": 29}}
+{"question": "MBPP/155", "was": "agent", "inputs": 29, "agrees": {"fresh": 29, "climb": 29, "agent": 29, "ended": 29}}
 {"question": "MBPP/884", "was": "agent", "inputs": 0, "agrees": {}}
-{"question": "MBPP/968", "was": "agent", "inputs": 46, "agrees": {"agent": 10}}
-{"question": "MBPP/954", "was": "agent", "inputs": 50, "agrees": {"fresh": 50, "agent": 50}}
+{"question": "MBPP/968", "was": "agent", "inputs": 46, "agrees": {"agent": 10, "ended": 10}}
+{"question": "MBPP/954", "was": "agent", "inputs": 50, "agrees": {"fresh": 50, "agent": 50, "ended": 50}}
 {"question": "MBPP/60", "was": "agent", "inputs": 0, "agrees": {}}
 {"question": "MBPP/13", "was": "agent", "inputs": 50, "agrees": {"fresh": 50}}
-{"question": "MBPP/529", "was": "agent", "inputs": 20, "agrees": {"fresh": 20, "agent": 20}}
+{"question": "MBPP/529", "was": "agent", "inputs": 20, "agrees": {"fresh": 20, "agent": 20, "ended": 20}}
 {"question": "MBPP/360", "was": "agent", "inputs": 0, "agrees": {}}
 {"question": "MBPP/907", "was": "agent", "inputs": 0, "agrees": {}}
-{"question": "MBPP/504", "was": "agent", "inputs": 22, "agrees": {"fresh": 21, "agent": 22}}
-{"question": "MBPP/881", "was": "agent", "inputs": 50, "agrees": {"fresh": 48, "agent": 50}}
+{"question": "MBPP/504", "was": "agent", "inputs": 22, "agrees": {"fresh": 21, "agent": 22, "ended": 22}}
+{"question": "MBPP/881", "was": "agent", "inputs": 50, "agrees": {"fresh": 48, "agent": 50, "ended": 50}}
 {"question": "MBPP/851", "was": "agent", "inputs": 0, "agrees": {}}
-{"question": "MBPP/500", "was": "agent", "inputs": 50, "agrees": {"fresh": 50, "agent": 50}}
+{"question": "MBPP/500", "was": "agent", "inputs": 50, "agrees": {"fresh": 50, "agent": 50, "ended": 50}}
 {"question": "MBPP/423", "was": "agent", "inputs": 23, "agrees": {"fresh": 23}}
 {"question": "MBPP/493", "was": "agent", "inputs": 0, "agrees": {}}
-{"question": "MBPP/903", "was": "agent", "inputs": 29, "agrees": {"fresh": 29, "agent": 29}}
+{"question": "MBPP/903", "was": "agent", "inputs": 29, "agrees": {"fresh": 29, "agent": 29, "ended": 29}}
 {"question": "MBPP/39", "was": "agent", "inputs": 50, "agrees": {"fresh": 33}}
-{"question": "MBPP/659", "was": "agent", "inputs": 50, "agrees": {"fresh": 50, "agent": 50}}
+{"question": "MBPP/659", "was": "agent", "inputs": 50, "agrees": {"fresh": 50, "agent": 50, "ended": 50}}
 {"question": "MBPP/198", "was": "agent", "inputs": 0, "agrees": {}}
 {"question": "MBPP/872", "was": "agent", "inputs": 50, "agrees": {"fresh": 50}}
-{"question": "MBPP/609", "was": "agent", "inputs": 46, "agrees": {"agent": 7}}
+{"question": "MBPP/609", "was": "agent", "inputs": 46, "agrees": {"agent": 7, "ended": 7}}
 {"question": "MBPP/205", "was": "agent", "inputs": 50, "agrees": {"fresh": 50, "climb": 50}}
-{"question": "MBPP/184", "was": "agent", "inputs": 50, "agrees": {"climb": 50, "agent": 50}}
+{"question": "MBPP/184", "was": "agent", "inputs": 50, "agrees": {"climb": 50, "agent": 50, "ended": 50}}
 {"question": "MBPP/24", "was": "agent", "inputs": 49, "agrees": {"climb": 10}}
 {"question": "MBPP/571", "was": "agent", "inputs": 0, "agrees": {}}
 {"question": "MBPP/1", "was": "agent", "inputs": 0, "agrees": {}}
-{"question": "MBPP/521", "was": "agent", "inputs": 50, "agrees": {"fresh": 24, "agent": 50}}
+{"question": "MBPP/521", "was": "agent", "inputs": 50, "agrees": {"fresh": 24, "agent": 50, "ended": 50}}
 {"question": "MBPP/416", "was": "agent", "inputs": 27, "agrees": {"fresh": 9}}
 {"question": "MBPP/218", "was": "agent", "inputs": 0, "agrees": {}}
-{"question": "MBPP/937", "was": "agent", "inputs": 50, "agrees": {"fresh": 50, "agent": 50}}
-{"question": "MBPP/951", "was": "agent", "inputs": 45, "agrees": {"fresh": 38, "agent": 26}}
+{"question": "MBPP/937", "was": "agent", "inputs": 50, "agrees": {"fresh": 50, "agent": 50, "ended": 50}}
+{"question": "MBPP/951", "was": "agent", "inputs": 45, "agrees": {"fresh": 38, "agent": 26, "ended": 26}}
 {"question": "MBPP/313", "was": "agent", "inputs": 0, "agrees": {}}
 {"question": "MBPP/497", "was": "agent", "inputs": 50, "agrees": {"fresh": 50}}
-{"question": "MBPP/537", "was": "agent", "inputs": 50, "agrees": {"agent": 50}}
-{"question": "MBPP/967", "was": "agent", "inputs": 50, "agrees": {"agent": 50}}
+{"question": "MBPP/537", "was": "agent", "inputs": 50, "agrees": {"agent": 50, "ended": 50}}
+{"question": "MBPP/967", "was": "agent", "inputs": 50, "agrees": {"agent": 50, "ended": 50}}
 {"question": "MBPP/853", "was": "agent", "inputs": 0, "agrees": {}}
-{"question": "MBPP/383", "was": "agent", "inputs": 29, "agrees": {"fresh": 28, "agent": 29}}
-{"question": "MBPP/507", "was": "agent", "inputs": 50, "agrees": {"agent": 50}}
+{"question": "MBPP/383", "was": "agent", "inputs": 29, "agrees": {"fresh": 28, "agent": 29, "ended": 29}}
+{"question": "MBPP/507", "was": "agent", "inputs": 50, "agrees": {"agent": 50, "ended": 50}}
 {"question": "MBPP/386", "was": "agent", "inputs": 0, "agrees": {}}
 {"question": "MBPP/846", "was": "agent", "inputs": 37, "agrees": {"fresh": 36}}
-{"question": "MBPP/969", "was": "agent", "inputs": 50, "agrees": {"fresh": 23, "agent": 23}}
+{"question": "MBPP/969", "was": "agent", "inputs": 50, "agrees": {"fresh": 23, "agent": 23, "ended": 23}}
 {"question": "MBPP/351", "was": "agent", "inputs": 37, "agrees": {"fresh": 16}}
-{"question": "MBPP/686", "was": "agent", "inputs": 50, "agrees": {"fresh": 50, "climb": 50, "agent": 50}}
-{"question": "MBPP/33", "was": "agent", "inputs": 23, "agrees": {"agent": 23}}
+{"question": "MBPP/686", "was": "agent", "inputs": 50, "agrees": {"fresh": 50, "climb": 50, "agent": 50, "ended": 50}}
+{"question": "MBPP/33", "was": "agent", "inputs": 23, "agrees": {"agent": 23, "ended": 23}}
 {"question": "MBPP/182", "was": "agent", "inputs": 0, "agrees": {}}
 {"question": "MBPP/134", "was": "agent", "inputs": 30, "agrees": {"fresh": 14}}
-{"question": "MBPP/21", "was": "agent", "inputs": 44, "agrees": {"fresh": 44, "agent": 44}}
-{"question": "MBPP/346", "was": "agent", "inputs": 20, "agrees": {"fresh": 3, "agent": 7}}
-{"question": "MBPP/830", "was": "agent", "inputs": 50, "agrees": {"fresh": 50, "climb": 50, "agent": 50}}
-{"question": "MBPP/714", "was": "agent", "inputs": 36, "agrees": {"fresh": 10, "climb": 10, "agent": 10}}
+{"question": "MBPP/21", "was": "agent", "inputs": 44, "agrees": {"fresh": 44, "agent": 44, "ended": 44}}
+{"question": "MBPP/346", "was": "agent", "inputs": 20, "agrees": {"fresh": 3, "agent": 7, "ended": 7}}
+{"question": "MBPP/830", "was": "agent", "inputs": 50, "agrees": {"fresh": 50, "climb": 50, "agent": 50, "ended": 50}}
+{"question": "MBPP/714", "was": "agent", "inputs": 36, "agrees": {"fresh": 10, "climb": 10, "agent": 10, "ended": 10}}
 {"question": "MBPP/483", "was": "agent", "inputs": 0, "agrees": {}}
-{"question": "MBPP/650", "was": "agent", "inputs": 50, "agrees": {"agent": 45}}
-{"question": "MBPP/121", "was": "agent", "inputs": 36, "agrees": {"fresh": 29, "agent": 30}}
+{"question": "MBPP/650", "was": "agent", "inputs": 50, "agrees": {"agent": 45, "ended": 45}}
+{"question": "MBPP/121", "was": "agent", "inputs": 36, "agrees": {"fresh": 29, "agent": 30, "ended": 30}}
 {"question": "MBPP/570", "was": "agent", "inputs": 50, "agrees": {"fresh": 50}}
 {"question": "MBPP/122", "was": "agent", "inputs": 0, "agrees": {}}
-{"question": "MBPP/363", "was": "agent", "inputs": 50, "agrees": {"fresh": 50, "agent": 50}}
-{"question": "MBPP/354", "was": "agent", "inputs": 50, "agrees": {"agent": 50}}
+{"question": "MBPP/363", "was": "agent", "inputs": 50, "agrees": {"fresh": 50, "agent": 50, "ended": 50}}
+{"question": "MBPP/354", "was": "agent", "inputs": 50, "agrees": {"agent": 50, "ended": 50}}
 {"question": "MBPP/547", "was": "agent", "inputs": 22, "agrees": {"fresh": 22, "climb": 22}}
 {"question": "MBPP/209", "was": "agent", "inputs": 0, "agrees": {}}
-{"question": "MBPP/148", "was": "agent", "inputs": 49, "agrees": {"climb": 48, "agent": 45}}
-{"question": "MBPP/136", "was": "agent", "inputs": 50, "agrees": {"agent": 10}}
+{"question": "MBPP/148", "was": "agent", "inputs": 49, "agrees": {"climb": 48, "agent": 45, "ended": 45}}
+{"question": "MBPP/136", "was": "agent", "inputs": 50, "agrees": {"agent": 10, "ended": 10}}
 {"question": "MBPP/491", "was": "agent", "inputs": 0, "agrees": {}}
-{"question": "MBPP/342", "was": "agent", "inputs": 50, "agrees": {"fresh": 47, "agent": 50}}
+{"question": "MBPP/342", "was": "agent", "inputs": 50, "agrees": {"fresh": 47, "agent": 50, "ended": 50}}
 {"question": "MBPP/810", "was": "agent", "inputs": 50, "agrees": {"fresh": 50}}
-{"question": "MBPP/55", "was": "agent", "inputs": 49, "agrees": {"agent": 49}}
-{"question": "MBPP/859", "was": "agent", "inputs": 50, "agrees": {"fresh": 50, "agent": 50}}
+{"question": "MBPP/55", "was": "agent", "inputs": 49, "agrees": {"agent": 49, "ended": 49}}
+{"question": "MBPP/859", "was": "agent", "inputs": 50, "agrees": {"fresh": 50, "agent": 50, "ended": 50}}
 {"question": "MBPP/910", "was": "agent", "inputs": 50, "agrees": {"fresh": 46}}
-{"question": "MBPP/530", "was": "agent", "inputs": 50, "agrees": {"agent": 50}}
-{"question": "MBPP/575", "was": "agent", "inputs": 44, "agrees": {"agent": 34}}
-{"question": "MBPP/225", "was": "agent", "inputs": 34, "agrees": {"fresh": 20, "agent": 29}}
+{"question": "MBPP/530", "was": "agent", "inputs": 50, "agrees": {"agent": 50, "ended": 50}}
+{"question": "MBPP/575", "was": "agent", "inputs": 44, "agrees": {"agent": 34, "ended": 34}}
+{"question": "MBPP/225", "was": "agent", "inputs": 34, "agrees": {"fresh": 20, "agent": 29, "ended": 29}}
 {"question": "MBPP/158", "was": "agent", "inputs": 0, "agrees": {}}
 {"question": "MBPP/652", "was": "agent", "inputs": 0, "agrees": {}}
-{"question": "MBPP/922", "was": "agent", "inputs": 50, "agrees": {"fresh": 38, "agent": 38}}
-{"question": "MBPP/254", "was": "agent", "inputs": 50, "agrees": {"fresh": 48, "agent": 39}}
+{"question": "MBPP/922", "was": "agent", "inputs": 50, "agrees": {"fresh": 38, "agent": 38, "ended": 38}}
+{"question": "MBPP/254", "was": "agent", "inputs": 50, "agrees": {"fresh": 48, "agent": 39, "ended": 39}}
 {"question": "MBPP/303", "was": "agent", "inputs": 35, "agrees": {"fresh": 22}}
-{"question": "MBPP/651", "was": "agent", "inputs": 50, "agrees": {"agent": 50}}
-{"question": "MBPP/908", "was": "agent", "inputs": 46, "agrees": {"fresh": 43, "agent": 43}}
+{"question": "MBPP/651", "was": "agent", "inputs": 50, "agrees": {"agent": 50, "ended": 50}}
+{"question": "MBPP/908", "was": "agent", "inputs": 46, "agrees": {"fresh": 43, "agent": 43, "ended": 43}}
 {"question": "MBPP/110", "was": "agent", "inputs": 0, "agrees": {}}
 {"question": "MBPP/684", "was": "agent", "inputs": 50, "agrees": {"climb": 45}}
-{"question": "MBPP/189", "was": "agent", "inputs": 27, "agrees": {"agent": 26}}
-{"question": "MBPP/380", "was": "agent", "inputs": 50, "agrees": {"fresh": 50, "agent": 43}}
-{"question": "MBPP/324", "was": "agent", "inputs": 50, "agrees": {"fresh": 50, "agent": 50}}
-{"question": "MBPP/527", "was": "agent", "inputs": 32, "agrees": {"fresh": 32, "climb": 24, "agent": 24}}
-{"question": "MBPP/869", "was": "agent", "inputs": 49, "agrees": {"fresh": 49, "climb": 49, "agent": 49}}
-{"question": "MBPP/900", "was": "agent", "inputs": 50, "agrees": {"fresh": 48, "agent": 48}}
-{"question": "MBPP/501", "was": "agent", "inputs": 38, "agrees": {"fresh": 38, "agent": 29}}
-{"question": "MBPP/949", "was": "agent", "inputs": 50, "agrees": {"fresh": 50, "agent": 50}}
-{"question": "MBPP/181", "was": "agent", "inputs": 30, "agrees": {"fresh": 23, "climb": 23, "agent": 23}}
-{"question": "MBPP/207", "was": "agent", "inputs": 50, "agrees": {"fresh": 50, "agent": 50}}
-{"question": "MBPP/707", "was": "agent", "inputs": 35, "agrees": {"fresh": 35, "climb": 35, "agent": 35}}
-{"question": "MBPP/661", "was": "agent", "inputs": 23, "agrees": {"fresh": 15, "climb": 23, "agent": 23}}
-{"question": "MBPP/216", "was": "agent", "inputs": 46, "agrees": {"fresh": 46, "climb": 45, "agent": 41}}
-{"question": "MBPP/26", "was": "agent", "inputs": 50, "agrees": {"agent": 50}}
-{"question": "MBPP/546", "was": "agent", "inputs": 50, "agrees": {"agent": 50}}
-{"question": "MBPP/878", "was": "agent", "inputs": 50, "agrees": {"fresh": 50, "climb": 50, "agent": 50}}
+{"question": "MBPP/189", "was": "agent", "inputs": 27, "agrees": {"agent": 26, "ended": 26}}
+{"question": "MBPP/380", "was": "agent", "inputs": 50, "agrees": {"fresh": 50, "agent": 43, "ended": 43}}
+{"question": "MBPP/324", "was": "agent", "inputs": 50, "agrees": {"fresh": 50, "agent": 50, "ended": 50}}
+{"question": "MBPP/527", "was": "agent", "inputs": 32, "agrees": {"fresh": 32, "climb": 24, "agent": 24, "ended": 24}}
+{"question": "MBPP/869", "was": "agent", "inputs": 49, "agrees": {"fresh": 49, "climb": 49, "agent": 49, "ended": 49}}
+{"question": "MBPP/900", "was": "agent", "inputs": 50, "agrees": {"fresh": 48, "agent": 48, "ended": 48}}
+{"question": "MBPP/501", "was": "agent", "inputs": 38, "agrees": {"fresh": 38, "agent": 29, "ended": 29}}
+{"question": "MBPP/949", "was": "agent", "inputs": 50, "agrees": {"fresh": 50, "agent": 50, "ended": 50}}
+{"question": "MBPP/181", "was": "agent", "inputs": 30, "agrees": {"fresh": 23, "climb": 23, "agent": 23, "ended": 23}}
+{"question": "MBPP/207", "was": "agent", "inputs": 50, "agrees": {"fresh": 50, "agent": 50, "ended": 50}}
+{"question": "MBPP/707", "was": "agent", "inputs": 35, "agrees": {"fresh": 35, "climb": 35, "agent": 35, "ended": 35}}
+{"question": "MBPP/661", "was": "agent", "inputs": 23, "agrees": {"fresh": 15, "climb": 23, "agent": 23, "ended": 23}}
+{"question": "MBPP/216", "was": "agent", "inputs": 46, "agrees": {"fresh": 46, "climb": 45, "agent": 41, "ended": 41}}
+{"question": "MBPP/26", "was": "agent", "inputs": 50, "agrees": {"agent": 50, "ended": 50}}
+{"question": "MBPP/546", "was": "agent", "inputs": 50, "agrees": {"agent": 50, "ended": 50}}
+{"question": "MBPP/878", "was": "agent", "inputs": 50, "agrees": {"fresh": 50, "climb": 50, "agent": 50, "ended": 50}}
 {"question": "MBPP/328", "was": "agent", "inputs": 0, "agrees": {}}
 {"question": "MBPP/704", "was": "agent", "inputs": 0, "agrees": {}}
 {"question": "MBPP/912", "was": "agent", "inputs": 0, "agrees": {}}
-{"question": "MBPP/114", "was": "agent", "inputs": 50, "agrees": {"agent": 50}}
-{"question": "MBPP/177", "was": "agent", "inputs": 50, "agrees": {"fresh": 28, "climb": 21, "agent": 21}}
+{"question": "MBPP/114", "was": "agent", "inputs": 50, "agrees": {"agent": 50, "ended": 50}}
+{"question": "MBPP/177", "was": "agent", "inputs": 50, "agrees": {"fresh": 28, "climb": 21, "agent": 21, "ended": 21}}
 {"question": "MBPP/147", "was": "agent", "inputs": 34, "agrees": {"fresh": 31}}
-{"question": "MBPP/289", "was": "agent", "inputs": 44, "agrees": {"fresh": 43, "agent": 43}}
+{"question": "MBPP/289", "was": "agent", "inputs": 44, "agrees": {"fresh": 43, "agent": 43, "ended": 43}}
 {"question": "MBPP/34", "was": "agent", "inputs": 0, "agrees": {}}
 {"question": "MBPP/838", "was": "agent", "inputs": 0, "agrees": {}}
-{"question": "MBPP/918", "was": "agent", "inputs": 31, "agrees": {"fresh": 25, "agent": 13}}
-{"question": "MBPP/490", "was": "agent", "inputs": 39, "agrees": {"fresh": 38, "agent": 39}}
-{"question": "MBPP/709", "was": "agent", "inputs": 48, "agrees": {"fresh": 43, "agent": 23}}
+{"question": "MBPP/918", "was": "agent", "inputs": 31, "agrees": {"fresh": 25, "agent": 13, "ended": 13}}
+{"question": "MBPP/490", "was": "agent", "inputs": 39, "agrees": {"fresh": 38, "agent": 39, "ended": 39}}
+{"question": "MBPP/709", "was": "agent", "inputs": 48, "agrees": {"fresh": 43, "agent": 23, "ended": 23}}
 {"question": "MBPP/957", "was": "repair", "inputs": 36, "agrees": {"fresh": 35, "agent": 36}}
 {"question": "MBPP/180", "was": "agent", "inputs": 0, "agrees": {}}
 {"question": "MBPP/15", "was": "repair", "inputs": 50, "agrees": {"fresh": 50, "agent": 50}}

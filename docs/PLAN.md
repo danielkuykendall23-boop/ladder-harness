@@ -195,3 +195,46 @@ With only as many tokens as the first four fresh answers used, the agent solves 
 
 *Read and written tokens.* All counts above take every token alike. `study/split.py` reads from the saved talks how many the model read and how many it wrote (`records/practice/worth-split.jsonl`). Of the agent's tokens 80 and 81 percent were read, of the first four fresh
 answers' 15 and 17. With a written token at five times the price of a read one, the first four fresh answers cost 85 percent of the agent for each solved question in the first run and 106 in the second. They are cheaper up to a ratio of about 8 in the first run and 4 in the second.
+
+## Added at 20:50 on 27 December, after both runs: how the agent had been counted, and how long it had been let run
+
+Reviews of the paper found two things that all counts above carry where they lay the agent beside fresh answers at the same tokens.
+
+1. A question counted as solved by the agent within a limit only when the agent had *finished* within it. But the program submits the file whatever ends the agent, so a file that was right when the limit fell would have been solved.
+2. The program ends fresh answers at the first one that passes the visible tests. It let the agent decide for itself when it was done.
+
+`study/stopped.py` replays every agent run on the 124 questions from the saved talks: the agent's own code, the recorded replies in the place of the model, and the visible tests after each change to the file. 1,835 of 1,842 commands printed what they had printed
+before, and all 248 runs ended with the same verdict. No passing file was spoiled later (`records/practice/worth-stopped.jsonl`). No model was asked. **None of this was planned or predicted**, and the limit of 10,000 tokens was chosen after reading.
+
+| | first run | second run |
+| --- | --- | --- |
+| agent as run, limit of 40,000 tokens | 72 for 44,515 each | 72 for 44,617 each |
+| the same, ended by the visible tests | 72 for 37,593 each | 72 for 38,320 each |
+| no new request after 10,000 tokens, graded by the file it has then | 57 for 21,992 each | 56 for 21,548 each |
+| the same, ended by the visible tests too | 57 for 19,344 each | 56 for 18,728 each |
+| fresh answers for the tokens of the last row | 54 (p = 0.73) | 50 (p = 0.43) |
+| for the same price, completion tokens five times as dear | 45 (p = 0.065) | 39 (p = 0.012) |
+| the same, and prompt tokens that are sent again at a tenth | 42 (p = 0.020) | 38 (p = 0.0079) |
+| at a mean of 3,000 tokens: agent finished, graded at the limit, ended by the tests, fresh answers | 9, 19, 22, 37 | 9, 20, 22, 35 |
+| at 5,000 | 12, 29, 33, 44 | 16, 39, 42, 39 |
+| at 10,000 | 36, 50, 59, 55 | 41, 56, 58, 53 |
+
+In the runs that it solved, 43 and 39 percent of the agent's tokens came after its file had first passed, nearly all of them prompt tokens.
+
+**What this does to the answer.** The paper had said that an agent is worth its tokens only after resampling. That does not stand. From about 5,000 tokens a question on, no limit that we tried separates the agent from fresh answers at the same tokens, and at the same price the agent is ahead.
+
+## The third run, planned at 20:50 on 27 December and committed before it starts
+
+The rule above was found afterwards. This run tries it. Program: `study/third.py`. The 124 questions again, seed 103, the settings of the released code, two questions at a time, each way from the start and without seeing the other.
+
+- *Agent*: `--stop-shown` on, no new request after 10,000 tokens, 40 calls.
+- *Fresh answers*: as before, no new request after 15,000 tokens, which is more than the same cost needs in the first two runs.
+
+Counted as in the table above by `study/count.py`: one limit for every question, set so that the mean cost of fresh answers is that of the agent, McNemar's exact test, level 0.05. Predictions:
+
+1. The agent solves 48 to 65 questions for less than 22,300 tokens each, half of what it cost as run.
+2. For the same tokens fresh answers do not differ from it beyond chance, and by 12 questions at most.
+3. For the same price with completion tokens five times as dear, the agent solves at least 5 more.
+4. With prompt tokens that are sent again at a tenth as well, it solves more beyond chance.
+
+All four are told in the paper, whatever they are. If 1 or 2 fails, the answer to the title says so. Nothing is read before the run is whole. If it is not whole at 09:00 on 28 December, the questions done by then are told as that, in the order fixed before the start.
