@@ -245,8 +245,6 @@ class FrontPage(unittest.TestCase):
         """`table --check` reads the tables of docs/RESULTS.md; what the front page says of our rows is held here."""
         page = " ".join((ROOT / "README.md").read_text(encoding="utf-8").split())
         records = bench.read_records(sorted((ROOT / "records").glob("*.jsonl")))
-        words = {1 / 6: "a sixth", 0.2: "a fifth", 0.25: "a quarter", 1 / 3: "a third", 0.4: "two fifths", 0.5: "half",
-                 0.6: "three fifths", 2 / 3: "two thirds", 0.75: "three quarters", 0.85: "most"}
 
         def spent(run):
             return run["seconds"] + (run["held_seconds"] or 0)
@@ -267,33 +265,32 @@ class FrontPage(unittest.TestCase):
         row = ours["mbpp"]
         tokens, _, share, soon = cells(row)
         lead = page[:page.index("## How it works")]
-        self.assertIn("%s percent" % share.rstrip("%"), lead)
-        self.assertIn("at %s tokens a question" % tokens.replace("at least ", ""), lead)  # the table says "at least"
-        self.assertIn("limit of 300 seconds ours stands at %s percent" % soon.rstrip("%"), lead)
+        self.assertIn("the ladder uses %s tokens per question" % tokens.replace("at least ", ""), lead)  # the table says "at least"
+        self.assertIn("The ladder solves %s (mean of three runs, " % share, lead)
+        self.assertIn("and %s within HarnessMM's limit of 300 seconds" % soon, lead)
         self.assertIn("within %.0f seconds" % bench.statistics.median(map(spent, row.runs)), lead)
-        self.assertIn("The ladder stands at %s percent." % cells(ours["humaneval"])[2].rstrip("%"), page)
+        self.assertIn("against %s for the ladder" % cells(ours["humaneval"])[2], lead)
+        self.assertIn("The ladder stands at %s." % cells(ours["humaneval"])[2], page)
         missed = [run["why"] for run in ours["humaneval"].runs if not run["passed"]]
-        self.assertIn("Of the %d HumanEval runs it did not solve, %d had held every example and %d showed none" % (
+        self.assertIn("Of the %d HumanEval runs it did not solve, %d had passed every visible test and %d had none" % (
             len(missed), missed.count("pass"), missed.count("no example")), page)
-        said = row.runs[0].get("settings", {})
-        if said.get("extra", {}).get("temperature") == 0 and not said.get("later"):  # nothing drawn by luck: no best run
-            self.assertNotIn("best run", page)
-        elif len(row.repeats) > 1:
-            best = max(row.repeats, key=lambda one: (one.passed, -one.tokens))
-            self.assertIn("in its best run of", lead)
-            self.assertIn("it solves %s percent" % cells(best)[2].rstrip("%"), lead)
-        for theirs, sentence in ((10610, r"spends about (\w+(?: \w+)?) of the main version's"),
-                                 (13170, r"about (\w+(?: \w+)?) of what its second study")):
-            near = min(words, key=lambda part: abs(part - row.tokens / len(row.runs) / theirs))
-            self.assertEqual(re.search(sentence, page)[1], words[near])
-        solved = ["%.1f" % (100 * sum(run["passed"] and run["ended"] in bench.STEPS[:n] for run in row.runs)
-                            / len(row.runs)) for n in (1, 2, 3)]
-        soon = "%.1f" % (100 * sum(run["passed"] and run["ended"] != "agent" and spent(run) <= 300 for run in row.runs) / len(row.runs))
+        best = max(row.repeats, key=lambda one: (one.passed, -one.tokens))
+        self.assertIn("%s in the best)" % cells(best)[2], lead)
+        self.assertIn("| the ladder, best run | %s | %s | %s | %s | us |" % cells(best), page)
+        for theirs, sentence in ((10610, "%d%% of the 10,610"), (10610, "%d%% of the tokens of HarnessMM's main study"),
+                                 (13170, "%d%% of those of its second")):
+            self.assertIn(sentence % round(100 * row.tokens / len(row.runs) / theirs), page)
+        for n, name in enumerate(("first answer", "at most two repairs", "agent"), 1):
+            here = [run for run in row.runs if run["ended"] in bench.STEPS[n - 1:] or run["ended"] not in bench.STEPS]
+            solved = sum(run["passed"] and run["ended"] in bench.STEPS[:n] for run in row.runs) / len(row.runs)
+            spent_here = sum(run[bench.STEPS[n - 1] + "_tokens"] for run in row.runs)
+            self.assertIn("| %s | %d | %.1f%% | %s |" % (name, len(here), 100 * solved, format(round(
+                spent_here / sum(run["passed"] and run["ended"] == bench.STEPS[n - 1] for run in row.runs)), ",")), page)
+        soon = 100 * sum(run["passed"] and run["ended"] != "agent" and spent(run) <= 300 for run in row.runs) / len(row.runs)
         cheap = sum(run["first_tokens"] + run["repair_tokens"] for run in row.runs) / len(row.runs)
         agent = 100 * sum(run["agent_tokens"] for run in row.runs) / row.tokens
-        self.assertIn("the first answer solves %s percent. With the repairs it is %s percent, or %s within 300 seconds, for %s tokens a question. The agent "
-                      "brings it to %s, and takes %.0f percent of all tokens" % (
-                          *solved[:2], soon, format(round(cheap), ","), solved[2], agent), page)
+        self.assertIn("The agent takes %.0f%% of all tokens. Without it the ladder solves %.1f%% within 300 seconds, for %s tokens per question" % (
+            agent, soon, format(round(cheap), ",")), page)
 
     def test_its_sizes_are_those_of_the_files(self):
         count = lambda *folders: sum(len(file.read_bytes().splitlines()) for folder in folders for file in (ROOT / folder).rglob("*.py"))

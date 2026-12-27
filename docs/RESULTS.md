@@ -8,9 +8,7 @@ bfloat16. At most 32,768 tokens of context.
 
 ## MBPP
 
-<!-- mbpp -->
-257 test questions, asked three times each, in the form HarnessMM uses: the task shows the tests that decide. So the ladder tries its answer on the
-tests that count.
+257 test questions, three runs each, in the form HarnessMM uses: the task shows the tests that decide, and the ladder runs its answer on them.
 
 | row | runs | passed | share passed | tokens per run | tokens per solved run | model calls per run | median seconds | time held | cut by time |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -44,32 +42,30 @@ tests that count.
 The seconds in these tables leave out the pauses to cool the machine, although a reply already begun goes on in them. With the pauses, median and mean seconds are: `the ladder` 8.9 and 52.6, `ladder, public` 6.8 and 49.1.
 Every other time on these pages has the pauses in it.
 
-The best run of this code is run 1 with 96.1 percent. The average of its three runs is 95.8 percent at 3,734 tokens a question, and all that follows uses it.
-The row `the ladder` is the one run of the large program in [full/](../full/README.md), at temperature 1. It is not in the average, and nothing we claim rests on it. We knew its result when we picked the sampling.
-The first answer is drawn without luck. On 203 of the 257 questions all three runs ended at the first answer with the same token counts. Read the three as little more than one run.
+The best run of this code is run 1 with 96.1%. The mean of its three runs is 95.8% at 3,734 tokens per question, and all that follows uses it.
+The row `the ladder` is the one run of the large program in [full/](../full/README.md), at temperature 1. It is not in the mean, and nothing we claim rests on it. We knew its result when we selected the sampling.
+The first answer is drawn at temperature 0. On 203 of the 257 questions all three runs ended there with the same token counts, so the three are little more than one run.
 
-[The paper of HarnessMM](https://arxiv.org/abs/2610.32813) reports 91.8 percent at 10,610 tokens a question on DeepSeek Harness, and 90.7
-at 49,220 on Codex. In a second study it reports 93.8 at 13,170 for the full HarnessMM, 95.3 at 16,190 for HarnessMM with its
-decision graphs off, and 93.4 at 15,040 for a control with its slow steps only.
+[The paper of HarnessMM](https://arxiv.org/abs/2610.32813) reports 91.8% at 10,610 tokens per question on DeepSeek Harness, and 90.7%
+at 49,220 on Codex. In a second study it reports 93.8% at 13,170 for the full HarnessMM, 95.3% at 16,190 without its
+decision graphs, and 93.4% at 15,040 with its slow steps only.
 
-33 of 771 runs took longer than 300 seconds, where HarnessMM stops, and 14 of those were solved. With its limit the share is 94.0 percent. The tables above do not
+33 of 771 runs took longer than 300 seconds, where HarnessMM stops, and 14 of those were solved. With its limit the ladder solves 94.0%. The tables above do not
 print that share: the script that makes our paper counts it, and a test of the front page counts it again.
-If two programs were equally good, a gap as large as the one to 91.8 percent would then still turn up about 39 times in 100, and one as large as that to 95.3 about 69 times in 100. In full time it is about 10 times in 100 and
-almost always (Fisher's exact test, two sided, one pair at a time, counted over 257 questions). So we cannot tell our share from theirs, and we do not claim a higher one.
+Neither difference in accuracy is significant then: p = 0.39 against 91.8% and p = 0.69 against 95.3%. Without the limit p is 0.10 and 1.0
+(Fisher's exact test, two sided, one pair at a time, over 257 questions). So we do not claim a higher accuracy.
 
-A few runs cost most of the tokens: 30 of 771 hold 57 percent of them. The 95 percent interval of the mean, from redrawing the questions, is 2,500 to
-5,200. The ladder reads 2,768 tokens a question and writes 965, HarnessMM on DeepSeek Harness reads 6,840 and writes 3,770.
+A few runs cost most of the tokens: 30 of 771 hold 57% of them. The 95% interval of the mean, from a bootstrap over questions, is 2,500 to
+5,200. The ladder uses 2,768 prompt and 965 completion tokens per question, HarnessMM on DeepSeek Harness 6,840 and 3,770.
 
 With one test shown and the rest hidden, the large program solved 74 of 85 practice questions.
-On the 224 questions that MBPP+ also holds, 97.6 percent of our runs pass the tests of MBPP and 77.8 percent the harder ones too, with no limit of 300 seconds.
+On the 224 questions that MBPP+ also holds, 97.6% of our runs pass the tests of MBPP and 77.8% the stricter ones too, with no limit of 300 seconds.
 [records/harder/mbpp-public.jsonl](../records/harder/mbpp-public.jsonl) has a line for each. We judged them with the file of EvalPlus and a judge of our own that is not in this repository. An early
 program of ours had met about 33 of these questions, with another model.
-<!-- end -->
 
 ## HumanEval
 
-<!-- humaneval -->
-98 test questions, three times each in the row that leads. The tests that decide are hidden from the model. The tokens of a step are those of all runs that got there, solved or not. The last two
+98 test questions, three runs each in the row that leads. The tests that decide are hidden from the model. The tokens of a step are those of all runs that got there, solved or not. The last two
 columns show the ladder as if it had ended with that step.
 
 | row | runs | passed | share passed | tokens per run | tokens per solved run | model calls per run | median seconds | time held | cut by time |
@@ -147,51 +143,47 @@ columns show the ladder as if it had ended with that step.
 
 Here too the seconds leave out the pauses. With them, median and mean are: `ladder, never thinks` at least 14.2 and 30.0, `ladder, thinks if no example` at least 15.4 and 42.4, `the ladder` 14.1 and 38.4, `ladder, public` 11.8 and 30.1. "At least": a pause was seen and not measured.
 
-In the row that leads, 82.3 percent is solved in 294 runs. 2 of them took longer than 300 seconds, where HarnessMM stops, and none of those were solved. With its limit our share
-is 82.3 percent. With 98 questions luck alone can move the gap between two shares by about 11 points.
+The row that leads solves 82.3% of 294 runs. 2 of them took longer than 300 seconds, where HarnessMM stops, and neither was solved, so its limit changes
+nothing. With 98 questions chance alone can move the difference between two scores by about 11 points.
 
-On HumanEval+, which adds many tests to the same questions, 76.6 percent of those runs hold on 97 questions, where 83.2 hold the set's own tests. An earlier state held them in 78.8 percent on 96 questions, by a judge that we have since repaired. [records/harder/humaneval-public.jsonl](../records/harder/humaneval-public.jsonl) has a line for each run. The question left out, HumanEval/32, fails in our judge with its own reference answer too, and the ladder missed it all three times.
-<!-- end -->
+On HumanEval+, which adds many tests to the same questions, 76.6% of those runs pass on 97 questions, where 83.2% pass the set's own tests. An earlier state passed them in 78.8% on 96 questions, by a judge that we have since repaired. [records/harder/humaneval-public.jsonl](../records/harder/humaneval-public.jsonl) has a line for each run. The question left out, HumanEval/32, fails in our judge with its own reference answer too, and the ladder missed it all three times.
 
 How to read it:
 
 - The shares in brackets are those of the repeats. Each has a line of its own.
-- **Tokens per run** are what a question costs, **tokens per solved run** those of all runs, failed ones too, over the runs that passed.
+- **Tokens per run** are what a question costs on average, **tokens per solved run** those of all runs, failed ones too, over the runs that passed.
 - **Time held** is the share of the clock in which the machine was held to cool. It is not in the seconds. "At least" stands where a hold was
   seen and not measured.
 - **Cut by time** counts the runs whose record says that the agent's limit of 600 seconds ended them. The records of these rows say only `limit`
   where one of the agent's limits ended a run, not which one, so a 0 does not show that time never did.
 
-HarnessMM's paper reports two versions with the same model on 98 questions of HumanEval: built on DeepSeek Harness 85.7
-percent at 11,620 tokens a question, built on Codex 90.8 percent at 47,020. These are its authors' numbers, from their machines. The method, the sizes and
-the seed of the split are the same as ours. How the names of the set and of the questions are written enters its shuffle, and that is not published. So about 40 of the 98 may differ, and
-about 100 of the 257 of MBPP. On HumanEval its model thinks and may write 32,768 tokens a reply, ours mostly does not think and may write 8,000. Hold them beside the column
+HarnessMM's paper reports two versions with the same model on 98 questions of HumanEval: built on DeepSeek Harness 85.7%
+at 11,620 tokens per question, built on Codex 90.8% at 47,020. These are its authors' numbers, from their machines. The method, the sizes and
+the seed of the split are the same as ours. The draw also depends on how the questions are named, which is not published, so about 40 of the 98 may differ, and
+about 100 of the 257 of MBPP. On HumanEval its model reasons and may write 32,768 tokens a reply, ours mostly does not reason and may write 8,000. Hold them beside the column
 `tokens per run`.
 
-<!-- theirs -->
-We also ran HarnessMM ourselves, with the setup that its authors publish for HumanEval (commit e6d4f52, with thinking), three times on the same 98 questions, machine and model server.
-It solved 89, 89 and 85 of them within its limit of 300 seconds, 89.5 percent of 294 runs, for at least 6,231 tokens a question. This code solved 80, 81 and 81. That gap is hardly luck (p = 0.018, an exact test
-in which each question counts once). So with the tests hidden HarnessMM solves more, and the ladder costs about a quarter as much. The tokens are "at least" because the limit cut off 28 runs, and what those were still writing is not counted.
+We also ran HarnessMM ourselves, with the setup that its authors publish for HumanEval (commit e6d4f52, with reasoning), three times on the same 98 questions, machine and model server.
+It solved 89, 89 and 85 of them within its limit of 300 seconds, 89.5% of 294 runs, for at least 6,231 tokens per question. This code solved 80, 81 and 81. The difference is significant (p = 0.018, exact sign-flip test
+over questions) but sensitive to one rule: HarnessMM is graded on whatever file exists when the limit is reached, and 9 of the 28 runs that were cut off there passed. Without them p is 0.19.
+So with the tests hidden HarnessMM solves more, and the ladder costs about a quarter as much. The tokens are "at least" because the limit cut off 28 runs, and what those were still writing is not counted.
 They are about half of what its paper reports, and we do not know the whole reason. Pauses to cool the machine did not count toward its limit. In its third run a leftover process slowed the machine, which may have cost it a few questions.
 For MBPP its authors publish only the sums, so there is no run of ours. [records/theirs/humaneval-harnessmm.jsonl](../records/theirs/humaneval-harnessmm.jsonl) has a line for each run.
-<!-- end -->
 
-The examples in a task are often cases of the hidden test too: in 51 of the 62 practice questions whose examples the program can read. So the
-second step tries a small part of the exam. HarnessMM sees the same examples.
+The visible examples of a HumanEval task are often cases of the hidden test too: in 51 of the 62 development questions whose examples the program can read.
+HarnessMM sees the same examples.
 
 ## What stands behind the rows
 
-<!-- behind -->
-- **HumanEval was asked more than once.** First on December 21, in two settings, which solved 84.7% and 86.0%. After reading that, we fixed faults and
-  asked the 98 again, with the large program and with this code. The last row came after its sampling had been fixed. Each time we knew the earlier totals.
+- **HumanEval was run more than once.** First on December 21, in two settings, which solved 84.7% and 86.0%. After reading that, we fixed faults and
+  ran the 98 again, with the large program and with this code. The last row came after its sampling had been fixed. Each time we knew the earlier totals.
 - **MBPP leads by choice, made after its result was known.** Before that, HumanEval led these pages.
 - **Two programs made these rows.** The rows named `the ladder` and `ladder, ...` are those of the large program in [full/](../full/README.md). The code here is its short rewrite, with
-  the same steps, words and limits, except that it cannot read the tests of one of the 257 MBPP questions. That answer is handed in loaded but not tried. It made the other rows.
-- **The sampling.** For the rows of the large program no request named a setting, so the server drew every reply at temperature 1, with nothing cut off. The runs of this code were drawn at
+  the same steps, words and limits, except that it cannot read the tests of one of the 257 MBPP questions. That answer is loaded and submitted without being tested. It made the other rows.
+- **The sampling.** For the rows of the large program no request named a setting, so the server drew every reply at temperature 1. The runs of this code were drawn at
   temperature 0 for the first answer, and at temperature 0.7, top-p 0.8, top-k 20 for every later request.
-- **An earlier state of this code** asked the 98 three times at temperature 1 and solved 85.7% at 1,720 tokens a question. Those runs are not in these tables.
-<!-- end -->
-- `the ladder` and `ladder, thinks if no example` let the model think first when a task shows no example. So does this code, and like `the
+- **An earlier state of this code** ran the 98 three times at temperature 1 and solved 85.7% at 1,720 tokens per question. Those runs are not in these tables.
+- `the ladder` and `ladder, thinks if no example` let the model reason first when a task shows no example. So does this code, and like `the
   ladder` also when the only examples are bare lines with a label. `ladder, never thinks` never does.
 - An earlier build of the large program made the two rows named `ladder, ...` on December 21, 2026, and the last build the row `the ladder` a day later.
 - Before its run of December 21, the ladder had not run these 98 questions. An early program of ours had, with another model:

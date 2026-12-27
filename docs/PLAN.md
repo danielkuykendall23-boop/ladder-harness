@@ -5,7 +5,7 @@ changed later, with the time in UTC. It came to GitHub on 26 December 2026, afte
 The repository was still private then, so nobody else could read the plan. What vouches for its date is GitHub's own check of each push, under Actions: the
 one of the last change to this plan (commit 757858f) began at 21:22. For the plan of the first run there is only our word.
 
-The program is [study/worth.py](../study/worth.py). The runs are in `records/practice/`, one line for each question.
+What this page calls fresh answers is resampling in the paper, and shown tests are visible tests. The program is [study/worth.py](../study/worth.py). The runs are in `records/practice/`, one line for each question.
 
 ## The first run, planned on 26 December before 06:15, when it started
 
@@ -87,6 +87,23 @@ ends with, and nothing else about the run changes. After the run new inputs are 
 The question's own reference answer says what should come out, and an input on which it fails or does not give the same result twice is left out. Told is the share of
 solved files of each way that agree with the reference on every input. The references of these questions were never checked by hand, so the shares are compared
 with each other and are no scores. *Prediction 7:* repaired files agree least often, as on the harder tests of the 257.
+
+**An eighth and a ninth count, added at 03:33 on 27 December, with 44 of the 193 questions done.** Seen by then were the outcomes of the three questions with which the
+program was tried at its start, and of six more whether the repairs had solved them. Nothing else of this run had been read. A reader who was asked to attack the paper found that the sixth
+count is not fair on tokens: in the first run the agent spent 1.8 times as much on the 84 questions as the further fresh answers did (29,906 against 16,233 tokens a question), and
+the limit of 40 calls had ended 37 of the 57 fresh ways that failed.
+
+*Count eight, the same tokens.* On the questions where four fresh answers had really failed, and on those where ten had: for a limit of 5,000, 10,000, 15,000 and so on up to 40,000 tokens a question,
+how many the agent and how many further fresh answers solved within it. Then the agent is given the limit at which its mean spend equals the mean spend of the further fresh answers, or the other way round
+if those spent more, and the two are set against each other by McNemar's exact test. In the first run that was 23 for the agent and 27 for fresh answers (p = 0.54).
+*Prediction 8:* they cannot be told apart at equal mean spend in the second run either.
+
+*Count nine, where to change over.* The price of the next solved question by the fresh answers 5 to 10, 11 to 20, 21 to 40 and from 41 on, and beside each the price of the agent on the
+questions that were left before it. The change comes before the first group that costs more than the agent does there. In the first run the groups cost 44,000, 37,000 and 91,000, and the agent 63,000, 76,000 and
+78,000, so the change came after 20. How firm that is, is told by redrawing the questions 10,000 times. *Prediction 9:* the change comes after 10, 20 or 40 fresh answers, not after 4.
+
+*What the paper then says.* That the agent solves more at the same tokens, only if count eight gives p under 0.05 for it in the second run by itself. If not, that the two cannot be told apart
+at the same tokens, and that the agent solves more only by spending more, if count six holds. Where to change over is told from count nine for both runs, with how firm it is.
 
 **What the paper may say.** A statement found in the first run is told as confirmed only if its prediction holds in this run by itself. If not, the paper
 gives both runs and drops the statement. "The agent solves more", or "fresh answers solve more", only if both runs with the longer time point the same way
