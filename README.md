@@ -47,7 +47,7 @@ We compared the two in two runs, on the 124 MBPP questions that one answer and t
   56,000 tokens, and both numbers are uncertain.
 - **In money or time it looks different.** Four in five of the agent's tokens are prompt tokens. With completion tokens at five times the price, the first four samples cost 85% and 106% of the agent per solved question. In seconds the agent is faster.
 - **Eight samples also beat our own repairs, but not on harder tests.** On the 193 questions with a failed first answer the two repairs solved 69 and 68, and eight new samples 91 and 86 (p = 0.014 and p = 0.036) for about 15% more tokens.
-  On harder tests, made from the visible ones for the second run, it is 43 for the repairs and 40 for the samples. There resampling also loses its lead over the agent at 10,000 tokens, 24 against 29, and the first four samples stay cheaper, at about 42,000 against 76,000
+  On harder tests, made from the visible ones for the second run, it is 43 for the repairs and 40 for the samples, and with the agent behind them two repairs solve 80 and four samples 70 (p = 0.041, one run, not planned). There resampling also loses its lead over the agent at 10,000 tokens, 24 against 29, and the first four samples stay cheaper, at about 42,000 against 76,000
   tokens per solved question. Studies of others disagree on repair: [one](https://arxiv.org/abs/2607.26117) finds that models with weak first answers do better when resampled, [the other](https://arxiv.org/abs/2604.10508) that repair does as well or better for
   three larger models and worse for one of 8 billion parameters.
 

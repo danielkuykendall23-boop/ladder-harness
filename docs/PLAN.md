@@ -187,7 +187,8 @@ in the first run with the hour (p = 0.014) and 86 against 68 in the second, for 
 **Counted afterwards and not planned.** With one limit of tokens for every question, set so that fresh answers use as many tokens on average as the repairs did, they solve 98 against 69 in the first run (p = 0.001) and 88 against 68 in the second (p = 0.021).
 When only files count that pass the harder tests, on the 192 questions that can be judged: eight fresh answers 40, two repairs 43 (p = 0.74). On the 124, the first four fresh answers cost 41,690 tokens for each solved question
 and the agent 76,487, and they are cheaper in 96 percent of 10,000 redraws. At a mean of 10,000 tokens
-a question the agent solves 29 and fresh answers 24 there (p = 0.40), so that lead is gone as well.
+a question the agent solves 29 and fresh answers 24 there (p = 0.40), so that lead is gone as well. As whole orders on the 192, two repairs and then the agent solve 80
+and four fresh answers and then the agent 70 (p = 0.041), where the shown tests had them level at 141 and 142 of 193.
 
 With only as many tokens as the first four fresh answers used, the agent solves 12 against their 40 in the first run (p < 0.001) and 14 against 28 in the second (p = 0.013). Four fresh answers and then the agent against fresh answers alone:
 80 to 67 (p = 0.015) and 77 to 70 (p = 0.30), both runs together p = 0.039.
