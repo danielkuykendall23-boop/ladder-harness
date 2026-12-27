@@ -105,6 +105,15 @@ questions that were left before it. The change comes before the first group that
 *What the paper then says.* That the agent solves more at the same tokens, only if count eight gives p under 0.05 for it in the second run by itself. If not, that the two cannot be told apart
 at the same tokens, and that the agent solves more only by spending more, if count six holds. Where to change over is told from count nine for both runs, with how firm it is.
 
+**A tenth count, added at 03:35 on 27 December, with 45 of the 193 questions done and still nothing more read.** Counts eight and nine look at what four or ten fresh answers have left. This one looks at the 124
+questions as a whole, because a reader wants to know what a given number of tokens buys. Each way gets one limit of tokens for every question, and for each limit it is told how many questions were solved within it and how many
+tokens a question were used on average. That makes three lines: fresh answers alone, the agent alone, and four fresh answers with the agent behind them.
+In the first run, with an hour for each, fresh answers solved more than the agent at the same mean spend wherever both can be compared: 55 against 35 at 10,000 tokens a question (p = 0.002, McNemar's exact test) and 67 against 53
+at 15,929, where the limit of 40 answers ended the line. Beyond that, four fresh answers and the agent solved 80 at 25,191, so each of the 13 further questions cost about 88,000 tokens.
+*Prediction 10:* fresh answers alone solve more than the agent alone at a mean spend of 10,000 tokens a question in the second run too, with p under 0.05. That one spend is the test, the others are only drawn.
+*What the paper then says.* If it holds, that at the same tokens fresh answers solve more, up to the spend at which the lines meet in the second run, and that the agent earns its tokens only beyond it, at the price that the further solved
+questions have there. If it does not hold, both runs are told and the paper does not say which way is ahead at the same tokens.
+
 **What the paper may say.** A statement found in the first run is told as confirmed only if its prediction holds in this run by itself. If not, the paper
 gives both runs and drops the statement. "The agent solves more", or "fresh answers solve more", only if both runs with the longer time point the same way
 and an exact test over the questions, each question counted once, gives p under 0.05 for both together.

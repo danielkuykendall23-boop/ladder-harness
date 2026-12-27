@@ -41,8 +41,8 @@ lines of Python, tests not counted, standard library only.
 This is the question of [the paper](docs/paper.pdf). Its answer for short tasks with visible tests: resample the model first, because the next sample is cheap, and keep the
 agent for what is left.
 
-- **At the same tokens the agent did not solve more.** On the 124 MBPP questions that two repairs had left, the agent and resampling cannot be separated (72 and 67 solved, with an hour for each).
-  On the 84 of them where four new samples had failed, the agent solved 40 and further samples 27, but with 1.8 times the tokens. At equal spend it is 23 against 27.
+- **At the same tokens resampling solved more.** On the 124 MBPP questions that two repairs had left, resampling solved 55 and the agent 35 at a mean of 10,000 tokens per question (p = 0.002).
+- **The agent adds something only beyond that.** Resampling ended at 67 solved for 15,929 tokens per question. Four samples with the agent behind them solve 80 for 25,191, so each of the 13 further questions cost about 88,000 tokens.
 - **Resampling did as well as our own repairs, for less.** On 193 questions with a failed first answer, two repairs and three new samples solved 69 each. The samples
   took 60% of the tokens. Two new samples solved 50. Studies of others disagree on repair: [one](https://arxiv.org/abs/2607.26117) finds that models with weak first answers do better when resampled,
   [the other](https://arxiv.org/abs/2604.10508) that repair does as well or better for three larger models and worse for one of 8 billion parameters.
@@ -60,9 +60,9 @@ and, in a second study, HarnessMM with parts of it switched off.
 | MBPP, 257 questions, tests visible | the ladder, mean of three runs | at least 3,734 | 2.3 | 95.8% | 94.0% | us |
 | | the ladder, best run | 3,549 | 2.2 | 96.1% | 94.6% | us |
 | | HarnessMM on DeepSeek Harness | 10,610 | 4.2 | 91.8% | the same | its authors |
+| | HarnessMM with its slow steps only, its own control | 15,040 | not given | 93.4% | the same | its authors |
 | | HarnessMM, second study | 13,170 | not given | 93.8% | the same | its authors |
 | | HarnessMM without its decision graphs, second study | 16,190 | not given | 95.3% | the same | its authors |
-| | HarnessMM with its slow steps only, second study | 15,040 | not given | 93.4% | the same | its authors |
 | | HarnessMM on Codex | 49,220 | 5.4 | 90.7% | the same | its authors |
 | HumanEval, 98 questions, tests hidden | the ladder, mean of three runs | 1,553 | 1.5 | 82.3% | 82.3% | us |
 | | HarnessMM on DeepSeek Harness, mean of three runs | at least 6,231 | 4.9 | 89.5% | the same | us |

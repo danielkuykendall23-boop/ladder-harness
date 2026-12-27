@@ -46,9 +46,9 @@ The best run of this code is run 1 with 96.1%. The mean of its three runs is 95.
 The row `the ladder` is the one run of the large program in [full/](../full/README.md), at temperature 1. It is not in the mean, and nothing we claim rests on it. We knew its result when we selected the sampling.
 The first answer is drawn at temperature 0. On 203 of the 257 questions all three runs ended there with the same token counts, so the three are little more than one run.
 
-[The paper of HarnessMM](https://arxiv.org/abs/2610.32813) reports 91.8% at 10,610 tokens per question on DeepSeek Harness, and 90.7%
-at 49,220 on Codex. In a second study it reports 93.8% at 13,170 for the full HarnessMM, 95.3% at 16,190 without its
-decision graphs, and 93.4% at 15,040 with its slow steps only.
+[The paper of HarnessMM](https://arxiv.org/abs/2610.32813) reports 91.8% at 10,610 tokens per question on DeepSeek Harness, 90.7%
+at 49,220 on Codex, and 93.4% at 15,040 for a control with its slow steps only. In a second study it reports 93.8% at 13,170 for the full HarnessMM and 95.3% at 16,190 without its
+decision graphs.
 
 33 of 771 runs took longer than 300 seconds, where HarnessMM stops, and 14 of those were solved. With its limit the ladder solves 94.0%. The tables above do not
 print that share: the script that makes our paper counts it, and a test of the front page counts it again.
