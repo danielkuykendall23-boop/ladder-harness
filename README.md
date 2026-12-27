@@ -13,7 +13,7 @@ uses about a quarter of the tokens.
 
 <img src="docs/price.svg" width="560" alt="Tokens per question and accuracy on MBPP and HumanEval: the ladder, HarnessMM and the two agents HarnessMM is built on.">
 
-*MBPP and HumanEval are public sets of short programming tasks. Token counts include prompts and completions.*
+*MBPP and HumanEval are public sets of short programming tasks. Token counts include prompts and completions. The picture shows HarnessMM as its paper reports it.*
 
 ## How it works
 
@@ -38,30 +38,28 @@ lines of Python, tests not counted, standard library only.
 
 ## When is an agent worth its tokens?
 
-This is the question of [the paper](docs/paper.pdf). Its answer for short tasks with visible tests: when the agent is kept short.
-We compared the agent with resampling, which asks the model the same question again until the tests pass. Two runs, on the 124 MBPP questions that one answer and two repairs had left.
+This is the question of [the paper](docs/paper.pdf). Its answer for short tasks with visible tests: after the cheap steps have failed, and where completion tokens cost several times as much as prompt tokens.
+We compared the agent with resampling, which asks the model the same question again until the tests pass. Two runs, on 124 MBPP questions outside the 257 above that one answer and two repairs had left unsolved. One rule holds for both sides: no new request after
+the limit, and what stands then is graded.
 
-| | first run: solved | tokens for each | second run: solved | tokens for each |
+| | solved in the two runs | tokens for each solved | resampling for the same tokens | resampling for the same price, completion tokens five times as dear |
 | --- | --- | --- | --- | --- |
-| agent as run, limit of 40,000 tokens | 72 | 44,515 | 72 | 44,617 |
-| agent, limit of 10,000, ended by the visible tests | 57 | 19,344 | 56 | 18,728 |
-| resampling for the same tokens | 55 | 20,042 | 49 | 21,376 |
-| resampling, limit of 40,000 | 67 | 29,480 | 70 | 41,393 |
+| agent as run, limit of 40,000 tokens | 72 and 72 | 44,515 and 44,617 | 67 and 70 (p = 0.56) | 61 and 56 (p = 0.011) |
+| agent, limit of 10,000, ended by the visible tests | 57 and 56 | 19,344 and 18,728 | 55 and 49 (p = 0.41) | 49 and 40 (p = 0.026) |
 
-- **Long runs rarely pay.** With no new request after 10,000 tokens the agent still solves 57 and 56 questions, for half the tokens each.
-- **It works on after it is done.** In the runs that it solved, 43% and 39% of its tokens came after its file had already passed the visible tests. Others have shown the same for other agents.
-- **For the same tokens it is as good as resampling**, at every limit we tried from 5,000 to 40,000. With less than about 8,000 tokens to spend on a question, resampling is the better choice.
-- **For the same price it is ahead.** If completion tokens cost five times as much as prompt tokens, resampling solves 49 and 40 where the short agent solves 57 and 56 (p = 0.026 over both runs), and 43 and 38 if repeated prompt tokens
-  are cached at a tenth of the price (p = 0.003).
-- **Each solves questions that the other does not.** The agent solved 11 in both runs that resampling never solved, and resampling 7 the other way round. Four samples and then the ended agent would solve 80 and 77.
+- **For the same tokens we found no significant difference** at any limit from 5,000 to 40,000. With only about 2,000 tokens to spend on a question, resampling is ahead.
+- **For the same price the agent is ahead**, because 80% of its tokens are prompt tokens. At twice the price for completion tokens the lead is not significant. If repeated prompt tokens are cached at a tenth of the price, it grows (p < 0.001).
+- **It works on after it is done.** In the runs that it solved, 43% and 39% of its tokens came after its file had already passed the visible tests. Others have shown the same for other agents. Ending it there loses no question here.
+- **A low limit makes each solved question cheaper**, and loses about a fifth of them. The same holds for resampling.
+- **Each solves questions that the other does not.** The agent solved 11 in both runs that resampling never solved, and resampling 7 the other way round.
 - **Eight samples also beat our own repairs, but not on further tests.** On the 193 questions with a failed first answer the two repairs solved 69 and 68, and eight new samples 91 and 86 (p = 0.014 and p = 0.036) for about 15% more tokens. On
   further tests, generated from the visible ones for the second run, it is 43 for the repairs and 40 for the samples.
 
-The limit of 10,000 and the end by the tests were tried on saved runs, after both runs: we replayed the recorded commands without the model. In the numbers of the ladder on this page the limit is 40,000 tokens and the tests do not end the agent.
-To keep it short, use `--agent-tokens 10000 --stop-shown`.
+The common limits, the prices and the end by the tests were applied after both runs, the last by replaying the recorded commands without the model. In the numbers of the ladder on this page the limit is 40,000 tokens and the tests do not end the agent.
+`--stop-shown` ends it there, and `--agent-tokens 10000` sets the low limit.
 
 The plan of the second run was committed before it started, and what was added since is marked with its time. Three of its ten predictions failed: [docs/PLAN.md](docs/PLAN.md) tells every count. `python3 study/count.py` counts all of this again from
-[records/practice/](records/README.md). The runs came from [study/worth.py](study/worth.py), the replay from [study/stopped.py](study/stopped.py) and the further tests from [study/harder.py](study/harder.py).
+[records/practice/](records/README.md). To run it again, see the head of [study/worth.py](study/worth.py). The replay ([study/stopped.py](study/stopped.py)) needs the saved talks, which are not here. The further tests come from [study/harder.py](study/harder.py).
 
 ## Beside HarnessMM
 
@@ -138,7 +136,7 @@ The answer is in `out/solution.py`, and the whole conversation in `out/talk.json
 ## Read more
 
 - [The paper](docs/paper.pdf), *The Ladder: When Is an Agent Worth Its Tokens?*
-- [docs/RESULTS.md](docs/RESULTS.md): every table, how to read it, and how to measure your own model
+- [docs/RESULTS.md](docs/RESULTS.md): the ladder's tables, how to read them, and how to measure your own model
 - [docs/HOW.md](docs/HOW.md): how it was made, and our mistakes
 - [docs/PLAN.md](docs/PLAN.md): the plan of the paper's main test, written before its runs
 - [docs/ROOM.md](docs/ROOM.md): the locked container, and what it does not stop

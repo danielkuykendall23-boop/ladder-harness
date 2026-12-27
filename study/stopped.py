@@ -2,7 +2,7 @@
 goes through the agent's own code again, with the recorded replies in the place of the server, and after each command that changes solution.py the visible tests run.
     stopped.py RECORDS TALKS ON_TALKS AGAIN_TALKS OUT [--only N]      goes on after a stop; one line a question and run
 RECORDS is records/practice/, the talks are those of split.py and are not in this repository, OUT is records/practice/worth-stopped.jsonl.
-`at` holds the tokens, requests and file at the first pass, or null. `same` tells of how many commands printed what they had printed in the run, and whether the last file is the one of the run."""
+`requests` holds [prompt, completion] tokens of every request, `at` the tokens, requests and file at the first pass, or null. `same` tells of how many commands printed what they had printed in the run, and whether the last file is the one of the run."""
 import argparse, collections, json, pathlib, subprocess  # noqa: E401
 
 import worth  # noqa: E402  beside this file
@@ -78,7 +78,8 @@ def again(question, replies, commands, settings, row):
     it = made["agent"]; assert model.counts["agent_tokens"] == row["tokens"], (question.name, model.counts["agent_tokens"], row["tokens"])
     if it.at:
         it.at["passed"] = worth.right(question, it.at["file"], settings)
-    return {"tokens": row["tokens"], "passed": row["passed"], "at": it.at, "same": [it.equal, len(commands), worth.text(answer) == row["file"] if "file" in row else None, worth.right(question, answer, settings) == row["passed"]]}
+    sent = [json.loads(reply)["usage"] for status, reply in replies if status == 200]
+    return {"requests": [[u["prompt_tokens"], u["completion_tokens"]] for u in sent], "at": it.at, "same": [it.equal, len(commands), worth.text(answer) == row["file"] if "file" in row else None, worth.right(question, answer, settings) == row["passed"]]}
 
 
 if __name__ == "__main__":

@@ -198,7 +198,7 @@ python3 bench/bench.py table --check docs/RESULTS.md
 ```
 
 It fails as long as one table differs from the records. When records are added, run `table` and copy what it prints. Columns may be left out, lines
-may not. The numbers of the front page are held to the records by a test.
+may not. The ladder's own numbers on the front page are held to the records by a test.
 
 ## Make your own row
 

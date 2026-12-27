@@ -7,7 +7,8 @@ rows = lambda name: {r["question"]: r for r in map(json.loads, open(HERE / name)
 FIRST, LONGER, SECOND, SPLIT, HARDER = map(rows, ("worth.jsonl", "worth-on.jsonl", "worth-again.jsonl", "worth-split.jsonl", "worth-harder.jsonl"))
 STOPPED = {(r["question"], r["run"]): r for r in map(json.loads, open(HERE / "worth-stopped.jsonl"))}
 FELL = sorted(SECOND); HARD = [q for q in FELL if SECOND[q]["was"] == "agent"]  # 193 with a failed first answer, 124 that two repairs had not solved
-PRICES = {"all tokens alike": (1, 1, 1), "completion tokens five times": (1, 1, 5), "and prompt tokens sent again a tenth": (1, 0.1, 5)}; GAPS = {name: [] for name in PRICES}
+PRICES = {"all tokens alike": (1, 1, 1), "completion tokens twice": (1, 1, 2), "completion tokens five times": (1, 1, 5), "and prompt tokens sent again a tenth": (1, 0.1, 5)}; GAPS = {}
+WAYS = {"as run": (math.inf, False), "ended": (math.inf, True), "limit of 10,000": (10000, False), "limit of 10,000, ended": (10000, True)}  # the agent: no new request after so many tokens; ended at the first file that passes the visible tests
 
 
 def row(q, run):
@@ -107,19 +108,25 @@ def main():
     ended_by = {}
     for run in ("first", "second"):
         fresh = [(bool(row(q, run)["fresh"]["passed"]), row(q, run)["fresh"]["tokens"]) for q in HARD]; early = [row(q, run)["fresh"]["tries"][:4] for q in HARD]; print("\n%s run, %d questions" % (run, len(HARD)))
-        for most in (math.inf, 10000):
-            for ends in (False, True):
-                line("agent, limit of %s%s" % ("40,000" if most > 10000 else "10,000", ", ended by the tests" if ends else ""), [agent(q, run, most=most, ends=ends) for q in HARD])
+        for name, way in WAYS.items():
+            line("agent, " + name, [agent(q, run, (1, 1, 1), *way) for q in HARD])
         line("samples, limit of 40,000", fresh); line("samples, the first four", [(any(w == "pass" for _, w in t), sum(n for n, _ in t)) for t in early])
         after = [(whole - first, whole) for first, whole in (agent_at(q, run, False) for q in HARD) if first < math.inf]; print("  tokens after the first passing file, in solved runs: %.0f%%" % (100 * sum(x for x, _ in after) / sum(x for _, x in after)))
         finished = [(bool(row(q, run)["agent"]["passed"]), row(q, run)["agent"]["tokens"]) for q in HARD]
         for spend in (3000, 5000, 10000):
             new = at_mean(fresh, spend); done = at_mean(finished, spend); graded, ended = (graded_at_mean([agent_at(q, run, ends) for q in HARD], spend) for ends in (False, True))
-            print("  at a mean of %6s tokens: samples %d; agent once finished %d (p = %.2g), graded at the limit %d (%.2g), also ended by the tests %d (%.2g)" % (format(spend, ","), sum(new), sum(done), p_value(done, new), sum(graded), p_value(graded, new), sum(ended), p_value(ended, new)))
+            print("  at a mean of %6s tokens, as the plan counted first: samples %d; agent once finished %d (p = %.2g), graded at the limit %d (%.2g), also ended by the tests %d (%.2g)" % (format(spend, ","), sum(new), sum(done), p_value(done, new), sum(graded), p_value(graded, new), sum(ended), p_value(ended, new)))
+        news = [samples(q, run, (1, 1, 1)) for q in HARD]; talks = [[(sum(r), bool(STOPPED[q, run]["at"]) and n + 1 == STOPPED[q, run]["at"]["requests"]) for n, r in enumerate(STOPPED[q, run]["requests"])] for q in HARD]
+        for spend in (2000, 3000, 5000):
+            one, two = solved(same_rule(talks, spend)), solved(same_rule(news, spend)); print("  at a mean of %6s tokens, one rule: ended agent %d, samples %d, p = %.2g" % (format(spend, ","), sum(one), sum(two), p_value(one, two))); GAPS.setdefault("at a mean of %s tokens" % format(spend, ","), []).append([a - b for a, b in zip(one, two)])
         for most in (5000, 7500, 15000, 20000, 40000):
             beside("ended by the tests, limit of %s, all tokens alike" % format(most, ","), [agent(q, run, most=most, ends=True) for q in HARD], [samples(q, run, (1, 1, 1)) for q in HARD])
-        for name, price in PRICES.items():
-            GAPS[name].append(beside("ended by the tests, limit of 10,000, " + name, [agent(q, run, price, 10000, True) for q in HARD], [samples(q, run, price) for q in HARD], True))
+        for way, (most, ends) in WAYS.items():
+            for name, price in PRICES.items():
+                key = "agent %s, %s" % (way, name); GAPS.setdefault(key, []).append(beside(key, [agent(q, run, price, most, ends) for q in HARD], [samples(q, run, price) for q in HARD], way == "limit of 10,000, ended"))
+        if run == "second":
+            holds = lambda q, way: q in HARDER and HARDER[q]["inputs"] >= 10 and HARDER[q]["agrees"].get(way) == HARDER[q]["inputs"]; short = [agent(q, run, most=10000, ends=True) for q in HARD]
+            one = [w and holds(q, "ended") for q, w in zip(HARD, solved(short))]; two = [w and holds(q, "fresh") for q, w in zip(HARD, solved(same_rule(news, mean(short))))]; print("  by the further tests, limit of 10,000, ended, all tokens alike: agent %d, samples for the same cost %d, p = %.2g" % (sum(one), sum(two), p_value(one, two)))
         whole = [agent(q, run, ends=True) for q in HARD]; ended_by[run] = solved(whole), solved(fresh); soon = [any(w == "pass" for _, w in t) for t in early]
         both = [(s or e, sum(n for n, _ in t) + (0 if s else c)) for s, t, (e, c) in zip(soon, early, whole)]; print("  four samples, then the ended agent: solved %d at %s tokens a question, p against samples alone %.2g" % (sum(solved(both)), format(round(mean(both)), ","), p_value(solved(both), solved(fresh))))
         mended = [row(q, run)["ended"] != "agent" for q in FELL]; print("  %d questions with a failed first answer: repairs solve %d" % (len(FELL), sum(mended)), end="")
@@ -133,7 +140,7 @@ def main():
     if (HERE / "worth-third.jsonl").exists():
         third()
     for name, gaps in GAPS.items():
-        print("all %d runs, each question once, %s: agent %d more, p = %.2g" % (len(gaps), name, sum(map(sum, gaps)), sign_flip([sum(g) for g in zip(*gaps)])))
+        print("all %d runs, each question once, %s: agent %+d questions, p = %.2g" % (len(gaps), name, sum(map(sum, gaps)), sign_flip([sum(g) for g in zip(*gaps)])))
 
 
 def third():
@@ -149,7 +156,7 @@ def third():
             draws.append([(p * price[1 if n else 0] + o * price[2], how == "pass") for n, ((p, o), (_, how)) in enumerate(zip(r["fresh"]["requests"], r["fresh"]["tries"]))])
         if name == "all tokens alike":
             line("agent, limit of 10,000, ended by the tests", one); line("samples, limit of 15,000", [(any(x for _, x in t), sum(y for y, _ in t)) for t in draws])
-        GAPS[name].append(beside(name, one, draws, True))
+        key = "agent limit of 10,000, ended, " + name; GAPS[key].append(beside(key, one, draws, True))
 
 
 if __name__ == "__main__":

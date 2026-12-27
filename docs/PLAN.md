@@ -159,6 +159,8 @@ Count eight also asked for the solved questions within each limit of tokens:
 the title stays that an agent is worth its tokens only after resampling. It rests on count two, planned before the first question of this run: the first four fresh answers cost less than half of what the agent costs
 for each solved question, 15,290 against 44,515 tokens in the first run and 19,356 against 44,617 in the second, and redrawing the questions 10,000 times keeps them cheaper in 100 and 99.9 percent of the draws.
 
+(Withdrawn at 20:40, see below.)
+
 **Changed at 15:40 on 27 December.** For a few minutes this page had said that the answer rests on count nine, the change after 20. That place stands on 5 and 7 solved questions only, so it is told as uncertain and nothing leans on it.
 
 **Counted afterwards and not planned.** Both runs together at the mean of 10,000 tokens, each question counted once: p = 0.005 for fresh answers. The first run is the one in which this was found. On the 51 questions that 20 fresh

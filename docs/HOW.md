@@ -4,7 +4,7 @@ This started as a much larger program, which is in [full/](../full/README.md): 1
 `bench/` is the part that was kept, written again from the ground up in about 1,500 lines. We held it to the
 large one with recorded practice runs, but the large one ran there with a limit on its agent that the measured runs did not have. That check has to be repeated.
 Three switches in it are off: `--short-repair` is not measured yet, thinking before a repair (`--think-repair`) did not pay, and `--stop-shown`, which ends the agent as soon as its file
-passes the visible tests, was measured only by replaying old runs ([PLAN.md](PLAN.md), last part). There it saves about 40% of the agent's tokens in the runs it solves.
+passes the visible tests, was measured only by replaying old runs ([PLAN.md](PLAN.md), added at 20:40). There it saves about 40% of the agent's tokens in the runs it solves, 15% over all.
 
 ## The idea
 
