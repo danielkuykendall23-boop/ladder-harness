@@ -129,3 +129,34 @@ and an exact test over the questions, each question counted once, gives p under 
 
 **Said beforehand.** All these questions were picked by a failed first answer, for all ways alike. There are no harder tests for them, so solved means
 that the shown tests pass. The second run has to have the 124 whole by 17:00 on 27 December, or it is told as unfinished.
+
+## What the second run showed on the 124, read at 15:16 on 27 December
+
+The counts on all 193 questions follow when the run is over.
+
+| count | result | prediction |
+| --- | --- | --- |
+| 1. Agent against fresh answers | 72 and 70 solved (p = 0.87), 44,617 and 41,393 tokens for each | held |
+| 2. Price of the next solved question | fresh answers 1 to 4: 19,356, 5 to 10: 31,083, 11 to 40: 44,476, from 41 on: 190,197. The agent on what 4, 10 and 40 had left: 56,036, 53,070 and 53,851 | held |
+| 5. Seconds for each solved question | agent 337, fresh answers 1,146 | held |
+| 6. What fresh answers had left | after four: agent 49 and further fresh answers 42 of 96 (p = 0.30). After ten: 35 and 24 of 67 (p = 0.043) | held in the numbers, beyond chance only after ten |
+| 8. The same, at equal mean spend | after four: 42 and 42 (p = 1). After ten: 32 and 24 (p = 0.17) | held |
+| 9. Where to change over | after 20, as in the first run. Fresh answers 5 to 10, 11 to 20, 21 to 40 and from 41 on cost 31,083, 30,216, 68,920 and 190,197, the agent on the questions before each 56,036, 53,070, 54,840 and 53,851 | held |
+| 10. The whole 124 at a mean of 10,000 tokens a question | fresh answers 53, agent 41 (p = 0.088) | **failed**, it asked for p under 0.05 |
+
+Count eight also asked for the solved questions within each limit of tokens:
+
+| on what was left after | way | 5,000 | 10,000 | 15,000 | 20,000 | 25,000 | 30,000 | 35,000 | 40,000 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| four, 96 questions | agent | 9 | 26 | 29 | 33 | 36 | 38 | 42 | 42 |
+| | fresh answers | 14 | 22 | 29 | 32 | 36 | 39 | 39 | 41 |
+| ten, 67 questions | agent | 5 | 17 | 20 | 24 | 25 | 26 | 29 | 29 |
+| | fresh answers | 8 | 13 | 17 | 18 | 21 | 21 | 21 | 23 |
+
+**How firm the 20 is.** With the questions redrawn 10,000 times the change comes after 20 in 54 percent of the draws in the first run and 68 in the second, after 40 in 31 and 25, after 4 in 12 and 2 and after 10 in 3 and 5.
+
+**What the paper says from this.** Count ten failed, so both runs are told and the paper does not say which way is ahead at the same tokens. An earlier draft had said so from the first run alone. The answer to
+the title now rests on count nine, which came out the same in both runs: the agent is the cheaper way to one more solved question after about 20 failed fresh answers.
+
+**Counted afterwards and not planned.** On the 51 questions that 20 fresh answers had left, the agent solved 25 and further fresh answers 12, for 0.96 times the tokens (p = 0.007). Put together from
+both ways, 20 fresh answers and then the agent solve 86 of the 124 at 27,927 tokens a question, and 84 at 28,205 in the first run. The agent alone solved 72 in both, at 25,907 and 25,847.
