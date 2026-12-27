@@ -3,7 +3,8 @@
 This started as a much larger program, which is in [full/](../full/README.md): 17,630 lines of Python and 36 switches. What you see in `ladder/` and
 `bench/` is the part that was kept, written again from the ground up in about 1,500 lines. We held it to the
 large one with recorded practice runs, but the large one ran there with a limit on its agent that the measured runs did not have. That check has to be repeated.
-Three switches in it are off: two are not measured yet (`--short-repair`, `--stop-shown`), and thinking before a repair (`--think-repair`) did not pay.
+Three switches in it are off: `--short-repair` is not measured yet, thinking before a repair (`--think-repair`) did not pay, and `--stop-shown`, which ends the agent as soon as its file
+passes the visible tests, was measured only by replaying old runs ([PLAN.md](PLAN.md), last part). There it saves about 40% of the agent's tokens in the runs it solves.
 
 ## The idea
 
@@ -87,4 +88,4 @@ On MBPP they showed the model one test of each question and hid the others. `ben
 - We measured on one machine. Seconds depend on it, and tokens do too where a time limit ends the work.
 - Two of the ways it reads examples were written after we saw how practice questions show them: one serves 5 of our 236 practice
   questions, the other 2.
-- The code was written by AI agents. A person chose the goal, the rules and what to give up, and the agents checked each other.
+- The idea of the ladder is Daniel Kuykendall's. He set the goal and the rules, developed further ideas together with AI agents, decided what to test and what to give up, and guided them through the work. The agents wrote the code and checked each other.

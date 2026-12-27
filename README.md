@@ -33,31 +33,40 @@ What each step costs and adds on MBPP, over all 771 runs (257 questions, three t
 The agent takes 69% of all tokens. Without it the ladder solves 87.9% within 300 seconds, for 1,148 tokens per question. DeepSeek Harness, an agent
 that runs the same model, is reported at 90.3% for 53,980.
 
-What the model writes runs in a [locked container](docs/ROOM.md) without a network. The program and the code that measures it are about 1,500
+What the model writes runs in a [locked container](docs/ROOM.md) without a network. The program and its benchmark runner are about 1,500
 lines of Python, tests not counted, standard library only.
 
 ## When is an agent worth its tokens?
 
-This is the question of [the paper](docs/paper.pdf). Its answer for short tasks with visible tests, counted in tokens: only after resampling. The next sample is cheap, and the agent is for what is left.
-We compared the two in two runs, on the 124 MBPP questions that one answer and two repairs had left.
+This is the question of [the paper](docs/paper.pdf). Its answer for short tasks with visible tests: when the agent is kept short.
+We compared the agent with resampling, which asks the model the same question again until the tests pass. Two runs, on the 124 MBPP questions that one answer and two repairs had left.
 
-- **The first samples use far fewer tokens.** The first four took 15,300 and 19,400 tokens per solved question in the two runs, and the agent about 45,000 in both.
-- **With more tokens the lead is gone.** At 10,000 tokens per question resampling solved 55 and the agent 36 in the first run (p = 0.003), and 53 and 41 in the second (p = 0.09). With all tokens used it was 67 and 72, then 70 and 72.
-- **The agent adds something after them, at a price.** Four samples with the agent behind them solve 80 and 77, put together from separate runs (p = 0.015 and p = 0.30 against samples alone, a comparison we had not planned). Each further question took about 88,000 and
-  56,000 tokens, and both numbers are uncertain.
-- **In money or time it looks different.** Four in five of the agent's tokens are prompt tokens. With completion tokens at five times the price, the first four samples cost 85% and 106% of the agent per solved question. In seconds the agent is faster.
-- **Eight samples also beat our own repairs, but not on harder tests.** On the 193 questions with a failed first answer the two repairs solved 69 and 68, and eight new samples 91 and 86 (p = 0.014 and p = 0.036) for about 15% more tokens.
-  On harder tests, made from the visible ones for the second run, it is 43 for the repairs and 40 for the samples, and with the agent behind them two repairs solve 80 and four samples 70 (p = 0.041, one run, not planned). There resampling also loses its lead over the agent at 10,000 tokens, 24 against 29, and the first four samples stay cheaper, at about 42,000 against 76,000
-  tokens per solved question. Studies of others disagree on repair: [one](https://arxiv.org/abs/2607.26117) finds that models with weak first answers do better when resampled, [the other](https://arxiv.org/abs/2604.10508) that repair does as well or better for
-  three larger models and worse for one of 8 billion parameters.
+| | first run: solved | tokens for each | second run: solved | tokens for each |
+| --- | --- | --- | --- | --- |
+| agent as run, limit of 40,000 tokens | 72 | 44,515 | 72 | 44,617 |
+| agent, limit of 10,000, ended by the visible tests | 57 | 19,344 | 56 | 18,728 |
+| resampling for the same tokens | 55 | 20,042 | 49 | 21,376 |
+| resampling, limit of 40,000 | 67 | 29,480 | 70 | 41,393 |
 
-The two runs used different seeds. The plan of the second was committed before it started, and what was added since is marked with its time. Three of its ten predictions failed, among them that resampling
-would be clearly ahead at 10,000 tokens: [docs/PLAN.md](docs/PLAN.md) tells every count. The program is [study/worth.py](study/worth.py), the harder tests come from [study/harder.py](study/harder.py), the rows are in [records/practice/](records/practice/).
+- **Long runs rarely pay.** With no new request after 10,000 tokens the agent still solves 57 and 56 questions, for half the tokens each.
+- **It works on after it is done.** In the runs that it solved, 43% and 39% of its tokens came after its file had already passed the visible tests. Others have shown the same for other agents.
+- **For the same tokens it is as good as resampling**, at every limit we tried from 5,000 to 40,000. With less than about 8,000 tokens to spend on a question, resampling is the better choice.
+- **For the same price it is ahead.** If completion tokens cost five times as much as prompt tokens, resampling solves 49 and 40 where the short agent solves 57 and 56 (p = 0.026 over both runs), and 43 and 38 if repeated prompt tokens
+  are cached at a tenth of the price (p = 0.003).
+- **Each solves questions that the other does not.** The agent solved 11 in both runs that resampling never solved, and resampling 7 the other way round. Four samples and then the ended agent would solve 80 and 77.
+- **Eight samples also beat our own repairs, but not on further tests.** On the 193 questions with a failed first answer the two repairs solved 69 and 68, and eight new samples 91 and 86 (p = 0.014 and p = 0.036) for about 15% more tokens. On
+  further tests, generated from the visible ones for the second run, it is 43 for the repairs and 40 for the samples.
+
+The limit of 10,000 and the end by the tests were tried on saved runs, after both runs: we replayed the recorded commands without the model. In the numbers of the ladder on this page the limit is 40,000 tokens and the tests do not end the agent.
+To keep it short, use `--agent-tokens 10000 --stop-shown`.
+
+The plan of the second run was committed before it started, and what was added since is marked with its time. Three of its ten predictions failed: [docs/PLAN.md](docs/PLAN.md) tells every count. `python3 study/count.py` counts all of this again from
+[records/practice/](records/README.md). The runs came from [study/worth.py](study/worth.py), the replay from [study/stopped.py](study/stopped.py) and the further tests from [study/harder.py](study/harder.py).
 
 ## Beside HarnessMM
 
 HarnessMM is made for many kinds of tasks and starts with an agent. [Its paper](https://arxiv.org/abs/2610.32813) reports two versions with our model
-and, in a second study, HarnessMM with parts of it switched off.
+and, in two further studies, HarnessMM with parts of it switched off.
 
 | set | program | tokens per question | model calls per question | solved | within 300 seconds | measured by |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -66,7 +75,8 @@ and, in a second study, HarnessMM with parts of it switched off.
 | | HarnessMM on DeepSeek Harness | 10,610 | 4.2 | 91.8% | the same | its authors |
 | | HarnessMM with its slow steps only, its own control | 15,040 | not given | 93.4% | the same | its authors |
 | | HarnessMM, second study | 13,170 | not given | 93.8% | the same | its authors |
-| | HarnessMM without its decision graphs, second study | 16,190 | not given | 95.3% | the same | its authors |
+| | HarnessMM, decision graphs written but not executed, second study | 16,190 | not given | 95.3% | the same | its authors |
+| | HarnessMM, earlier study | 16,150 | not given | 90.3% | the same | its authors |
 | | HarnessMM on Codex | 49,220 | 5.4 | 90.7% | the same | its authors |
 | HumanEval, 98 questions, tests hidden | the ladder, mean of three runs | 1,553 | 1.5 | 82.3% | 82.3% | us |
 | | HarnessMM on DeepSeek Harness, mean of three runs | at least 6,231 | 4.9 | 89.5% | the same | us |
@@ -74,14 +84,14 @@ and, in a second study, HarnessMM with parts of it switched off.
 | | HarnessMM on Codex | 47,020 | 5.1 | 90.8% | the same | its authors |
 
 On MBPP the ladder uses 35% of the tokens of HarnessMM's main study and 28% of those of its second. Within 300 seconds no difference in accuracy is significant (p = 0.39
-against 91.8%, p = 0.69 against 95.3%, Fisher's exact test). On the stricter tests of EvalPlus the ladder still solves 77.8% of the 224 MBPP questions they cover, with no limit of
+against 91.8%, p = 0.14 against 90.3%, p = 0.69 against 95.3%, Fisher's exact test). On the stricter tests of EvalPlus the ladder still solves 77.8% of the 224 MBPP questions they cover, with no limit of
 time, and 76.6% of 97 HumanEval questions.
 
 Before you quote a number:
 
-- **HarnessMM's numbers are from its paper, except one row.** For HumanEval its authors publish the setup, so we ran that too ([docs/RESULTS.md](docs/RESULTS.md)). In the
+- **HarnessMM's numbers are from its paper, except one row.** For HumanEval its authors publish the setup, so we ran that too, with a driver of our own ([docs/RESULTS.md](docs/RESULTS.md)). In the
   other rows the model, the sets, the number of questions, the published seed and the way tokens are counted are the same. The draw of the
-  questions also depends on how they are named, which is not published, so about 100 of the 257 and 40 of the 98 may differ. On HumanEval its model reasons first, and ours mostly does not.
+  questions also depends on how they are named, which we did not find in their repository, so about 100 of the 257 and 40 of the 98 may differ. On HumanEval its model reasons first, and ours mostly does not.
 - **On MBPP both programs see the tests that decide.** Solved means there that the visible tests pass.
 - **The ladder has no limit per question.** HarnessMM stops after 300 seconds. The column "within 300 seconds" counts our longer runs as failed.
 - **The model does well on HumanEval without a harness too.** With reasoning, others report 89.6% ([Florenzano](https://ericflo.github.io/small-model-experimentation/experiments/qwen35_4b_coding_fitness_harness))
@@ -134,6 +144,6 @@ The answer is in `out/solution.py`, and the whole conversation in `out/talk.json
 - [docs/ROOM.md](docs/ROOM.md): the locked container, and what it does not stop
 - [CREDITS.md](CREDITS.md): whose work it stands on
 
-Made by Daniel Kuykendall in December 2026. AI agents wrote the code under his direction.
+Made by Daniel Kuykendall in December 2026. The idea of the ladder, the goal, the rules and the choice of design are his. He developed further ideas together with AI agents and guided them through the work, and they wrote the code.
 
 The code is free to use under the [MIT license](LICENSE).

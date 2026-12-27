@@ -47,12 +47,12 @@ The row `the ladder` is the one run of the large program in [full/](../full/READ
 The first answer is drawn at temperature 0. On 203 of the 257 questions all three runs ended there with the same token counts, so the three are little more than one run.
 
 [The paper of HarnessMM](https://arxiv.org/abs/2610.32813) reports 91.8% at 10,610 tokens per question on DeepSeek Harness, 90.7%
-at 49,220 on Codex, and 93.4% at 15,040 for a control with its slow steps only. In a second study it reports 93.8% at 13,170 for the full HarnessMM and 95.3% at 16,190 without its
-decision graphs.
+at 49,220 on Codex, and 93.4% at 15,040 for a control with its slow steps only. In a second study it reports 93.8% at 13,170 for the full HarnessMM and 95.3% at 16,190 with its
+decision graphs written but not executed, and in an earlier one (its appendix E.1) 90.3% at 16,150 for the full HarnessMM.
 
 33 of 771 runs took longer than 300 seconds, where HarnessMM stops, and 14 of those were solved. With its limit the ladder solves 94.0%. The tables above do not
 print that share: the script that makes our paper counts it, and a test of the front page counts it again.
-Neither difference in accuracy is significant then: p = 0.39 against 91.8% and p = 0.69 against 95.3%. Without the limit p is 0.10 and 1.0
+No difference in accuracy is significant then: p = 0.39 against 91.8%, p = 0.14 against 90.3% and p = 0.69 against 95.3%. Without the limit p is 0.10 and 1.0
 (Fisher's exact test, two sided, one pair at a time, over 257 questions). So we do not claim a higher accuracy.
 
 A few runs cost most of the tokens: 30 of 771 hold 57% of them. The 95% interval of the mean, from a bootstrap over questions, is 2,500 to
@@ -159,16 +159,18 @@ How to read it:
 
 HarnessMM's paper reports two versions with the same model on 98 questions of HumanEval: built on DeepSeek Harness 85.7%
 at 11,620 tokens per question, built on Codex 90.8% at 47,020. These are its authors' numbers, from their machines. The method, the sizes and
-the seed of the split are the same as ours. The draw also depends on how the questions are named, which is not published, so about 40 of the 98 may differ, and
+the seed of the split are the same as ours. The draw also depends on how the questions are named, which we did not find in their repository, so about 40 of the 98 may differ, and
 about 100 of the 257 of MBPP. On HumanEval its model reasons and may write 32,768 tokens a reply, ours mostly does not reason and may write 8,000. Hold them beside the column
 `tokens per run`.
 
-We also ran HarnessMM ourselves, with the setup that its authors publish for HumanEval (commit e6d4f52, with reasoning), three times on the same 98 questions, machine and model server.
+We also ran HarnessMM ourselves, with the setup that its authors publish for HumanEval, three times on the same 98 questions, machine and model server. The code is commit e6d4f52 of its first author's repository,
+[YuhuaJiang2002/HarnessMM](https://github.com/YuhuaJiang2002/HarnessMM), with reasoning. Its runner needs files that are not released. So its published modules ran, unchanged, under a driver, a task prompt and a scorer of ours, and a relay in front of our server
+switched reasoning on with a budget of 32,767 tokens, because the server refused the requests otherwise.
 It solved 89, 89 and 85 of them within its limit of 300 seconds, 89.5% of 294 runs, for at least 6,231 tokens per question. This code solved 80, 81 and 81. The difference is significant (p = 0.018, exact sign-flip test
-over questions) but sensitive to one rule: HarnessMM is graded on whatever file exists when the limit is reached, and 9 of the 28 runs that were cut off there passed. Without them p is 0.19.
+over questions) but sensitive to one rule: HarnessMM is graded on whatever file exists when the limit is reached, and 9 of the 28 runs that were cut off there passed. Counted as failures, they leave p = 0.19.
 So with the tests hidden HarnessMM solves more, and the ladder costs about a quarter as much. The tokens are "at least" because the limit cut off 28 runs, and what those were still writing is not counted.
 They are about half of what its paper reports, and we do not know the whole reason. Pauses to cool the machine did not count toward its limit. In its third run a leftover process slowed the machine, which may have cost it a few questions.
-For MBPP its authors publish only the sums, so there is no run of ours. [records/theirs/humaneval-harnessmm.jsonl](../records/theirs/humaneval-harnessmm.jsonl) has a line for each run.
+For MBPP the final version of its policy is not published, so there is no run of ours. [records/theirs/humaneval-harnessmm.jsonl](../records/theirs/humaneval-harnessmm.jsonl) has a line for each run.
 
 The visible examples of a HumanEval task are often cases of the hidden test too: in 51 of the 62 development questions whose examples the program can read.
 HarnessMM sees the same examples.
