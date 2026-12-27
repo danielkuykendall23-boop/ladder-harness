@@ -41,10 +41,10 @@ lines of Python, tests not counted, standard library only.
 This is the question of [the paper](docs/paper.pdf). Its answer for short tasks with visible tests: resample the model first, because the next sample is cheap, and keep the
 agent for what is left.
 
-- **At the same tokens resampling solved more.** On the 124 MBPP questions that two repairs had left, resampling solved 55 and the agent 35 at a mean of 10,000 tokens per question (p = 0.002).
+- **At the same tokens resampling solved more.** On the 124 MBPP questions that two repairs had left, resampling solved 55 and the agent 36 at a mean of 10,000 tokens per question (p = 0.003).
 - **The agent adds something only beyond that.** Resampling ended at 67 solved for 15,929 tokens per question. Four samples with the agent behind them solve 80 for 25,191, so each of the 13 further questions cost about 88,000 tokens.
 - **Resampling did as well as our own repairs, for less.** On 193 questions with a failed first answer, two repairs and three new samples solved 69 each. The samples
-  took 60% of the tokens. Two new samples solved 50. Studies of others disagree on repair: [one](https://arxiv.org/abs/2607.26117) finds that models with weak first answers do better when resampled,
+  took 60% of the tokens. Two new samples solved 51. Studies of others disagree on repair: [one](https://arxiv.org/abs/2607.26117) finds that models with weak first answers do better when resampled,
   [the other](https://arxiv.org/abs/2604.10508) that repair does as well or better for three larger models and worse for one of 8 billion parameters.
 
 These are the numbers of one run. A second one, with other seeds and no limit on the number of samples, is under way. Its plan was committed before it started, and what was added since is
