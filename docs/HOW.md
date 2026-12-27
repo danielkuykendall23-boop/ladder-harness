@@ -88,4 +88,4 @@ On MBPP they showed the model one test of each question and hid the others. `ben
 - We measured on one machine. Seconds depend on it, and tokens do too where a time limit ends the work.
 - Two of the ways it reads examples were written after we saw how practice questions show them: one serves 5 of our 236 practice
   questions, the other 2.
-- The idea of the ladder is Daniel Kuykendall's. He set the goal and the rules, developed further ideas together with AI agents, decided what to test and what to give up, and guided them through the work. The agents wrote the code and checked each other.
+- The idea of the ladder is Daniel Kuykendall's. He set the goal and the rules, developed further ideas together with AI agents, decided what to test and what to give up, and guided them through the work. The agents wrote the code and its tests, ran the measurements, checked each other and helped with the text.

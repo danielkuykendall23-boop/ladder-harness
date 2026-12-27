@@ -3,7 +3,7 @@
 The test asks when an agent is worth its tokens (Section 4.3 of the paper). This page holds what was written down before each run and what was
 changed later, with the time in UTC. It came to GitHub on 26 December 2026, after the first run had been read and before the second run started at 21:58.
 The repository was still private then, so nobody else could read the plan. What vouches for its date is GitHub's own check of each push, under Actions: the
-one of the last change to this plan (commit 757858f) began at 21:22. For the plan of the first run there is only our word.
+one of the last change to the plan of the second run before that run started (commit 757858f) began at 21:22. The plan of the third run was committed on 27 December at 20:41:29, seven seconds before its program started, and each addition to it carries its time. For the plan of the first run there is only our word.
 
 What this page calls fresh answers is resampling in the paper, and shown tests are visible tests. The program is [study/worth.py](../study/worth.py). The runs are in `records/practice/`, one line for each question.
 
@@ -256,3 +256,4 @@ As one test over all three runs, each question counts once: the exact sign flip 
   lead was found, and is told as that. One run of this size finds an effect as large as in the first two runs in only about 42 percent of rehearsals.
 - *What "as many" needs.* If prediction 2 holds, the paper says that no difference was found for the same tokens. It says "as many" only if the 95 percent interval of the gap over all three runs (bootstrap over questions) lies within 12 of the 124 questions.
 - *What this run cannot show.* It has no agent with a high limit, so it says nothing on short against long.
+- *What the title says* (added at 21:16, still before any row was read). If prediction 3 fails, the paper keeps the lead at the same price as seen in the first two runs only, and says in the abstract that the third did not show it.

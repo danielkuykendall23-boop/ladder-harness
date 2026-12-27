@@ -7,7 +7,7 @@ rows = lambda name: {r["question"]: r for r in map(json.loads, open(HERE / name)
 FIRST, LONGER, SECOND, SPLIT, HARDER = map(rows, ("worth.jsonl", "worth-on.jsonl", "worth-again.jsonl", "worth-split.jsonl", "worth-harder.jsonl"))
 STOPPED = {(r["question"], r["run"]): r for r in map(json.loads, open(HERE / "worth-stopped.jsonl"))}
 FELL = sorted(SECOND); HARD = [q for q in FELL if SECOND[q]["was"] == "agent"]  # 193 with a failed first answer, 124 that two repairs had not solved
-PRICES = {"all tokens alike": (1, 1, 1), "completion tokens twice": (1, 1, 2), "completion tokens five times": (1, 1, 5), "and prompt tokens sent again a tenth": (1, 0.1, 5)}; GAPS = {}
+PRICES = {"all tokens alike": (1, 1, 1), "completion tokens twice": (1, 1, 2), "completion tokens three times": (1, 1, 3), "completion tokens four times": (1, 1, 4), "completion tokens 29 times": (1, 1, 29), "completion tokens five times": (1, 1, 5), "and prompt tokens sent again a tenth": (1, 0.1, 5)}; GAPS = {}
 WAYS = {"as run": (math.inf, False), "ended": (math.inf, True), "limit of 10,000": (10000, False), "limit of 10,000, ended": (10000, True)}  # the agent: no new request after so many tokens; ended at the first file that passes the visible tests
 
 
@@ -124,9 +124,12 @@ def main():
         for way, (most, ends) in WAYS.items():
             for name, price in PRICES.items():
                 key = "agent %s, %s" % (way, name); GAPS.setdefault(key, []).append(beside(key, [agent(q, run, price, most, ends) for q in HARD], [samples(q, run, price) for q in HARD], way == "limit of 10,000, ended"))
+        key = "agent limit of 5,000, ended, completion tokens five times"; GAPS.setdefault(key, []).append(beside(key, [agent(q, run, (1, 1, 5), 5000, True) for q in HARD], [samples(q, run, (1, 1, 5)) for q in HARD]))
         if run == "second":
             holds = lambda q, way: q in HARDER and HARDER[q]["inputs"] >= 10 and HARDER[q]["agrees"].get(way) == HARDER[q]["inputs"]; short = [agent(q, run, most=10000, ends=True) for q in HARD]
             one = [w and holds(q, "ended") for q, w in zip(HARD, solved(short))]; two = [w and holds(q, "fresh") for q, w in zip(HARD, solved(same_rule(news, mean(short))))]; print("  by the further tests, limit of 10,000, ended, all tokens alike: agent %d, samples for the same cost %d, p = %.2g" % (sum(one), sum(two), p_value(one, two)))
+            long = [agent(q, run, (1, 1, 5)) for q in HARD]; one = [w and holds(q, "agent") for q, w in zip(HARD, solved(long))]; two = [w and holds(q, "fresh") for q, w in zip(HARD, solved(same_rule([samples(q, run, (1, 1, 5)) for q in HARD], mean(long))))]; print("  by the further tests, as run, completion tokens five times: agent %d, samples for the same cost %d, p = %.2g" % (sum(one), sum(two), p_value(one, two)))
+            line("all 193: agent at once", [(r["agent"]["passed"], r["agent"]["tokens"]) for r in SECOND.values()]); line("all 193: repairs, then the agent", [(r["ended"] != "agent" or r["agent"]["passed"], r["repair_tokens"] + (r["agent"]["tokens"] if r["ended"] == "agent" else 0)) for r in SECOND.values()])
         whole = [agent(q, run, ends=True) for q in HARD]; ended_by[run] = solved(whole), solved(fresh); soon = [any(w == "pass" for _, w in t) for t in early]
         both = [(s or e, sum(n for n, _ in t) + (0 if s else c)) for s, t, (e, c) in zip(soon, early, whole)]; print("  four samples, then the ended agent: solved %d at %s tokens a question, p against samples alone %.2g" % (sum(solved(both)), format(round(mean(both)), ","), p_value(solved(both), solved(fresh))))
         mended = [row(q, run)["ended"] != "agent" for q in FELL]; print("  %d questions with a failed first answer: repairs solve %d" % (len(FELL), sum(mended)), end="")
