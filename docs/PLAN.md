@@ -219,6 +219,8 @@ before, and all 248 runs ended with the same verdict. No passing file was spoile
 | at 5,000 | 12, 29, 33, 44 | 16, 39, 42, 39 |
 | at 10,000 | 36, 50, 59, 55 | 41, 56, 58, 53 |
 
+The rows on fresh answers use the first rule. The paper uses the rule that was added at 20:48, below.
+
 In the runs that it solved, 43 and 39 percent of the agent's tokens came after its file had first passed, nearly all of them prompt tokens.
 
 **What this does to the answer.** The paper had said that an agent is worth its tokens only after resampling. That does not stand. From about 5,000 tokens a question on, no limit that we tried separates the agent from fresh answers at the same tokens, and at the same price the agent is ahead.
@@ -243,3 +245,12 @@ All four are told in the paper, whatever they are. If 1 or 2 fails, the answer t
 So the main count now holds both to one rule: no new request after the limit, and the last one is counted whole and graded. The limit of fresh answers is the highest at which their mean cost is not above the agent's. In the first two runs that gives fresh answers 55 and 49
 questions for the same tokens (agent 57 and 56), 49 and 40 for the price with completion tokens five times as dear, and 43 and 38 with repeated prompt tokens at a tenth. The four predictions are read both ways, and where the two ways differ, that is told.
 As one test over all three runs, each question counts once: the exact sign flip test on its three differences, for each of the three prices.
+
+**Added at 20:57, after a second round of reviews, again before any row of the third run had been read.**
+
+- *The limit is not what makes the agent worth it.* Counted by the same rule, the agent as run with its limit of 40,000 tokens is ahead of fresh answers for the same price too: 72 and 72 against 61 and 56 with completion tokens five times as dear (p = 0.011 over both runs).
+  For the same tokens no limit from 5,000 to 40,000 separates the two. So the answer to the title is the price: the agent is worth its tokens when completion tokens cost several times as much as prompt tokens. A low limit makes each solved question cheaper, for fresh answers as well.
+- *What the paper says if the predictions fail.* It says that the third run confirms the lead at the same price only if McNemar's test gives p < 0.05 in this run by itself, by the rule of 20:48. Otherwise it gives the gap and says that this run did not confirm it. The test over all three runs holds the two runs in which the
+  lead was found, and is told as that. One run of this size finds an effect as large as in the first two runs in only about 42 percent of rehearsals.
+- *What "as many" needs.* If prediction 2 holds, the paper says that no difference was found for the same tokens. It says "as many" only if the 95 percent interval of the gap over all three runs (bootstrap over questions) lies within 12 of the 124 questions.
+- *What this run cannot show.* It has no agent with a high limit, so it says nothing on short against long.
