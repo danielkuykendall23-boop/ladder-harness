@@ -1,12 +1,14 @@
 # Ladder Harness
 
+**[Read the paper (PDF)](docs/paper.pdf)** | [How it was built](docs/HOW.md) | [All results](docs/RESULTS.md) | [Every run](records/README.md)
+
 A light harness that lets a small language model on your own computer solve short Python tasks, fast and for few tokens. It asks the
 model once, lets it repair the answer if a visible test fails, and starts an agent only if the tests still fail.
 
 **On 257 MBPP questions with Qwen3.5-4B, the ladder uses 3,734 tokens per question. That is 35% of the 10,610 that the paper of
 [HarnessMM](https://github.com/microsoft/HarnessMinusMinus), by researchers at Microsoft and Tsinghua University, reports for the same model, a number we did not reproduce.
 Half of the runs end within 7 seconds on one NVIDIA DGX Spark. The ladder solves 95.8% (mean of three runs, 96.1% in the best) and 94.0% within
-HarnessMM's limit of 300 seconds, where HarnessMM reports 91.8%. This difference is not significant, so we claim a lower cost and not a higher accuracy.**
+HarnessMM's limit of 300 seconds, where HarnessMM reports 91.8%. On 257 questions a gap of that size can be chance (p = 0.39). The gap in tokens is not.**
 
 On HumanEval, where the tests that decide are hidden, HarnessMM solves more: 89.5% in our own runs of it, against 82.3% for the ladder, which
 uses about a quarter of the tokens.

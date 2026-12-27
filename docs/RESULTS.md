@@ -53,7 +53,7 @@ decision graphs written but not executed, and in an earlier one (its appendix E.
 33 of 771 runs took longer than 300 seconds, where HarnessMM stops, and 14 of those were solved. With its limit the ladder solves 94.0%. The tables above do not
 print that share: the script that makes our paper counts it, and a test of the front page counts it again.
 No difference in accuracy is significant then: p = 0.39 against 91.8%, p = 0.14 against 90.3% and p = 0.69 against 95.3%. Without the limit p is 0.10 and 1.0
-(Fisher's exact test, two sided, one pair at a time, over 257 questions). So we do not claim a higher accuracy.
+(Fisher's exact test, two sided, one pair at a time, over 257 questions). So the gap in accuracy can be chance.
 
 A few runs cost most of the tokens: 30 of 771 hold 57% of them. The 95% interval of the mean, from a bootstrap over questions, is 2,500 to
 5,200. The ladder uses 2,768 prompt and 965 completion tokens per question, HarnessMM on DeepSeek Harness 6,840 and 3,770.
