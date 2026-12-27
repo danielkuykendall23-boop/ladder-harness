@@ -118,6 +118,9 @@ questions have there. If it does not hold, both runs are told and the paper does
 was cut off or asked twice. The three ways on a question run one after the other, so each question still has the same conditions for all of them. Tokens do not depend on it, seconds may. By now the outcomes of five
 questions had been seen on the screen, and still nothing had been counted.
 
+**Read before the end, at 15:15 on 27 December, with 146 of the 193 questions done.** All 124 questions that two repairs had not solved are among them, so counts two, six, eight, nine and ten and the first count on
+the 124 stand on their full number of questions and are read now. The 47 questions still open belong only to the counts on all 193. The run goes on to its end whatever the reading shows, and nothing in the plan changes after it.
+
 **What the paper may say.** A statement found in the first run is told as confirmed only if its prediction holds in this run by itself. If not, the paper
 gives both runs and drops the statement. "The agent solves more", or "fresh answers solve more", only if both runs with the longer time point the same way
 and an exact test over the questions, each question counted once, gives p under 0.05 for both together.
