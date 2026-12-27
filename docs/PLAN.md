@@ -1,8 +1,9 @@
 # The plan of the main test, written before its runs
 
 The test asks when an agent is worth its tokens (Section 4.3 of the paper). This page holds what was written down before each run and what was
-changed later, with the time in UTC. It came to GitHub on 26 December 2026, after the first run had been read and before the second run started. So the
-date on GitHub vouches for the plan of the second run. For the plan of the first run there is only our word.
+changed later, with the time in UTC. It came to GitHub on 26 December 2026, after the first run had been read and before the second run started at 21:58.
+The repository was still private then, so nobody else could read the plan. What vouches for its date is GitHub's own check of each push, under Actions: the
+one of the last change to this plan (commit 757858f) began at 21:22. For the plan of the first run there is only our word.
 
 The program is [study/worth.py](../study/worth.py). The runs are in `records/practice/`, one line for each question.
 

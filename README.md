@@ -13,7 +13,7 @@ on one NVIDIA DGX Spark, a computer that stands on a desk. On the 224 questions 
 
 <img src="docs/price.svg" width="560" alt="Tokens for a question and share solved, on MBPP and on HumanEval: the ladder, HarnessMM and the two programs HarnessMM is built on.">
 
-*MBPP and HumanEval are public sets of short programming tasks. Tokens are pieces of words, and all that the model reads and writes is counted.*
+*MBPP and HumanEval are public sets of short programming tasks. Token counts include prompts and completions.*
 
 <!-- model -->
 **The model does much of the work.** Without any harness, but thinking first, others report 89.6 and 91.5 percent of HumanEval for it
@@ -27,7 +27,7 @@ answer that thinks. On HumanEval it solved as many at more than twice the tokens
 1. It asks the model once.
 2. It runs the answer on the examples the task shows.
 3. If one fails, the model sees what came out and may repair its answer, at most twice.
-4. Only then does it start an agent, a slow helper that works on a command line. The agent's last answer is handed in on its word.
+4. Only then does it start an agent: the same model in a loop with a shell. The agent's last file is handed in unchecked.
 
 <!-- steps -->
 On MBPP, averaged over the three runs, the first answer solves 79.0 percent. With the repairs it is 88.8 percent, or 87.9 within 300 seconds, for 1,148 tokens a question. The agent brings it to 95.8,
@@ -72,12 +72,13 @@ Before you quote it:
 - **On MBPP the task shows the tests that decide**, to both programs. A pass there means that the shown tests hold. On HumanEval they are hidden.
 - **We gave our runs more time.** HarnessMM stops a question after 300 seconds. The column "within 300 seconds" shows ours at that limit, on our machine.
 - **Asking again did as well as our repairs, for less.** On 545 other questions of MBPP, one run each, the first answer failed 193 times. Two repairs then
-  solved 69 for 6,190 tokens a question, and three fresh answers 67 for 2,877. Two studies of others disagree on repair:
+  solved 69 for 6,190 tokens a question, and three fresh answers 69 for 3,703. Two studies of others disagree on repair:
   [one](https://arxiv.org/abs/2607.26117) finds that models with weak first answers do better when simply asked again, [the other](https://arxiv.org/abs/2604.10508) that repair does as
   well or better for three larger models and worse for one of 8 billion.
-- **The agent earned its tokens only after several failures.** Where four fresh answers had failed in that run, the agent solved 34 of 72 questions and further fresh
-  answers 17, for about 56,000 and 41,000 tokens each. Limits on time and calls had stopped many of the fresh ones. A second run lets tokens decide: its plan, public before it
-  started, is in [docs/PLAN.md](docs/PLAN.md), the program in [study/](study/worth.py), the rows in [records/practice/](records/practice/).
+- **The agent earned its tokens only after several failures.** On the 124 questions that two repairs had not solved, the agent and fresh answers cannot be told apart
+  (72 and 67 solved, with an hour for each way). Where four fresh answers had failed, the agent solved 40 of 84 and further fresh answers 27, for about 63,000 and
+  51,000 tokens each. This was found after the run. A second run tests it: its plan, committed before it started, is in [docs/PLAN.md](docs/PLAN.md), the program in
+  [study/](study/worth.py), the rows in [records/practice/](records/practice/).
 <!-- made -->
 - **This code made our rows.** It was rewritten from a larger program, in [full/](full/README.md), whose own rows are in [docs/RESULTS.md](docs/RESULTS.md).
   On HumanEval the larger one solved more, 86.4 percent at 2,026 tokens a question. The build before that one averaged 86.0 percent at 2,374 over four runs, with 89.8 in the best, and is
