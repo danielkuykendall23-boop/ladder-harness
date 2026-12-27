@@ -132,7 +132,7 @@ that the shown tests pass. The second run has to have the 124 whole by 17:00 on 
 
 ## What the second run showed on the 124, read at 15:16 on 27 December
 
-The counts on all 193 questions follow when the run is over.
+The counts on all 193 questions stand in the next part.
 
 | count | result | prediction |
 | --- | --- | --- |
@@ -164,3 +164,33 @@ for each solved question, 15,290 against 44,515 tokens in the first run and 19,3
 **Counted afterwards and not planned.** Both runs together at the mean of 10,000 tokens, each question counted once: p = 0.005 for fresh answers. The first run is the one in which this was found. On the 51 questions that 20 fresh
 answers had left, the agent solved 25 and further fresh answers 12, for 0.96 times the tokens (p = 0.007). Put together from both ways, four fresh answers and then the agent solve 80 of the 124 at 25,191 tokens a question in the first run
 and 77 at 26,514 in the second. Fresh answers alone solve 67 at 15,929 and 70 at 23,367, so each further question costs about 88,000 and 56,000 tokens.
+
+## What the second run showed on all 193, read at 18:54 on 27 December
+
+The run ended at 18:51 with every question whole. The two hours ended none of the three ways on any question. On 6 questions the first answer passed this time, and they count as solved by the repairs with no repair tokens.
+
+| count | result | prediction |
+| --- | --- | --- |
+| 1. Agent against fresh answers | 132 and 129 solved (p = 0.78), 31,691 and 28,345 tokens for each | the plan's numbers were for the 124 |
+| 3. Two repairs against fresh answers | repairs 68 solved for 5,822 tokens a question. Two fresh answers 47 for 2,015 (p = 0.0075), three 54 for 3,057 (p = 0.087), eight 86 for 6,625 (p = 0.036) | **failed**, three were to come within 8 questions of the repairs and are 14 behind. Their tokens, 53 percent, are as predicted |
+| 4. Two orders of a ladder | two repairs and then the agent 141 for 22,432 tokens a question, four fresh answers and then the agent 142 for 20,317 | held |
+| 5. Seconds for each solved question | agent 238, fresh answers 771 | held |
+
+**Count seven, the harder tests, read at 19:08.** `study/harder.py` made up to 50 inputs for each question. 159 questions with a solved file have ten or more, one solved question has none and is left out, and on 33 no way solved anything. Of the solved files
+that can be judged, 43 of 67 repaired ones agree with the reference on every input (64 percent), 62 of 128 fresh ones (48 percent) and 66 of 131 of the agent (50 percent). *Prediction 7* **failed**: repaired files agree most often, not least. On questions that both
+solved, fresh answers and repairs differ on 10 of 56 (p = 0.75), the agent and repairs on 7 of 58, all seven for the repairs (p = 0.016), the agent and fresh answers on 20 of 104 (p = 0.82).
+The first 76 questions had run on fast cores of the machine and heated it, so all 193 were run again on the slow ones. 75 of the 76 came out the same, and one lost 2 of its 22 inputs.
+
+**What the paper says from this.** An earlier draft had said from the first run that three fresh answers do as well as two repairs. That is dropped. What both runs show is that eight fresh answers solve more than two repairs, 91 against 69
+in the first run with the hour (p = 0.014) and 86 against 68 in the second, for about 15 percent more tokens. Within the 600 seconds first planned it was 84 against 69 (p = 0.10). The paper also says that this lead is gone when only files count that pass the harder tests.
+
+**Counted afterwards and not planned.** With one limit of tokens for every question, set so that fresh answers use as many tokens on average as the repairs did, they solve 98 against 69 in the first run (p = 0.001) and 88 against 68 in the second (p = 0.021).
+When only files count that pass the harder tests, on the 192 questions that can be judged: eight fresh answers 40, two repairs 43 (p = 0.74). On the 124, the first four fresh answers cost 41,690 tokens for each solved question
+and the agent 76,487, and they are cheaper in 96 percent of 10,000 redraws. At a mean of 10,000 tokens
+a question the agent solves 29 and fresh answers 24 there (p = 0.40), so that lead is gone as well.
+
+With only as many tokens as the first four fresh answers used, the agent solves 12 against their 40 in the first run (p < 0.001) and 14 against 28 in the second (p = 0.013). Four fresh answers and then the agent against fresh answers alone:
+80 to 67 (p = 0.015) and 77 to 70 (p = 0.30), both runs together p = 0.039.
+
+*Read and written tokens.* All counts above take every token alike. `study/split.py` reads from the saved talks how many the model read and how many it wrote (`records/practice/worth-split.jsonl`). Of the agent's tokens 80 and 81 percent were read, of the first four fresh
+answers' 15 and 17. With a written token at five times the price of a read one, the first four fresh answers cost 85 percent of the agent for each solved question in the first run and 106 in the second. They are cheaper up to a ratio of about 8 in the first run and 4 in the second.

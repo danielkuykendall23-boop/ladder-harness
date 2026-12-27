@@ -38,17 +38,21 @@ lines of Python, tests not counted, standard library only.
 
 ## When is an agent worth its tokens?
 
-This is the question of [the paper](docs/paper.pdf). Its answer for short tasks with visible tests: resample the model first, because the next sample is cheap, and keep the
-agent for what is left.
+This is the question of [the paper](docs/paper.pdf). Its answer for short tasks with visible tests, counted in tokens: only after resampling. The next sample is cheap, and the agent is for what is left.
+We compared the two in two runs, on the 124 MBPP questions that one answer and two repairs had left.
 
-- **At the same tokens resampling solved more.** On the 124 MBPP questions that two repairs had left, resampling solved 55 and the agent 36 at a mean of 10,000 tokens per question (p = 0.003).
-- **The agent adds something only beyond that.** Resampling ended at 67 solved for 15,929 tokens per question. Four samples with the agent behind them solve 80 for 25,191, so each of the 13 further questions cost about 88,000 tokens.
-- **Resampling did as well as our own repairs, for less.** On 193 questions with a failed first answer, two repairs and three new samples solved 69 each. The samples
-  took 60% of the tokens. Two new samples solved 51. Studies of others disagree on repair: [one](https://arxiv.org/abs/2607.26117) finds that models with weak first answers do better when resampled,
-  [the other](https://arxiv.org/abs/2604.10508) that repair does as well or better for three larger models and worse for one of 8 billion parameters.
+- **The first samples use far fewer tokens.** The first four took 15,300 and 19,400 tokens per solved question in the two runs, and the agent about 45,000 in both.
+- **With more tokens the lead is gone.** At 10,000 tokens per question resampling solved 55 and the agent 36 in the first run (p = 0.003), and 53 and 41 in the second (p = 0.09). With all tokens used it was 67 and 72, then 70 and 72.
+- **The agent adds something after them, at a price.** Four samples with the agent behind them solve 80 and 77, put together from separate runs (p = 0.015 and p = 0.30 against samples alone, a comparison we had not planned). Each further question took about 88,000 and
+  56,000 tokens, and both numbers are uncertain.
+- **In money or time it looks different.** Four in five of the agent's tokens are prompt tokens. With completion tokens at five times the price, the first four samples cost 85% and 106% of the agent per solved question. In seconds the agent is faster.
+- **Eight samples also beat our own repairs, but not on harder tests.** On the 193 questions with a failed first answer the two repairs solved 69 and 68, and eight new samples 91 and 86 (p = 0.014 and p = 0.036) for about 15% more tokens.
+  On harder tests, made from the visible ones for the second run, it is 43 for the repairs and 40 for the samples. There resampling also loses its lead over the agent at 10,000 tokens, 24 against 29, and the first four samples stay cheaper, at about 42,000 against 76,000
+  tokens per solved question. Studies of others disagree on repair: [one](https://arxiv.org/abs/2607.26117) finds that models with weak first answers do better when resampled, [the other](https://arxiv.org/abs/2604.10508) that repair does as well or better for
+  three larger models and worse for one of 8 billion parameters.
 
-These are the numbers of one run. A second one, with other seeds and no limit on the number of samples, is under way. Its plan was committed before it started, and what was added since is
-marked with its time: [docs/PLAN.md](docs/PLAN.md). The program is [study/worth.py](study/worth.py), the rows are in [records/practice/](records/practice/).
+The two runs used different seeds. The plan of the second was committed before it started, and what was added since is marked with its time. Three of its ten predictions failed, among them that resampling
+would be clearly ahead at 10,000 tokens: [docs/PLAN.md](docs/PLAN.md) tells every count. The program is [study/worth.py](study/worth.py), the harder tests come from [study/harder.py](study/harder.py), the rows are in [records/practice/](records/practice/).
 
 ## Beside HarnessMM
 
