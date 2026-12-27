@@ -1,4 +1,4 @@
-# The plan of the main test, written before its runs
+# The plan of the main test, written before and during its runs
 
 The test asks when an agent is worth its tokens (Section 4.3 of the paper). This page holds what was written down before each run and what was
 changed later, with the time in UTC. It came to GitHub on 26 December 2026, after the first run had been read and before the second run started at 21:58.

@@ -38,7 +38,7 @@ What the model writes runs in a [locked container](docs/ROOM.md) without a netwo
 
 ## When is an agent worth its tokens?
 
-This is the question of [the paper](docs/paper.pdf). Its answer for short tasks with visible tests: most need no agent. Where the cheap steps have failed and about 10,000 tokens can be spent, the agent beats asking again for the same price once completion tokens cost at least four times as much as prompt tokens.
+This is the question of [the paper](docs/paper.pdf). Its answer for short tasks with visible tests: most need no agent. Where the cheap steps have failed and about 10,000 tokens can be spent, the agent beats asking again significantly for the same price once completion tokens cost at least four times as much as prompt tokens.
 We compared the agent with resampling, which asks the model the same question again until the tests pass. Two runs, on 124 MBPP questions outside the 257 above that one answer and two repairs had left unsolved. One rule holds for both sides: no new request after
 the limit, and what stands then is graded.
 
@@ -49,7 +49,7 @@ the limit, and what stands then is graded.
 
 - **For the same tokens we found no significant difference** at any limit from 5,000 to 15,000, nor at 40,000, where resampling had ended with fewer tokens. With only about 2,000 tokens to spend on a question, resampling is ahead.
 - **For the same price the lead of the agent is significant from four to one on**, because 80% of its tokens are prompt tokens. At two to one it is not (p = 0.25), nor for an agent with only 5,000 tokens. Four to one is the median of 322 paid models on OpenRouter ([records/prices.tsv](records/prices.tsv)),
-  but three of the four sellers of Qwen3.5-4B that we found ask at most two to one. We applied these prices after the runs.
+  but three of the five sellers of Qwen3.5-4B that we found ask at most two to one. We applied these prices after the runs.
 - **It works on after it is done.** In the runs that it solved, 43% and 39% of its tokens came after its file had already passed the visible tests. Others have shown the same for other agents. Ending it there loses no question here.
 - **A low limit makes each solved question cheaper**, and loses about a fifth of them. Resampling gets cheaper with a low limit too.
 - **Each solves questions that the other does not.** The agent solved 11 in both runs that resampling never solved, and resampling 7 the other way round.
@@ -59,7 +59,7 @@ the limit, and what stands then is graded.
 The common limits and the end by the tests were applied after both runs too, the last by replaying the recorded commands without the model. In the numbers of the ladder on this page the limit is 40,000 tokens and the tests do not end the agent.
 `--stop-shown` ends it there, and `--agent-tokens 10000` sets the low limit.
 
-The plan of the second run was committed before it started, and what was added since is marked with its time. Three of its ten predictions failed: [docs/PLAN.md](docs/PLAN.md) tells every count. `python3 study/count.py` counts nearly all of this again from
+Seven of the ten predictions for the second run were committed before it started and three while it ran, each marked with its time. Three of the ten failed: [docs/PLAN.md](docs/PLAN.md) tells every count. `python3 study/count.py` counts nearly all of this again from
 [records/practice/](records/README.md). To run it again, see the head of [study/worth.py](study/worth.py). The replay ([study/stopped.py](study/stopped.py)) needs the saved talks, which are not here. The further tests come from [study/harder.py](study/harder.py).
 
 ## Beside HarnessMM
@@ -139,7 +139,7 @@ The answer is in `out/solution.py`, and the whole conversation in `out/talk.json
 - [The paper](docs/paper.pdf), *The Ladder: When Is an Agent Worth Its Tokens?*
 - [docs/RESULTS.md](docs/RESULTS.md): the ladder's tables, how to read them, and how to measure your own model
 - [docs/HOW.md](docs/HOW.md): how it was made, and our mistakes
-- [docs/PLAN.md](docs/PLAN.md): the plan of the paper's main test, written before its runs
+- [docs/PLAN.md](docs/PLAN.md): the plan of the paper's main test, written before and during its runs
 - [docs/ROOM.md](docs/ROOM.md): the locked container, and what it does not stop
 - [CREDITS.md](CREDITS.md): whose work it stands on
 
