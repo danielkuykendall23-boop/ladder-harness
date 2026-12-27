@@ -4,7 +4,7 @@ A light harness that lets a small language model on your own computer solve shor
 model once, lets it repair the answer if a visible test fails, and starts an agent only if the tests still fail.
 
 **On 257 MBPP questions with Qwen3.5-4B, the ladder uses 3,734 tokens per question. That is 35% of the 10,610 that the paper of
-[HarnessMM](https://github.com/microsoft/HarnessMinusMinus), by researchers at Microsoft and Tsinghua University, reports for the same model.
+[HarnessMM](https://github.com/microsoft/HarnessMinusMinus), by researchers at Microsoft and Tsinghua University, reports for the same model, a number we did not reproduce.
 Half of the runs end within 7 seconds on one NVIDIA DGX Spark. The ladder solves 95.8% (mean of three runs, 96.1% in the best) and 94.0% within
 HarnessMM's limit of 300 seconds, where HarnessMM reports 91.8%. This difference is not significant, so we claim a lower cost and not a higher accuracy.**
 
@@ -38,7 +38,7 @@ What the model writes runs in a [locked container](docs/ROOM.md) without a netwo
 
 ## When is an agent worth its tokens?
 
-This is the question of [the paper](docs/paper.pdf). Its answer for short tasks with visible tests: most need no agent. Where the cheap steps have failed, the agent beats asking again for the same price once completion tokens cost at least about four times as much as prompt tokens.
+This is the question of [the paper](docs/paper.pdf). Its answer for short tasks with visible tests: most need no agent. Where the cheap steps have failed and about 10,000 tokens can be spent, the agent beats asking again for the same price once completion tokens cost at least four times as much as prompt tokens.
 We compared the agent with resampling, which asks the model the same question again until the tests pass. Two runs, on 124 MBPP questions outside the 257 above that one answer and two repairs had left unsolved. One rule holds for both sides: no new request after
 the limit, and what stands then is graded.
 
@@ -48,8 +48,8 @@ the limit, and what stands then is graded.
 | agent, limit of 10,000, ended by the visible tests | 57 and 56 | 19,344 and 18,728 | 55 and 49 (p = 0.41) | 49 and 40 (p = 0.026) |
 
 - **For the same tokens we found no significant difference** at any limit from 5,000 to 15,000, nor at 40,000, where resampling had ended with fewer tokens. With only about 2,000 tokens to spend on a question, resampling is ahead.
-- **For the same price the agent is ahead from four to one on**, because 80% of its tokens are prompt tokens. At two to one the lead is not significant (p = 0.25). Five to one is the median of 466 paid models on OpenRouter ([records/prices.tsv](records/prices.tsv)), but sellers of
-  Qwen3.5-4B itself ask between 1.75 and 5. We applied these prices after the runs.
+- **For the same price the lead of the agent is significant from four to one on**, because 80% of its tokens are prompt tokens. At two to one it is not (p = 0.25), nor for an agent with only 5,000 tokens. Four to one is the median of 322 paid models on OpenRouter ([records/prices.tsv](records/prices.tsv)),
+  but three of the four sellers of Qwen3.5-4B that we found ask at most two to one. We applied these prices after the runs.
 - **It works on after it is done.** In the runs that it solved, 43% and 39% of its tokens came after its file had already passed the visible tests. Others have shown the same for other agents. Ending it there loses no question here.
 - **A low limit makes each solved question cheaper**, and loses about a fifth of them. Resampling gets cheaper with a low limit too.
 - **Each solves questions that the other does not.** The agent solved 11 in both runs that resampling never solved, and resampling 7 the other way round.

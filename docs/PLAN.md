@@ -229,6 +229,8 @@ In the runs that it solved, 43 and 39 percent of the agent's tokens came after i
 
 ## The third run, planned at 20:40 on 27 December and committed at 20:41, before it started
 
+*This run is still going. Its rows and what came of it are added here when it is whole, and the paper of 27 December does not hold it yet.*
+
 The rule above was found afterwards. This run tries it. Program: `study/third.py`. The 124 questions again, seed 103, the settings of the released code, two questions at a time, each way from the start and without seeing the other.
 
 - *Agent*: `--stop-shown` on, no new request after 10,000 tokens, 40 calls.

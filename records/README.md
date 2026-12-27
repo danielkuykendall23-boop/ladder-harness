@@ -18,7 +18,7 @@ One line of JSON for each run, in `practice/` for each question. Tokens are prom
 | `practice/worth-split.jsonl` | prompt and completion tokens apart, for the 124 questions | Section 4.3 |
 | `practice/worth-harder.jsonl` | the solutions of the second run on changed inputs (`study/harder.py`) | Section 4.3 |
 | `practice/worth-repeats.jsonl` | how often a repair or a new sample returned the same code again (`study/repeats.py`) | not in the paper |
-| `prices.tsv` | what 466 paid models cost on OpenRouter on 27 December 2026, dollars for a million tokens (openrouter.ai/api/v1/models) | Section 4.3 |
+| `prices.tsv` | what 322 paid models cost on OpenRouter on 27 December 2026, dollars for a million tokens (openrouter.ai/api/v1/models), without the batch and enclave price lists and the names for the latest version, which would count a model twice | Section 4.3 |
 | `practice/askagain.jsonl` | an earlier, smaller trial of resampling on 118 development questions | Appendix B |
 | `practice/ladder.jsonl` | this code on the same 118 questions | Table 5 |
 
