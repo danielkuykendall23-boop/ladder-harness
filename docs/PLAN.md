@@ -114,6 +114,10 @@ at 15,929, where the limit of 40 answers ended the line. Beyond that, four fresh
 *What the paper then says.* If it holds, that at the same tokens fresh answers solve more, up to the spend at which the lines meet in the second run, and that the agent earns its tokens only beyond it, at the price that the further solved
 questions have there. If it does not hold, both runs are told and the paper does not say which way is ahead at the same tokens.
 
+**Changed at 05:17 on 27 December, with 65 of the 193 questions done.** From here on two questions run at a time and not three, because the machine got too hot. The three that were running were let finish, so none
+was cut off or asked twice. The three ways on a question run one after the other, so each question still has the same conditions for all of them. Tokens do not depend on it, seconds may. By now the outcomes of five
+questions had been seen on the screen, and still nothing had been counted.
+
 **What the paper may say.** A statement found in the first run is told as confirmed only if its prediction holds in this run by itself. If not, the paper
 gives both runs and drops the statement. "The agent solves more", or "fresh answers solve more", only if both runs with the longer time point the same way
 and an exact test over the questions, each question counted once, gives p under 0.05 for both together.
