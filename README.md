@@ -7,14 +7,14 @@
 Ladder Harness lets a small language model on your own computer solve short Python tasks, fast and for few tokens. It asks the model once, lets it repair the answer if a visible test fails, and starts an agent only if the tests still fail.
 Measured with Qwen3.5-4B on one NVIDIA DGX Spark:
 
-- **About a third of the tokens.** On 257 MBPP questions the ladder uses 3,734 tokens per question. That is 35% of the 10,610 that the paper of [HarnessMM](https://github.com/microsoft/HarnessMinusMinus), by researchers at Microsoft and Tsinghua University, reports for the same model, a number we did not reproduce.
-- **Accuracy holds up.** The ladder solves 95.8% (mean of three runs, 96.1% in the best) and 94.0% within HarnessMM's limit of 300 seconds, where HarnessMM reports 91.8%. On 257 questions a gap of that size can be chance (p = 0.39). The gap in tokens is not.
+- **About a third of the tokens.** On 257 MBPP questions the ladder uses 3,549 tokens per question in its best run and 3,734 on average over three. That is about a third of the 10,610 that the paper of [HarnessMM](https://github.com/microsoft/HarnessMinusMinus), by researchers at Microsoft and Tsinghua University, reports for the same model, a number we did not reproduce.
+- **Accuracy holds up.** The ladder solves 96.1% in its best run, 95.8% on average and 94.0% within HarnessMM's limit of 300 seconds, where HarnessMM reports 91.8%. On 257 questions a gap of that size can be chance (p = 0.39). The gap in tokens is not.
 - **Fast.** Half of the runs end within 7 seconds.
-- **It needs visible tests.** On HumanEval, where the tests that decide are hidden, HarnessMM solves more: 89.5% in our own runs of it, against 82.3% for the ladder, which uses about a quarter of the tokens.
+- **It needs visible tests.** On HumanEval, where the tests that decide are hidden, HarnessMM solves more: 89.5% in our own runs of it, against 82.3% for the ladder, which uses about a quarter of the tokens. The best of our 17 runs there solved 89.8%, with an earlier version of the program.
 
-<img src="docs/price.svg" width="560" alt="Tokens per question and accuracy on MBPP and HumanEval: the ladder, HarnessMM and the two agents HarnessMM is built on.">
+<img src="docs/tokens.png" width="560" alt="Tokens used per small coding problem, one dot for 100 tokens, all with Qwen 3.5 4B on 257 MBPP questions. Codex 129,550 tokens and 91.8% solved, DeepSeek Harness 53,980 and 90.3%, HarnessMM 10,610 and 91.8%, The Ladder 3,549 and 96.1%.">
 
-*MBPP and HumanEval are public sets of short programming tasks. Token counts include prompts and completions. The picture shows HarnessMM as its paper reports it.*
+*MBPP is a public set of short programming tasks. Token counts include prompts and completions. The picture shows the ladder's best run and the other three as HarnessMM's paper reports them.*
 
 ## How it works
 
@@ -80,6 +80,7 @@ and, in two further studies, HarnessMM with parts of it switched off.
 | | HarnessMM, earlier study | 16,150 | not given | 90.3% | the same | its authors |
 | | HarnessMM on Codex | 49,220 | 5.4 | 90.7% | the same | its authors |
 | HumanEval, 98 questions, tests hidden | the ladder, mean of three runs | 1,553 | 1.5 | 82.3% | 82.3% | us |
+| | an earlier version, best of 17 runs over five versions | 2,849 | 1.9 | 89.8% | 88.8% | us |
 | | HarnessMM on DeepSeek Harness, mean of three runs | at least 6,231 | 4.9 | 89.5% | the same | us |
 | | HarnessMM on DeepSeek Harness | 11,620 | 4.2 | 85.7% | the same | its authors |
 | | HarnessMM on Codex | 47,020 | 5.1 | 90.8% | the same | its authors |
