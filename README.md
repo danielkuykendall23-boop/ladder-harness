@@ -39,7 +39,7 @@ What the model writes runs in a [locked container](docs/ROOM.md) without a netwo
 
 ## When is an agent worth its tokens?
 
-This is the question of [the paper](docs/paper.pdf). Its answer for short tasks with visible tests: most need no agent. Where the cheap steps have failed and about 10,000 tokens can be spent, the agent beats asking again significantly for the same price once completion tokens cost about five times as much as prompt tokens (p = 0.030 over three runs).
+This is the question of [the paper](docs/paper.pdf). Its answer for short tasks with visible tests: most need no agent. Where the cheap steps have failed and about 10,000 tokens can be spent, the agent beats asking again significantly for the same price once completion tokens cost about five times as much as prompt tokens. That holds over all three runs (p = 0.030), but the third, planned to test it, does not confirm it by itself (p = 0.22).
 We compared the agent with resampling, which asks the model the same question again until the tests pass. Three runs, on 124 MBPP questions outside the 257 above that one answer and two repairs had left unsolved. One rule holds for both sides: no new request after
 the limit, and what stands then is graded.
 
@@ -50,7 +50,7 @@ the limit, and what stands then is graded.
 | run three, planned to test this: the same | 55 | 19,558 | 53 (p = 0.89) | 46 (p = 0.22) |
 
 - **For the same tokens we found no significant difference** at any limit from 5,000 to 15,000, nor at 40,000, where resampling had ended with fewer tokens. With only about 2,000 tokens to spend on a question, resampling is ahead.
-- **For the same price the agent leads**, because about 80% of its tokens are prompt tokens. We applied the prices after the first two runs, so we planned a third to test them. It shows the lead again, 55 against 46, but does not confirm it by itself (p = 0.22). Over all three runs with the limit of 10,000 it is
+- **For the same price the agent leads**, because about 80% of its tokens are prompt tokens. We applied the prices after the first two runs, so we planned a third to test them. It shows the lead again, 55 against 46, but does not confirm it by itself (p = 0.22). Three of its four predictions held, and the one on prompt tokens that are sent again at a tenth failed (p = 0.081). Over all three runs with the limit of 10,000 it is
   p = 0.030 at five to one, p = 0.050 at four to one and p = 0.13 at two to one. With only 5,000 tokens to spend there is no significant lead. Four to one is the median of 322 paid models on OpenRouter ([records/prices.tsv](records/prices.tsv)), but three of the five sellers of Qwen3.5-4B that we found ask at most two to one.
 - **It works on after it is done.** In the runs that it solved, 43% and 39% of its tokens came after its file had already passed the visible tests. Others have shown the same for other agents. Ending it there loses no question here.
 - **A low limit makes each solved question cheaper**, and loses about a fifth of them. Resampling gets cheaper with a low limit too.

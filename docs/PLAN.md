@@ -280,4 +280,4 @@ All 124 questions were done at 04:30, before the time limit. The rows were read 
 Both rules say the same on all four. By the rule fixed at 20:57 this run does **not** confirm the lead at the same price, since p = 0.22 is not below 0.05. The paper gives the gap and says so, in its abstract too.
 
 Over all three runs, each question counted once: p = 0.49 for the same tokens, 0.13 at two to one, 0.050 at four to one, 0.030 at five to one and 0.0030 with repeated prompt tokens at a tenth. In the first two runs alone it was 0.026 at five to one and 0.033 at four to one.
-Until then the paper had said that the lead is significant from about four to one on. It now says five. The 95 percent interval of the gap for the same tokens goes from 5 fewer to 13 more for the agent in a run. That is wider than 12, so the paper does not say "as many".
+Until then the paper had said that the lead is significant from about four to one on. It now says five. The 95 percent interval of the gap for the same tokens goes from 6 fewer to 13 more for the agent in a run. That is wider than 12, so the paper does not say "as many".
