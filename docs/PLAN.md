@@ -229,7 +229,7 @@ In the runs that it solved, 43 and 39 percent of the agent's tokens came after i
 
 ## The third run, planned at 20:40 on 27 December and committed at 20:41, before it started
 
-*This run is still going. Its rows and what came of it are added here when it is whole, and the paper of 27 December does not hold it yet.*
+*It ended at 04:30 on 28 December, whole. What came of it stands at the end of this page.*
 
 The rule above was found afterwards. This run tries it. Program: `study/third.py`. The 124 questions again, seed 103, the settings of the released code, two questions at a time, each way from the start and without seeing the other.
 
@@ -259,3 +259,25 @@ As one test over all three runs, each question counts once: the exact sign flip 
 - *What "as many" needs.* If prediction 2 holds, the paper says that no difference was found for the same tokens. It says "as many" only if the 95 percent interval of the gap over all three runs (bootstrap over questions) lies within 12 of the 124 questions.
 - *What this run cannot show.* It has no agent with a high limit, so it says nothing on short against long.
 - *What the title says* (added at 21:16, still before any row was read). If prediction 3 fails, the paper keeps the lead at the same price as seen in the first two runs only, and says in the abstract that the third did not show it.
+
+### What came of it, 28 December
+
+All 124 questions were done at 04:30, before the time limit. The rows were read after that for the first time, and counted once by `study/count.py` (`records/practice/worth-third.jsonl`).
+
+| the agent, limit of 10,000 tokens, ended by the tests: 55 solved, 19,558 tokens each | fresh answers for the same cost | by the first rule, an answer that crosses the limit is lost |
+| --- | --- | --- |
+| the same tokens | 53 (p = 0.89) | 51 (p = 0.66) |
+| completion tokens twice as dear | 49 (p = 0.46) | 48 (p = 0.37) |
+| four times | 48 (p = 0.37) | 46 (p = 0.23) |
+| five times | 46 (p = 0.22) | 46 (p = 0.23) |
+| five times, and prompt tokens that are sent again at a tenth | 43 (p = 0.081) | 44 (p = 0.13) |
+
+1. *Held.* 55 lies within 48 to 65, and 19,558 is below 22,300.
+2. *Held.* 2 more for the agent, p = 0.89.
+3. *Held.* 9 more for the agent, at least 5 were predicted.
+4. **Failed.** 12 more for the agent, but p = 0.081. That is within chance.
+
+Both rules say the same on all four. By the rule fixed at 20:57 this run does **not** confirm the lead at the same price, since p = 0.22 is not below 0.05. The paper gives the gap and says so, in its abstract too.
+
+Over all three runs, each question counted once: p = 0.49 for the same tokens, 0.13 at two to one, 0.050 at four to one, 0.030 at five to one and 0.0030 with repeated prompt tokens at a tenth. In the first two runs alone it was 0.026 at five to one and 0.033 at four to one.
+Until then the paper had said that the lead is significant from about four to one on. It now says five. The 95 percent interval of the gap for the same tokens goes from 5 fewer to 13 more for the agent in a run. That is wider than 12, so the paper does not say "as many".

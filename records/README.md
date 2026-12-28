@@ -15,6 +15,7 @@ One line of JSON for each run, in `practice/` for each question. Tokens are prom
 | `practice/worth-on.jsonl` | the attempts of that run that time had ended, again with an hour | Section 4.3 |
 | `practice/worth-again.jsonl` | the second run, on the 193 questions with a failed first answer | Section 4.3 |
 | `practice/worth-stopped.jsonl` | every request of the agent in both runs, and where its file first passed the visible tests (`study/stopped.py`) | Section 4.3 |
+| `practice/worth-third.jsonl` | the third run, planned to test the prices: the agent ended by the visible tests with a limit of 10,000 tokens, and fresh answers (`study/third.py`) | Section 4.3 |
 | `practice/worth-split.jsonl` | prompt and completion tokens apart, for the 124 questions | Section 4.3 |
 | `practice/worth-harder.jsonl` | the solutions of the second run on changed inputs (`study/harder.py`) | Section 4.3 |
 | `practice/worth-repeats.jsonl` | how often a repair or a new sample returned the same code again (`study/repeats.py`) | not in the paper |

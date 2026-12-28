@@ -39,25 +39,26 @@ What the model writes runs in a [locked container](docs/ROOM.md) without a netwo
 
 ## When is an agent worth its tokens?
 
-This is the question of [the paper](docs/paper.pdf). Its answer for short tasks with visible tests: most need no agent. Where the cheap steps have failed and about 10,000 tokens can be spent, the agent beats asking again significantly for the same price once completion tokens cost at least four times as much as prompt tokens.
-We compared the agent with resampling, which asks the model the same question again until the tests pass. Two runs, on 124 MBPP questions outside the 257 above that one answer and two repairs had left unsolved. One rule holds for both sides: no new request after
+This is the question of [the paper](docs/paper.pdf). Its answer for short tasks with visible tests: most need no agent. Where the cheap steps have failed and about 10,000 tokens can be spent, the agent beats asking again significantly for the same price once completion tokens cost about five times as much as prompt tokens (p = 0.030 over three runs).
+We compared the agent with resampling, which asks the model the same question again until the tests pass. Three runs, on 124 MBPP questions outside the 257 above that one answer and two repairs had left unsolved. One rule holds for both sides: no new request after
 the limit, and what stands then is graded.
 
-| | solved in the two runs | tokens for each solved | resampling for the same tokens | resampling for the same price, completion tokens five times as dear |
+| | solved | tokens for each solved | resampling for the same tokens | resampling for the same price, completion tokens five times as dear |
 | --- | --- | --- | --- | --- |
-| agent as run, limit of 40,000 tokens | 72 and 72 | 44,515 and 44,617 | 67 and 70, which had ended with fewer tokens (p = 0.56) | 61 and 56 (p = 0.011) |
-| agent, limit of 10,000, ended by the visible tests | 57 and 56 | 19,344 and 18,728 | 55 and 49 (p = 0.41) | 49 and 40 (p = 0.026) |
+| runs one and two: agent as run, limit of 40,000 tokens | 72 and 72 | 44,515 and 44,617 | 67 and 70, which had ended with fewer tokens (p = 0.56) | 61 and 56 (p = 0.011) |
+| runs one and two: agent, limit of 10,000, ended by the visible tests | 57 and 56 | 19,344 and 18,728 | 55 and 49 (p = 0.41) | 49 and 40 (p = 0.026) |
+| run three, planned to test this: the same | 55 | 19,558 | 53 (p = 0.89) | 46 (p = 0.22) |
 
 - **For the same tokens we found no significant difference** at any limit from 5,000 to 15,000, nor at 40,000, where resampling had ended with fewer tokens. With only about 2,000 tokens to spend on a question, resampling is ahead.
-- **For the same price the lead of the agent is significant from four to one on**, because 80% of its tokens are prompt tokens. At two to one it is not (p = 0.25), nor for an agent with only 5,000 tokens. Four to one is the median of 322 paid models on OpenRouter ([records/prices.tsv](records/prices.tsv)),
-  but three of the five sellers of Qwen3.5-4B that we found ask at most two to one. We applied these prices after the runs.
+- **For the same price the agent leads**, because about 80% of its tokens are prompt tokens. We applied the prices after the first two runs, so we planned a third to test them. It shows the lead again, 55 against 46, but does not confirm it by itself (p = 0.22). Over all three runs with the limit of 10,000 it is
+  p = 0.030 at five to one, p = 0.050 at four to one and p = 0.13 at two to one. With only 5,000 tokens to spend there is no significant lead. Four to one is the median of 322 paid models on OpenRouter ([records/prices.tsv](records/prices.tsv)), but three of the five sellers of Qwen3.5-4B that we found ask at most two to one.
 - **It works on after it is done.** In the runs that it solved, 43% and 39% of its tokens came after its file had already passed the visible tests. Others have shown the same for other agents. Ending it there loses no question here.
 - **A low limit makes each solved question cheaper**, and loses about a fifth of them. Resampling gets cheaper with a low limit too.
-- **Each solves questions that the other does not.** The agent solved 11 in both runs that resampling never solved, and resampling 7 the other way round.
+- **Each solves questions that the other does not.** The agent solved 11 in both of the first two runs that resampling never solved, and resampling 7 the other way round.
 - **Eight samples also beat our own repairs, but not on further tests.** On the 193 questions with a failed first answer the two repairs solved 69 and 68, and eight new samples 91 and 86 (p = 0.014 and p = 0.036) for about 15% more tokens. On
   further tests, generated from the visible ones for the second run, it is 43 for the repairs and 40 for the samples. The repairs also save no tokens against starting the agent at once. They only add solved questions.
 
-The common limits and the end by the tests were applied after both runs too, the last by replaying the recorded commands without the model. In the numbers of the ladder on this page the limit is 40,000 tokens and the tests do not end the agent.
+The common limits and the end by the tests were applied after the first two runs too, the last by replaying the recorded commands without the model. In the numbers of the ladder on this page the limit is 40,000 tokens and the tests do not end the agent.
 `--stop-shown` ends it there, and `--agent-tokens 10000` sets the low limit.
 
 Seven of the ten predictions for the second run were committed before it started and three while it ran, each marked with its time. Three of the ten failed: [docs/PLAN.md](docs/PLAN.md) tells every count. `python3 study/count.py` counts nearly all of this again from
