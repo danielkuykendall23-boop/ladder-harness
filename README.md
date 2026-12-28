@@ -1,8 +1,8 @@
 # The Ladder
 
-**When is an AI agent worth its tokens?** The paper, the code and every run.
+**When is an AI agent worth its tokens?** The paper, the code and the records of the runs.
 
-**[Read the paper (PDF)](docs/paper.pdf)** | [How it was built](docs/HOW.md) | [All results](docs/RESULTS.md) | [Every run](records/README.md)
+**[Read the paper (PDF)](docs/paper.pdf)** | [How it was built](docs/HOW.md) | [All results](docs/RESULTS.md) | [The records](records/README.md)
 
 Ladder Harness lets a small language model on your own computer solve short Python tasks, fast and for few tokens. It asks the model once, lets it repair the answer if a visible test fails, and starts an agent only if the tests still fail.
 Measured with Qwen3.5-4B on one NVIDIA DGX Spark:
