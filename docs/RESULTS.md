@@ -52,7 +52,7 @@ decision graphs written but not executed, and in an earlier one (its appendix E.
 
 33 of 771 runs took longer than 300 seconds, where HarnessMM stops, and 14 of those were solved. With its limit the ladder solves 94.0%. The tables above do not
 print that share: the script that makes our paper counts it, and a test of the front page counts it again.
-No difference in accuracy is significant then: p = 0.39 against 91.8%, p = 0.14 against 90.3% and p = 0.69 against 95.3%. Without the limit p is 0.10 and 1.0
+No difference in accuracy is significant then: p = 0.39 against 91.8%, p = 0.14 against 90.3% and p = 0.69 against 95.3%. Without the limit p is 0.10, 0.02 and 1.0, but then the ladder had more time
 (Fisher's exact test, two sided, one pair at a time, over 257 questions). So the gap in accuracy can be chance.
 
 A few runs cost most of the tokens: 30 of 771 hold 57% of them. The 95% interval of the mean, from a bootstrap over questions, is 2,500 to
@@ -170,11 +170,10 @@ It solved 89, 89 and 85 of them within its limit of 300 seconds, 89.5% of 294 ru
 over questions) but sensitive to one rule: HarnessMM is graded on whatever file exists when the limit is reached, and 9 of the 28 runs that were cut off there passed. Counted as failures, they leave p = 0.19.
 So with the tests hidden HarnessMM solves more, and the ladder costs about a quarter as much. The tokens are "at least" because the limit cut off 28 runs, and what those were still writing is not counted.
 They are about half of what its paper reports, and we do not know the whole reason. Pauses to cool the machine did not count toward its limit. In its third run a leftover process slowed the machine, which may have cost it a few questions.
-For MBPP the final version of its policy is not published, so there is no run of ours. Against the numbers its paper reports there, no difference in accuracy within 300 seconds is significant: 94.0% against 91.8% (p = 0.39),
-90.3% (p = 0.14, its earlier study) and 95.3% (p = 0.69, decision graphs written but not executed), by Fisher's exact test with our three runs counted as one. The paper's control with the slow steps only stands at 93.4% for 15,040 tokens. [records/theirs/humaneval-harnessmm.jsonl](../records/theirs/humaneval-harnessmm.jsonl) has a line for each run.
+For MBPP the final version of its policy is not published, so there is no run of ours. The paper's control with the slow steps only stands at 93.4% for 15,040 tokens. [records/theirs/humaneval-harnessmm.jsonl](../records/theirs/humaneval-harnessmm.jsonl) has a line for each run.
 
 The model does well on HumanEval without a harness too. With reasoning, others report 89.6% ([Florenzano](https://ericflo.github.io/small-model-experimentation/experiments/qwen35_4b_coding_fitness_harness))
-and 91.5% ([Rose](https://andrewroseit.com/posts/e23g-humaneval-thinking-budgets-4b/), with the model cut to 4 bits) on all 164 questions.
+and 91.5% ([Rose](https://andrewroseit.com/posts/e23g-humaneval-thinking-budgets-4b/), the best of four reasoning budgets, with the model cut to 4 bits) on all 164 questions.
 
 The visible examples of a HumanEval task are often cases of the hidden test too: in 51 of the 62 development questions whose examples the program can read.
 HarnessMM sees the same examples.

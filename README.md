@@ -1,6 +1,6 @@
 # The Ladder
 
-**Do small coding tasks need an AI agent? With one small model on short Python tasks, about 9 in 10 runs did not.**
+**Do small coding tasks need an AI agent? With one small model, on short Python tasks that show their tests, about 9 in 10 runs did not.**
 
 **[Read the paper (PDF)](docs/paper.pdf)** | [How it was built](docs/HOW.md) | [All results](docs/RESULTS.md) | [Every run](records/README.md)
 
@@ -8,10 +8,10 @@ The Ladder is a coding harness for small language models on your own computer. I
 Measured with Qwen3.5-4B on one NVIDIA DGX Spark, on 257 MBPP questions that show their tests:
 
 - **A third of the tokens.** 3,549 tokens per question in the best run and 3,734 on average over three. The paper of [HarnessMM](https://github.com/microsoft/HarnessMinusMinus), by researchers at Microsoft and Tsinghua University, reports 10,610 for the same model, a number I did not reproduce.
-- **More questions solved.** 96.1% in the best run, 95.8% on average and 94.0% within HarnessMM's limit of 300 seconds, where HarnessMM reports 91.8%. A gap of that size can be chance on 257 questions (p = 0.39). The gap in tokens is not.
+- **More questions solved.** 96.1% in the best run, 95.8% on average and 94.0% within HarnessMM's limit of 300 seconds, where HarnessMM reports 91.8% in its main study and up to 95.3% in others. A gap of that size can be chance on 257 questions (p = 0.39). The gap in tokens is not.
 - **Few agents.** One answer and at most two repairs solve 88.8% of the runs, before any agent starts.
 - **Fast.** Half of the runs end within 7 seconds.
-- **Small.** 1,179 lines of Python, standard library only. The program it comes from had 17,630.
+- **Small.** 1,179 lines of Python, standard library only. The program it comes from had 17,630, most of them for keeping records and running jobs.
 
 <img src="docs/tokens.png" width="560" alt="Tokens used per small coding problem, one dot for 100 tokens, all with Qwen 3.5 4B on 257 MBPP questions. Codex 129,550 tokens and 91.8% solved, DeepSeek Harness 53,980 and 90.3%, HarnessMM 10,610 and 91.8%, The Ladder 3,549 and 96.1%.">
 
@@ -103,7 +103,7 @@ The answer is in `out/solution.py`, and the whole conversation in `out/talk.json
 
 ## What it is made for, and where it ends
 
-- **Small tasks that show their tests.** That is where it solves 96.1% for a third of the tokens. Large projects are not measured yet.
+- **Small tasks that show their tests.** There it solves 96.1% in its best run and 95.8% on average, for about a third of the tokens that HarnessMM reports. Large projects are not measured yet.
 - **Measured on one small model.** The numbers are for Qwen3.5-4B. You can point the ladder at another model and [measure your own](docs/RESULTS.md#make-your-own-row).
 - **It is as good as the tests it sees.** On the stricter tests of EvalPlus, which cover 224 of the MBPP questions, 77.8% of the runs still pass, 10 points more than after the first answer.
 - **Hidden tests are the open problem.** The ladder climbs when a test fails, so a fault that no test shows stays. Of the 52 HumanEval runs it did not solve, 31 had passed every visible test and 15 had none that the program can read. HarnessMM solves more there, 89.5% against 82.3% for the ladder, which uses about a quarter of the tokens.
