@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite the paper."
-title: "The Ladder: When Is an Agent Worth Its Tokens?"
+title: "The Ladder: Do Small Coding Tasks Need an Agent?"
 type: article
 authors:
   - given-names: Daniel

@@ -1,6 +1,6 @@
 # The Ladder
 
-**When is an AI agent worth its tokens?** The paper, the code and every run.
+**Do small coding tasks need an AI agent?** The paper, the code and every run.
 
 **[Read the paper (PDF)](docs/paper.pdf)** | [How it was built](docs/HOW.md) | [All results](docs/RESULTS.md) | [Every run](records/README.md)
 
@@ -39,7 +39,7 @@ What the model writes runs in a [locked container](docs/ROOM.md) without a netwo
 
 ## When is an agent worth its tokens?
 
-This is the question of [the paper](docs/paper.pdf). Its answer for short tasks with visible tests: most need no agent. Where the cheap steps have failed and about 10,000 tokens can be spent, the agent beats asking again significantly for the same price once completion tokens cost about five times as much as prompt tokens. That holds over all three runs (p = 0.030), but the third, planned to test it, does not confirm it by itself (p = 0.22).
+[The paper](docs/paper.pdf) asks if small coding tasks need an agent. Its answer for small tasks with visible tests: most don't. This section is about the rest. Where the cheap steps have failed and about 10,000 tokens can be spent, the agent beats asking again significantly for the same price once completion tokens cost about five times as much as prompt tokens. That holds over all three runs (p = 0.030), but the third, planned to test it, does not confirm it by itself (p = 0.22).
 We compared the agent with resampling, which asks the model the same question again until the tests pass. Three runs, on 124 MBPP questions outside the 257 above that one answer and two repairs had left unsolved. One rule holds for both sides: no new request after
 the limit, and what stands then is graded.
 
@@ -138,13 +138,13 @@ The answer is in `out/solution.py`, and the whole conversation in `out/talk.json
 
 ## Read more
 
-- [The paper](docs/paper.pdf), *The Ladder: When Is an Agent Worth Its Tokens?*
+- [The paper](docs/paper.pdf), *The Ladder: Do Small Coding Tasks Need an Agent?*
 - [docs/RESULTS.md](docs/RESULTS.md): the ladder's tables, how to read them, and how to measure your own model
 - [docs/HOW.md](docs/HOW.md): how it was made, and our mistakes
 - [docs/PLAN.md](docs/PLAN.md): the plan of the paper's main test, written before and during its runs
 - [docs/ROOM.md](docs/ROOM.md): the locked container, and what it does not stop
 - [CREDITS.md](CREDITS.md): whose work it stands on
 
-Made by Daniel Kuykendall in December 2026. The idea of the ladder, the goal, the rules and the choice of design are his. He developed further ideas together with AI agents and guided them through the work. They wrote the code and its tests, ran the measurements, reviewed the work and helped with the text.
+Made by Daniel Kuykendall in December 2026. The idea of the ladder, the goal, the rules and the choice of design are his. He developed further ideas together with AI agents and guided them through the work. They wrote the code and its tests, ran the measurements, reviewed the work and drafted much of the text.
 
 The code is free to use under the [MIT license](LICENSE).
