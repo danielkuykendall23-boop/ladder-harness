@@ -1,6 +1,6 @@
 # The Ladder
 
-**Do small coding tasks need an AI agent? With one small model, on short Python tasks that show their tests, about 9 in 10 runs did not.**
+**Do small coding tasks need an AI agent? With one small model, on short Python tasks that show their tests, about 9 in 10 runs didn't.**
 
 **[Read the paper (PDF)](docs/paper.pdf)** | [How it was built](docs/HOW.md) | [All results](docs/RESULTS.md) | [Every run](records/README.md)
 
@@ -8,14 +8,14 @@ The Ladder is a coding harness for small language models on your own computer. I
 Measured with Qwen3.5-4B on one NVIDIA DGX Spark, on 257 MBPP questions that show their tests:
 
 - **A third of the tokens.** 3,549 tokens per question in the best run and 3,734 on average over three. The paper of [HarnessMM](https://github.com/microsoft/HarnessMinusMinus), by researchers at Microsoft and Tsinghua University, reports 10,610 for the same model, a number I did not reproduce.
-- **More questions solved.** 96.1% in the best run, 95.8% on average and 94.0% within HarnessMM's limit of 300 seconds, where HarnessMM reports 91.8% in its main study and up to 95.3% in others. A gap of that size can be chance on 257 questions (p = 0.39). The gap in tokens is not.
+- **More questions solved.** 96.1% in the best run, 95.8% on average and 94.0% within HarnessMM's limit of 300 seconds, where HarnessMM reports 91.8% in its main study and up to 95.3% in others. On 257 questions a gap of that size can be chance (p = 0.39), but the gap in tokens is not.
 - **Few agents.** One answer and at most two repairs solve 88.8% of the runs, before any agent starts.
 - **Fast.** Half of the runs end within 7 seconds.
 - **Small.** 1,179 lines of Python, standard library only. The program it comes from had 17,630, most of them for keeping records and running jobs.
 
 <img src="docs/tokens.png" width="560" alt="Tokens used per small coding problem, one dot for 100 tokens, all with Qwen 3.5 4B on 257 MBPP questions. Codex 129,550 tokens and 91.8% solved, DeepSeek Harness 53,980 and 90.3%, HarnessMM 10,610 and 91.8%, The Ladder 3,549 and 96.1%.">
 
-*MBPP is a public set of short Python tasks. Token counts include prompts and completions. The picture shows the best run of the ladder, and the other three as HarnessMM's paper reports them. When the tests are hidden the picture changes, see [where it ends](#what-it-is-made-for-and-where-it-ends).*
+*MBPP is a public set of short Python tasks. Token counts include prompts and completions. The picture shows the best run of the ladder, and the other three as HarnessMM's paper reports them. It looks different when the tests are hidden, see [where it ends](#what-it-is-made-for-and-where-it-ends).*
 
 ## How it works
 
@@ -42,7 +42,7 @@ Where the cheap steps have failed, I compared the agent with the simplest altern
 
 - **For the same tokens there is no significant difference.** With only about 2,000 tokens to spend on a question, asking again is ahead.
 - **For the same price the agent leads**, once completion tokens cost about five times as much as prompt tokens (p = 0.030 over all three runs, at a limit of 10,000 tokens). I applied the prices after two runs and planned a third to test them. It shows the lead again, 55 against 46, but does not confirm it by itself (p = 0.22).
-- **The agent works on after it is done.** When it solved a question, about 40% of its tokens came after its file had already passed the visible tests. `--stop-shown` ends it there.
+- **The agent keeps working after it is done.** When it solved a question, about 40% of its tokens came after its file had already passed the visible tests. `--stop-shown` ends it there.
 - **Eight new samples solved more than the two repairs**, 91 and 86 of 193 against 69 and 68, for about 15% more tokens. On further tests, generated for the second run, they did not, 40 against 43.
 
 [The paper](docs/paper.pdf) has every table. [docs/PLAN.md](docs/PLAN.md) has the predictions that were committed before and during the runs, also those that failed. `python3 study/count.py` counts nearly all of it again from [records/practice/](records/README.md), and the head of [study/worth.py](study/worth.py) says how to run it again.
@@ -106,7 +106,7 @@ The answer is in `out/solution.py`, and the whole conversation in `out/talk.json
 - **Small tasks that show their tests.** There it solves 96.1% in its best run and 95.8% on average, for about a third of the tokens that HarnessMM reports. Large projects are not measured yet.
 - **Measured on one small model.** The numbers are for Qwen3.5-4B. You can point the ladder at another model and [measure your own](docs/RESULTS.md#make-your-own-row).
 - **It is as good as the tests it sees.** On the stricter tests of EvalPlus, which cover 224 of the MBPP questions, 77.8% of the runs still pass, 10 points more than after the first answer.
-- **Hidden tests are the open problem.** The ladder climbs when a test fails, so a fault that no test shows stays. Of the 52 HumanEval runs it did not solve, 31 had passed every visible test and 15 had none that the program can read. HarnessMM solves more there, 89.5% against 82.3% for the ladder, which uses about a quarter of the tokens.
+- **Hidden tests are the open problem.** The ladder only climbs when a test fails, so it cannot notice a fault that no test shows. Of the 52 HumanEval runs it did not solve, 31 had passed every visible test and 15 had none that the program can read. HarnessMM solves more there, 89.5% against 82.3% for the ladder, which uses about a quarter of the tokens.
 - **Both sets are public and old.** The model may have seen their questions in training. That holds for every row in the table.
 
 ## Read more
