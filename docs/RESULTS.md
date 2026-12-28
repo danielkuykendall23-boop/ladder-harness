@@ -170,7 +170,11 @@ It solved 89, 89 and 85 of them within its limit of 300 seconds, 89.5% of 294 ru
 over questions) but sensitive to one rule: HarnessMM is graded on whatever file exists when the limit is reached, and 9 of the 28 runs that were cut off there passed. Counted as failures, they leave p = 0.19.
 So with the tests hidden HarnessMM solves more, and the ladder costs about a quarter as much. The tokens are "at least" because the limit cut off 28 runs, and what those were still writing is not counted.
 They are about half of what its paper reports, and we do not know the whole reason. Pauses to cool the machine did not count toward its limit. In its third run a leftover process slowed the machine, which may have cost it a few questions.
-For MBPP the final version of its policy is not published, so there is no run of ours. [records/theirs/humaneval-harnessmm.jsonl](../records/theirs/humaneval-harnessmm.jsonl) has a line for each run.
+For MBPP the final version of its policy is not published, so there is no run of ours. Against the numbers its paper reports there, no difference in accuracy within 300 seconds is significant: 94.0% against 91.8% (p = 0.39),
+90.3% (p = 0.14, its earlier study) and 95.3% (p = 0.69, decision graphs written but not executed), by Fisher's exact test with our three runs counted as one. The paper's control with the slow steps only stands at 93.4% for 15,040 tokens. [records/theirs/humaneval-harnessmm.jsonl](../records/theirs/humaneval-harnessmm.jsonl) has a line for each run.
+
+The model does well on HumanEval without a harness too. With reasoning, others report 89.6% ([Florenzano](https://ericflo.github.io/small-model-experimentation/experiments/qwen35_4b_coding_fitness_harness))
+and 91.5% ([Rose](https://andrewroseit.com/posts/e23g-humaneval-thinking-budgets-4b/), with the model cut to 4 bits) on all 164 questions.
 
 The visible examples of a HumanEval task are often cases of the hidden test too: in 51 of the 62 development questions whose examples the program can read.
 HarnessMM sees the same examples.

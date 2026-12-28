@@ -2,8 +2,8 @@
 
 This started as a much larger program, which is in [full/](../full/README.md): 17,630 lines of Python and 36 switches. What you see in `ladder/` and
 `bench/` is the part that was kept, written again from the ground up in about 1,500 lines. We held it to the
-large one with recorded practice runs, but the large one ran there with a limit on its agent that the measured runs did not have. That check has to be repeated.
-Three switches in it are off: `--short-repair` is not measured yet, thinking before a repair (`--think-repair`) did not pay, and `--stop-shown`, which ends the agent as soon as its file
+large one with recorded practice runs, but the large one ran there with a limit on its agent that the measured runs did not have. We have not repeated that check without the limit.
+Three switches in it are off: `--short-repair` is not measured, thinking before a repair (`--think-repair`) did not pay, and `--stop-shown`, which ends the agent as soon as its file
 passes the visible tests, was measured only by replaying old runs ([PLAN.md](PLAN.md), added at 20:40). There it saves about 40% of the agent's tokens in the runs it solves, 15% over all.
 
 ## The idea
@@ -83,7 +83,7 @@ On MBPP they showed the model one test of each question and hid the others. `ben
 
 ## The limits
 
-[The front page](../README.md#what-it-cannot-do) names the main ones. Three more:
+[The front page](../README.md#what-it-is-made-for-and-where-it-ends) names the main limits. Three more:
 
 - We measured on one machine. Seconds depend on it, and tokens do too where a time limit ends the work.
 - Two of the ways it reads examples were written after we saw how practice questions show them: one serves 5 of our 236 practice

@@ -261,23 +261,26 @@ class FrontPage(unittest.TestCase):
         ours = {name: next((row for row in rows[name].values() if "settings" in row.runs[0]), rows[name]["the ladder"])
                 for name in rows}
         for name, row in ours.items():
-            self.assertRegex(page, r"\| the ladder[^|]* \| %s \| %s \| %s \| %s \| us \|" % cells(row))
+            self.assertRegex(page, r"\| the ladder[^|]* \| %s \| %s \| %s \| %s \| me \|" % cells(row))
         row = ours["mbpp"]
         tokens, _, share, soon = cells(row)
         lead = page[:page.index("## How it works")]
-        self.assertIn("the ladder uses %s tokens per question" % tokens.replace("at least ", ""), lead)  # the table says "at least"
-        self.assertIn("The ladder solves %s (mean of three runs, " % share, lead)
-        self.assertIn("and %s within HarnessMM's limit of 300 seconds" % soon, lead)
+        best = max(row.repeats, key=lambda one: (one.passed, -one.tokens))
+        self.assertIn("%s tokens per question in the best run and %s on average over three" % (
+            cells(best)[0], tokens.replace("at least ", "")), lead)  # the table says "at least"
+        self.assertIn("%s in the best run, %s on average and %s within HarnessMM's limit of 300 seconds" % (cells(best)[2], share, soon), lead)
         self.assertIn("within %.0f seconds" % bench.statistics.median(map(spent, row.runs)), lead)
-        self.assertIn("against %s for the ladder" % cells(ours["humaneval"])[2], lead)
-        self.assertIn("The ladder stands at %s." % cells(ours["humaneval"])[2], page)
+        self.assertIn("| the ladder, best run | %s | %s | %s | %s | me |" % cells(best), page)
+        self.assertIn("against %s for the ladder" % cells(ours["humaneval"])[2], page)
+        self.assertIn("the row with %s." % cells(ours["humaneval"])[2], page)
         missed = [run["why"] for run in ours["humaneval"].runs if not run["passed"]]
         self.assertIn("Of the %d HumanEval runs it did not solve, %d had passed every visible test and %d had none" % (
             len(missed), missed.count("pass"), missed.count("no example")), page)
-        best = max(row.repeats, key=lambda one: (one.passed, -one.tokens))
-        self.assertIn("%s in the best)" % cells(best)[2], lead)
-        self.assertIn("| the ladder, best run | %s | %s | %s | %s | us |" % cells(best), page)
-        for theirs, sentence in ((10610, "%d%% of the 10,610"), (10610, "%d%% of the tokens of HarnessMM's main study"),
+        top = max((one for line in rows["humaneval"].values() for one in line.repeats), key=lambda one: one.passed)
+        self.assertIn("an earlier version of the ladder, best of 17 runs | %s | %s | %s | %s | me |" % cells(top), page)
+        early = sum(run["passed"] and run["ended"] in bench.STEPS[:2] for run in row.runs) / len(row.runs)
+        self.assertIn("at most two repairs solve %.1f%% of the runs" % (100 * early), lead)
+        for theirs, sentence in ((10610, "%d%% of the tokens of HarnessMM's main study"),
                                  (13170, "%d%% of those of its second")):
             self.assertIn(sentence % round(100 * row.tokens / len(row.runs) / theirs), page)
         for n, name in enumerate(("first answer", "at most two repairs", "agent"), 1):
